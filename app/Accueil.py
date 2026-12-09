@@ -18,18 +18,29 @@ c.note("Peut-on <b>diversifier</b> un portefeuille à la Bourse de Tunis en <b>r
        "Nous refaisons l'étude sur des données récentes et officielles, en vérifiant chaque choix.")
 
 st.subheader("Les étapes")
-etapes = [("1. Données", "Sources officielles BVMT, prix corrigés des opérations sur titres", "Données"),
-          ("2. Paramètres", "7 features par titre ; version à 5 features sans redondance", "Paramètres"),
-          ("3. Markowitz", "Variance minimale, Sharpe maximal, frontière efficiente", "Markowitz"),
-          ("4. Segmentation", "k-means dans 4 espaces, choix de k par 4 critères", "Segmentation"),
-          ("5. Anomalies", "Isolation Forest, stabilité, nature de chaque anomalie", "Anomalies"),
-          ("6. Sélection N", "Top-N, seuil, glouton, tirages aléatoires (train 2023-2025, test 2026)", "Sélection_Markowitz"),
-          ("7. Comparaison", "Extension A : médoïdes k=3, HRP, 1/N, poids statiques et robustesse", "Comparaison")]
-cols = st.columns(4)
-for idx_e, (t, d, _) in enumerate(etapes):
-    with cols[idx_e % 4]:
-        st.markdown(f"**{t}**")
-        st.caption(d)
+etapes = [
+    ("1. Données", "Sources officielles BVMT, prix corrigés des opérations sur titres", "pages/1_Données.py"),
+    ("2. Paramètres", "7 features par titre ; version à 5 features sans redondance", "pages/2_Paramètres.py"),
+    ("3. Markowitz", "Variance minimale, Sharpe maximal, frontière efficiente", "pages/3_Markowitz.py"),
+    ("4. Segmentation", "k-means dans 4 espaces, choix de k par 4 critères", "pages/4_Segmentation.py"),
+    ("5. Anomalies", "Isolation Forest, stabilité, nature de chaque anomalie", "pages/5_Anomalies.py"),
+    ("6. Fiche titre", "Profil complet d'une action : features, clusters, anomalies, cours", "pages/6_Fiche_titre.py"),
+    ("7. Sélection N", "Top-N, seuil, glouton, tirages aléatoires (train 2023-2025, test 2026)", "pages/7_Sélection_Markowitz.py"),
+    ("8. Comparaison", "Extension A : médoïdes k=3, HRP, 1/N, poids statiques et rééquilibrés", "pages/8_Comparaison.py"),
+    ("9. Secteurs & Robustesse", "Secteurs ICB, comptes SOTET/AB et 7 contrôles anti-look-ahead", "pages/9_Secteurs_et_Robustesse.py"),
+]
+cols = st.columns(3)
+for idx_e, (titre_e, desc_e, page_e) in enumerate(etapes):
+    with cols[idx_e % 3]:
+        st.page_link(page_e, label=f"**{titre_e}**", icon="📊")
+        st.caption(desc_e)
+
+st.subheader("Verdict hors échantillon (Extension A · test 2026)")
+kpis = st.columns(4)
+kpis[0].metric("Markowitz complet (OOS)", "3,83 / 3,77", help="Sharpe OOS 75 titres / 57 liquides (rééquilibrage quotidien)")
+kpis[1].metric("1/N équipondéré (OOS)", "3,82 / 3,54", help="Sharpe OOS 75 titres / 57 liquides")
+kpis[2].metric("HRP López de Prado (OOS)", "3,46 / 3,56", help="Turnover réduit (110 % vs 162 % sur 75 titres)")
+kpis[3].metric("Clusters k=3 EW (OOS)", "−0,66 / 3,28", help="PLTU pénalise les 75 titres ; sous-performe même sur 57 liquides")
 
 st.subheader("Ce qu'il faut retenir")
 a, b = st.columns(2)

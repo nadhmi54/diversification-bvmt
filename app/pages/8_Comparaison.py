@@ -92,33 +92,54 @@ courbes = [
     ("1/N", "1/N", c.BLEU, "dash"),
     ("HRP", "HRP", "#2E8B57", "dot"),
 ]
+mode_courbe = st.radio(
+    "Convention des courbes OOS 2026",
+    ["Rééquilibrage quotidien (Extension A)", "Poids statiques buy-and-hold (Synthèse Prompt 3/4)"],
+    horizontal=True,
+)
+statique = mode_courbe.startswith("Poids statiques")
+
 fig = go.Figure()
+fig2 = go.Figure()
 for nom, libelle, couleur, tiret in courbes:
     w = poids[(poids.Univers == univ) & (poids.Portefeuille == nom)].set_index("ticker")["poids"]
-    rr = np.expm1(R[w.index].values) @ w.values
-    fig.add_trace(go.Scatter(x=R.index, y=np.exp(np.log1p(rr).cumsum()), name=libelle,
-                             line=dict(color=couleur, dash=tiret)))
-fig.add_trace(go.Scatter(x=idx.index, y=np.exp(idx.cumsum()), name="Tunindex",
-                         line=dict(color="black", dash="dash")))
+    if statique:
+        valeur = (np.exp(R[w.index].cumsum()) * w).sum(axis=1)
+    else:
+        rr = np.expm1(R[w.index].values) @ w.values
+        valeur = pd.Series(np.exp(np.log1p(rr).cumsum()), index=R.index)
+    fig.add_trace(go.Scatter(x=R.index, y=valeur, name=libelle, line=dict(color=couleur, dash=tiret)))
+    fig2.add_trace(go.Scatter(x=R.index, y=valeur / np.maximum.accumulate(valeur) - 1, name=libelle,
+                              line=dict(color=couleur, dash=tiret)))
+
+valeur_idx = np.exp(idx.cumsum())
+fig.add_trace(go.Scatter(x=idx.index, y=valeur_idx, name="Tunindex", line=dict(color="black", dash="dash")))
+fig2.add_trace(go.Scatter(x=idx.index, y=valeur_idx / np.maximum.accumulate(valeur_idx) - 1, name="Tunindex",
+                          line=dict(color="black", dash="dash")))
+
 fig.update_layout(height=430, yaxis_title="valeur (base 1)", xaxis_title="",
                   margin=dict(t=10, b=10), legend=dict(orientation="h", y=1.1))
 st.subheader("Valeur cumulée hors échantillon")
 st.plotly_chart(fig, width="stretch")
 
-fig2 = go.Figure()
-for nom, libelle, couleur, tiret in courbes:
-    w = poids[(poids.Univers == univ) & (poids.Portefeuille == nom)].set_index("ticker")["poids"]
-    rr = np.expm1(R[w.index].values) @ w.values
-    valeur = np.exp(np.log1p(rr).cumsum())
-    fig2.add_trace(go.Scatter(x=R.index, y=valeur / np.maximum.accumulate(valeur) - 1, name=libelle,
-                              line=dict(color=couleur, dash=tiret)))
-valeur = np.exp(idx.cumsum())
-fig2.add_trace(go.Scatter(x=idx.index, y=valeur / np.maximum.accumulate(valeur) - 1, name="Tunindex",
-                          line=dict(color="black", dash="dash")))
 fig2.update_layout(height=380, yaxis_title="drawdown", xaxis_title="",
                    margin=dict(t=10, b=10), legend=dict(orientation="h", y=1.1))
 st.subheader("Drawdown hors échantillon")
 st.plotly_chart(fig2, width="stretch")
+
+# ------------------------------------------------------------------ poids des portefeuilles
+st.subheader("Allocation des portefeuilles (estimée sur 2023-2025)")
+pf_sel = st.selectbox("Portefeuille à inspecter", portefeuilles, index=0)
+wp = poids[(poids.Univers == univ) & (poids.Portefeuille == pf_sel)].sort_values("poids", ascending=True)
+if not wp.empty:
+    fig_w = go.Figure(go.Bar(
+        x=wp.poids, y=wp.ticker, orientation="h", marker_color=c.NAVY,
+        text=[c.pct(x, 1) for x in wp.poids], textposition="outside",
+    ))
+    fig_w.update_layout(height=max(260, 22 * len(wp)), xaxis_tickformat=".0%", margin=dict(t=10, b=10),
+                        xaxis_title="Poids")
+    st.plotly_chart(fig_w, width="stretch")
+    st.caption(f"{len(wp)} titre(s) retenu(s) pour « {pf_sel} » ({univ}).")
 
 # ------------------------------------------------------------------ médoïdes
 st.subheader("Médoïdes retenus sur l'apprentissage")

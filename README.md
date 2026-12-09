@@ -220,7 +220,8 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |
 | Markowitz | Frontière efficiente interactive, poids du Sharpe maximal et de la variance minimale | taux sans risque, titres liquides seulement |
 | Sélection Markowitz | Sharpe IS et OOS selon N, N retenu sur l'apprentissage, combinaisons retenues | univers, objectif, méthode |
-| Comparaison | Markowitz vs clustering : tableau IS/OOS, valeur cumulée 2026, drawdown, médoïdes | univers, portefeuille de référence |
+| Comparaison | Markowitz vs clustering : tableau IS/OOS, valeur cumulée et drawdown 2026 (rééquilibrés ou statiques), poids, médoïdes | univers, portefeuille de référence, convention |
+| Secteurs et Robustesse | Composition sectorielle ICB ($V$ de Cramér), comptes SOTET/AB, 7 contrôles anti-look-ahead | univers |
 | Segmentation | Vote des 4 critères pour k, carte des groupes, profil de chaque groupe | espace (7F, 5F, ACP, RV), k, titres liquides seulement |
 | Anomalies | Scores Isolation Forest, nature de chaque anomalie, stabilité sur 12 tests | espace, taux de contamination, titres liquides seulement |
 | Fiche titre | Features en écarts-types, groupe dans chaque espace, anomalie ou non, cours | choix du titre |
@@ -259,7 +260,7 @@ app/
   Accueil.py               page d'accueil (point d'entrée)
   commun.py                chargement des données et calculs partagés (Markowitz, k-means, Isolation Forest)
   verifier_coherence.py    contrôle : l'interface redonne les résultats des notebooks
-  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Sélection Markowitz, Comparaison)
+  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Sélection Markowitz, Comparaison, Secteurs et Robustesse)
 .streamlit/config.toml     couleurs de l'interface
 ```
 
