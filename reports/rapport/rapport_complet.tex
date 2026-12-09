@@ -96,7 +96,7 @@
 \section*{Résumé}
 Rebai, Boukhris, Ncib et Ben Lasmar (2021) proposent de voir la diversification d'un portefeuille comme un problème de segmentation : regrouper les actions qui se ressemblent par k-means et repérer les actions anormales par Isolation Forest, sur la Bourse de Tunis avant et pendant le Covid-19. Nous analysons cet article, puis nous refaisons l'étude sur des données officielles récentes : 75 actions cotées à la Bourse des valeurs mobilières de Tunis (BVMT), du 02/01/2023 au 03/11/2026 (960 séances), après correction de 228 opérations sur titres.
 
-Avec un taux sans risque de 7\pc{} (6,77\pc{} en taux continu), l'optimisation exacte de Markowitz donne un ratio de Sharpe maximal de 4,93, aussi peu réaliste que ceux de l'article : il est mesuré dans l'échantillon, sur un marché très haussier. La segmentation, dont le nombre de groupes est choisi par le vote de quatre critères, ne fait apparaître qu'une structure faible (silhouette inférieure à 0,5). Les groupes ne suivent pas les secteurs : ils séparent les titres liquides et liés au marché des titres volatils, peu échangés et peu liés au marché. La plupart des anomalies détectées par Isolation Forest sont des artefacts d'illiquidité, ce que l'article ne contrôlait pas. Retirer les deux features redondantes (kurtosis et VaR) ne change aucune de ces conclusions. Enfin, un test hors échantillon (apprentissage 2023-2025, test 2026) montre que réduire le portefeuille de Markowitz à 10 ou 20 titres n'améliore pas sa performance : l'optimisation sélectionne d'elle-même une trentaine de titres, et le portefeuille équipondéré fait presque aussi bien. La prochaine étape est de construire des portefeuilles à partir des groupes et de les tester hors échantillon.
+Avec un taux sans risque de 7\pc{} (6,77\pc{} en taux continu), l'optimisation exacte de Markowitz donne un ratio de Sharpe maximal de 4,93, aussi peu réaliste que ceux de l'article : il est mesuré dans l'échantillon, sur un marché très haussier. La segmentation, dont le nombre de groupes est choisi par le vote de quatre critères, ne fait apparaître qu'une structure faible (silhouette inférieure à 0,5). Les groupes ne suivent pas les secteurs : ils séparent les titres liquides et liés au marché des titres volatils, peu échangés et peu liés au marché. La plupart des anomalies détectées par Isolation Forest sont des artefacts d'illiquidité, ce que l'article ne contrôlait pas. Retirer les deux features redondantes (kurtosis et VaR) ne change aucune de ces conclusions. Enfin, un test hors échantillon (apprentissage 2023-2025, test 2026) montre que réduire le portefeuille de Markowitz à 10 ou 20 titres n'améliore pas sa performance : l'optimisation sélectionne d'elle-même une trentaine de titres, et le portefeuille équipondéré fait presque aussi bien. L'Extension A montre qu'un portefeuille « un titre par cluster » sous-performe nettement (Sharpe OOS de $-0{,}66$ sur 75 titres, 1,42 sur 57 liquides), que les clusters ne recoupent pas les secteurs, et que le HRP, proche de $1/N$ en performance, réduit le turnover.
 
 \noindent\textbf{Mots-clés :} diversification, Markowitz, k-means, ACP, Isolation Forest, BVMT, liquidité, opérations sur titres.
 
@@ -136,7 +136,7 @@ Synthèse & Analyse critique, rapport LaTeX et présentation & Ghassen Hamdi \\
 \end{table}
 
 \subsection{Plan du rapport}
-La partie~I (sections~\ref{sec:art-objectif} à~\ref{sec:art-limites}) présente l'article et ses limites. La partie~II (sections~\ref{sec:notre-objectif} à~\ref{sec:selection}) présente notre travail : données, paramètres, Markowitz, segmentation, anomalies, contrôle de robustesse avec cinq features, puis Markowitz avec un nombre limité de titres, testé hors échantillon. La conclusion résume les résultats et les pistes à poursuivre.
+La partie~I (sections~\ref{sec:art-objectif} à~\ref{sec:art-limites}) présente l'article et ses limites. La partie~II (sections~\ref{sec:notre-objectif} à~\ref{sec:extension-a}) présente notre travail : données, paramètres, Markowitz, segmentation, anomalies, contrôle de robustesse avec cinq features, Markowitz avec un nombre limité de titres, puis l'Extension A (portefeuilles de clusters, HRP, lecture sectorielle et anomalies liquides), le tout testé hors échantillon. La conclusion résume les résultats et les pistes à poursuivre.
 
 % =====================================================================
 \part{L'article de référence}
@@ -698,6 +698,94 @@ Il n'y a pas de petit portefeuille « magique » : un portefeuille de Markowitz 
 \end{itemize}
 
 % =====================================================================
+\clearpage
+\section{Extension A : portefeuilles de clusters}\label{sec:extension-a}
+% =====================================================================
+\subsection{La question et le protocole}
+L'article suggère de diversifier en prenant \textbf{un titre par groupe}. Cette idée n'est jamais testée : il faut donc la mettre en œuvre avec le même protocole que la section~\ref{sec:selection}, puis la comparer à des portefeuilles qui ne dépendent pas du clustering. Tous les choix sont faits sur l'apprentissage, jamais sur 2026 :
+\begin{enumerate}
+  \item les 5 features de la section~\ref{sec:5f} (rendement, volatilité, skewness, CVaR à 95\,\%, bêta) sont recalculées sur les seules séances du 03/01/2023 au 31/12/2025 ;
+  \item elles sont standardisées, puis un k-means à $k=3$ est estimé (k-means++, 50 départs, graine 42) ; $k=3$ est celui retenu par le vote de la section~\ref{sec:5f} ;
+  \item dans chaque cluster, le \textbf{médoïde} est le titre qui minimise la somme des distances standardisées aux autres titres du cluster. C'est le représentant le plus central, pas le titre au meilleur rendement passé ;
+  \item les poids sont calculés sur l'apprentissage, puis figés et appliqués au test.
+\end{enumerate}
+
+Nous comparons trois portefeuilles construits sur les médoïdes : équipondération (\textbf{Clusters EW}), Sharpe maximal (\textbf{Clusters Markowitz}) et variance minimale (\textbf{Clusters variance minimale}). Les deux derniers utilisent \emph{exactement les mêmes titres} que le premier : ils isolent donc l'effet du \textbf{choix des titres par clustering}, indépendamment de l'effet de l'optimisation des poids. C'est la comparaison équitable demandée : si le portefeuille de clusters déçoit, on peut distinguer ce qui vient du clustering de ce qui vient de Markowitz.
+
+Quatre références complètent le tableau : Markowitz de Sharpe sur tout l'univers, l'équipondération $1/N$, le \textbf{HRP} de López de Prado (2016) et un contrôle \textbf{Top-3 liquidité} (Markowitz sur les trois titres les plus échangés, sans clustering). Le HRP est une alternative hiérarchique : il construit un arbre de corrélations (distance $d_{ij}=\sqrt{(1-\rho_{ij})/2}$, lien simple), réordonne la matrice par quasi-diagonalisation, puis répartit le risque de façon récursive entre les branches. Il n'utilise ni rendement espéré ni inversion de matrice. Le Tunindex sert de référence de marché.
+
+Pour chaque portefeuille, nous mesurons le rendement log annualisé, la volatilité annualisée, le Sharpe avec $r_f=\ln(1{,}07)$, le \textbf{Sortino} (Sortino et Price, 1994 ; écart de baisse par rapport au taux sans risque), le \textbf{drawdown maximal} et le \textbf{turnover annualisé}. Le turnover est la demi-somme des écarts entre les poids cibles et les poids dérivés par les rendements du jour, moyennée puis multipliée par 252 : il mesure le volume de rééquilibrage quotidien, hors frais. Tous les portefeuilles sont rééquilibrés chaque jour aux poids cibles.
+
+Le tableau~\ref{tab:ext-a-medoides} donne les profils médians des clusters et les médoïdes retenus. Sur 75 titres, le cluster 3 ne contient qu'un titre, PLTU ; sur 57 liquides, les trois clusters sont de taille 24, 22 et 11.
+
+\input{annexes/tab_ext_a_medoides.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{ext_a_clusters.png}
+\caption{Clusters d'apprentissage (5 features standardisées, projection sur les deux premières composantes principales) et médoïdes. À gauche, PLTU est seul dans le cluster 3 : c'est un titre quasi jamais échangé, dont les rendements sont presque tous nuls.}\label{fig:ext-a-clusters}
+\end{figure}
+
+\subsection{Résultats hors échantillon}
+Le tableau~\ref{tab:ext-a-perf} et la figure~\ref{fig:ext-a-performance} donnent les résultats. Sur les 75 titres, le portefeuille « un titre par cluster » est très mauvais : Sharpe OOS de $-0{,}66$ en équipondération, $-0{,}52$ avec Markowitz sur les médoïdes et $-3{,}45$ en variance minimale. Il est loin derrière Markowitz complet (3,83), $1/N$ (3,82) et même le Tunindex (2,64). Sur les 57 titres liquides, il s'améliore nettement (1,42 en EW, 1,97 avec Markowitz sur les médoïdes), mais reste derrière Markowitz complet (3,77), $1/N$ (3,54) et HRP (3,56).
+
+\input{annexes/tab_ext_a_perf.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{ext_a_performance.png}
+\caption{Performance cumulée hors échantillon (2026), poids fixés sur 2023-2025. Le portefeuille de clusters décroche sur les 75 titres ; sur les 57 liquides, il reste derrière Markowitz, $1/N$ et HRP.}\label{fig:ext-a-performance}
+\end{figure}
+
+\paragraph{Pourquoi le portefeuille de clusters échoue sur 75 titres.} Le cluster 3 ne contient qu'un seul titre, \textbf{PLTU}, une sicaf dont le prix ne bouge presque jamais : 98,2\,\% de rendements nuls et 4\,\% de séances échangées seulement. Le k-means l'isole comme un point aberrant, puis la règle « un titre par cluster » \emph{force} ce titre illiquide dans le portefeuille. La variance minimale sur les médoïdes lui donne même 90,1\,\% du poids : sa volatilité quasi nulle est un artefact de non-cotation, pas une qualité. Le portefeuille de clusters ne diversifie donc pas : il concentre le risque sur un titre que l'on ne peut pas acheter ou vendre dans des conditions normales. Ce résultat est cohérent avec la section~\ref{sec:anomalies} : l'illiquidité est le principal piège de la BVMT.
+
+Le choix des médoïdes aggrave le problème. Un médoïde est un centre géométrique dans l'espace des 5 features, pas un titre sélectionné pour sa performance future. Sur 75 titres, les trois médoïdes sont UMED, SIPHA et PLTU ; le portefeuille Markowitz sur ces trois titres met 100\,\% sur UMED, ce qui explique son Sharpe OOS de $-0{,}52$ et son drawdown de $-20{,}6$\,\%. La contrainte de ne garder que trois titres fait perdre l'essentiel de la diversification : le portefeuille complet en garde 35 et obtient 3,83.
+
+\paragraph{La comparaison équitable.} Sur les 57 liquides, les trois médoïdes sont TRE, SOTUV et TGH. L'équipondération donne 1,42 ; Markowitz sur les mêmes trois titres donne 1,97, et la variance minimale 1,96. Le poids compte, mais il ne compense pas la perte de l'univers : \emph{à titres identiques}, passer de l'équipondération à Markowitz améliore le Sharpe de 0,55 point ; \emph{à méthode identique}, passer de 3 titres à l'univers complet en améliore de 1,80 point. Le message est donc double : le clustering ne nuit pas par lui-même, mais le portefeuille à trois titres est trop concentré, et les médoïdes ne sont pas les meilleurs titres à détenir. La diversification par groupes ne remplace pas la diversification tout court.
+
+\paragraph{HRP, Sortino et turnover.} Le classement ne dépend pas de la mesure de risque : le Sortino OOS suit le Sharpe, et les portefeuilles de clusters ont les plus mauvais Sortino sur les 75 titres ($-0{,}92$ en EW et $-4{,}27$ en variance minimale). Le HRP est proche de $1/N$ : 3,46 contre 3,82 sur 75 titres, 3,56 contre 3,54 sur 57. Il a cependant un \textbf{turnover plus faible} (110\,\% contre 162\,\% sur 75 ; 155\,\% contre 168\,\% sur 57) et un drawdown plus contenu sur 75 titres ($-6{,}3$\,\% contre $-10{,}3$\,\%). C'est un compromis crédible si les frais de transaction comptent, mais pas un gain de performance : sur cette période, $1/N$ et Markowitz restent devant. Le turnover élevé de $1/N$ vient du rééquilibrage quotidien à poids égaux ; sans rééquilibrage, il serait plus faible. Les chiffres ne incluent aucun frais : ils surestiment donc la performance nette de tous les portefeuilles, surtout des plus rééquilibrés.
+
+\begin{retenir}
+Sur la BVMT, prendre un titre par cluster n'est pas une bonne construction de portefeuille. Sur 75 titres, le Sharpe OOS est de $-0{,}66$ (EW), contre 3,83 pour Markowitz complet et 3,82 pour $1/N$ ; sur 57 liquides, il monte à 1,42, mais reste loin de 3,77 et 3,54. La comparaison à titres identiques montre que le problème vient surtout du nombre de titres et du choix des médoïdes, pas de Markowitz. Un cluster singleton et illiquide (PLTU) suffit à ruiner le portefeuille.
+\end{retenir}
+
+\subsection{Les clusters ne sont pas des secteurs}
+Le cahier des charges demande une lecture sectorielle. Nous utilisons la classification officielle de la BVMT (secteurs ICB) pour les 75 titres, regroupée en cinq grands secteurs : financier, consommation, industries, santé et technologie/télécoms. Le tableau~\ref{tab:ext-a-secteurs} et la figure~\ref{fig:ext-a-secteurs} donnent la composition des clusters.
+
+\input{annexes/tab_ext_a_secteurs.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{ext_a_secteurs.png}
+\caption{Composition sectorielle des clusters d'apprentissage. Les barres empilées donnent la part de chaque grand secteur dans le cluster ; les clusters mélangent les secteurs.}\label{fig:ext-a-secteurs}
+\end{figure}
+
+Sur les 75 titres, le cluster 1 (44 titres) est à 50\,\% financier, 22,7\,\% consommation et 20,5\,\% industries ; le cluster 2 (30 titres) est à 36,7\,\% consommation, 33,3\,\% industries et 20\,\% financier ; le cluster 3 est le singleton PLTU. Sur les 57 liquides, le cluster 1 est à 45,8\,\% financier, le cluster 2 à 36,4\,\% consommation et 36,4\,\% financier, le cluster 3 à 36,4\,\% consommation et 36,4\,\% industries. Les tests d'indépendance ne rejettent pas l'hypothèse d'absence de lien entre cluster et secteur : $V$ de Cramér de 0,24 et $p=0{,}40$ sur 75 titres ; $V=0{,}24$ et $p=0{,}60$ sur 57 liquides.
+
+Autrement dit, \textbf{les clusters ne sont pas des secteurs}. Ils séparent plutôt des profils de liquidité, de volatilité et de sensibilité au marché : le cluster 1 contient les titres les plus liquides et les plus liés au marché, le cluster 2 des titres plus volatils et moins liquides. C'est cohérent avec la section~\ref{sec:clusters}. Une diversification sectorielle réussie demanderait de contraindre le clustering par secteur, ou de sélectionner directement un titre par secteur ; le clustering sur les 5 features ne le fait pas.
+
+\subsection{Justification externe des deux anomalies liquides}
+La section~\ref{sec:anomalies} identifie SOTET et AB parmi les anomalies stables. Toutes deux sont liquides, ce qui interdit de les traiter comme de simples artefacts de non-cotation. Nous avons vérifié leurs comptes et leurs communiqués.
+
+\input{annexes/tab_ext_a_anomalies.tex}
+
+\paragraph{SOTETEL (SOTET).} La société a publié un chiffre d'affaires 2025 de 76,3 millions de dinars ($+7{,}8$\,\%) et un résultat net de 4,66 millions ($+13{,}4$\,\% par rapport à 4,10 millions en 2024). Au premier trimestre 2026, le chiffre d'affaires progresse de 7,5\,\% à 16,2 millions et l'EBITDA de 118,7\,\% à 1,2 million, grâce à un effet de ciseau entre revenus et charges. L'assemblée générale de juin 2026 a distribué 0,600 dinar par action, contre 0,500 en 2025. Ces chiffres justifient une amélioration fondamentale, mais pas l'ampleur de la hausse : le titre passe de 5,09 à 23,29 dinars entre le 31/12/2025 et le 03/11/2026 ($+357{,}8$\,\%), et le PER passe de 5,1 à 23,2. La capitalisation atteint environ 108 millions de dinars pour un résultat net 2025 de 4,66 millions. La hausse est donc largement une \textbf{revalorisation de multiples} et un phénomène de momentum : le RSI était déjà supérieur à 90 en mai 2026, et la volatilité 2026 atteint 43,9\,\%. Le titre reste échangeable (98,8\,\% des séances, 22\textsuperscript{e} rang sur 85 par capitaux médians), mais sa trajectoire 2026 est exceptionnelle et ne peut pas être généralisée.
+
+\paragraph{Amen Bank (AB).} Les états financiers consolidés 2025 font apparaître un résultat net part du groupe de 264,8 millions de dinars ($+8{,}7$\,\%), soit un bénéfice par action de 7,584 dinars ; le résultat individuel atteint 248,7 millions ($+8{,}13$\,\%). Le titre passe de 47,55 à 92,00 dinars sur 2026 ($+93{,}5$\,\%), et le PER de 6,3 à 12,1 ; le P/B reste de 1,75. AB est le deuxième titre le plus liquide de l'univers (99,3\,\% des séances échangées, 177 millions de dinars de capitaux médians). La hausse accompagne donc une amélioration réelle des résultats et un mouvement de revalorisation du secteur bancaire, sans anomalie comptable ni problème de liquidité. Elle reste, elle aussi, une seule trajectoire réalisée : le fait qu'AB ait bien performé en 2026 ne prouve pas qu'on pouvait le savoir \emph{ex ante}.
+
+\paragraph{Ce que cela change pour le portefeuille.} Les deux titres entrent dans le portefeuille Markowitz complet estimé sur 2023-2025 : AB pèse 9,4\,\% et SOTET 1,6\,\% sur 75 titres ; AB 11,5\,\% et SOTET 1,8\,\% sur 57 liquides. Cette sélection est faite sans information 2026 : elle contribue à la bonne performance OOS de Markowitz, mais elle illustre aussi la difficulté à distinguer, en amont, une vraie amélioration fondamentale d'un simple effet de mode. Les anomalies liquides ne sont donc pas toutes des erreurs de données : certaines sont des histoires de revalorisation, et une seule fenêtre de test ne suffit pas à en faire une règle.
+
+\subsection{Limites et ce que l'Extension A ajoute}
+\begin{itemize}
+  \item \textbf{Un seul $k$ et un seul algorithme.} Nous fixons $k=3$ pour rester cohérent avec la section~\ref{sec:5f}. Un choix de $k$ par silhouette, ou un clustering hiérarchique, pourrait donner d'autres médoïdes. La comparaison à titres identiques reste valable, mais elle dépend du clustering retenu.
+  \item \textbf{Clusters de taille inégale.} Le singleton PLTU montre qu'il faut imposer une taille minimale ou un filtre de liquidité avant de construire le portefeuille. Une variante naturelle est de retirer les titres dont la part de séances échangées est inférieure à un seuil, puis de relancer le clustering.
+  \item \textbf{Pas de frais de transaction.} Le turnover est mesuré, pas facturé. Avec des frais de 0,5\,\% par transaction, un turnover de 150\,\% coûterait environ 0,75\,\% par an, ce qui réduirait le Sharpe de Markowitz et de $1/N$ ; le HRP, plus économe, deviendrait relativement plus attractif.
+  \item \textbf{Une seule fenêtre de test.} 2026 est une année haussière et exceptionnelle (Tunindex $+39{,}6$\,\% sur la période). Les conclusions doivent être confirmées par un test glissant et par d'autres périodes.
+  \item \textbf{Le clustering ne remplace pas une allocation.} Les clusters décrivent des ressemblances statistiques ; ils ne disent pas quels titres acheter. La comparaison équitable le montre : à trois titres, même Markowitz ne peut pas retrouver la performance d'un univers diversifié.
+\end{itemize}
+
+\begin{retenir}
+L'Extension A apporte trois résultats. D'abord, le portefeuille « un titre par cluster » sous-performe nettement, surtout sur 75 titres, à cause du singleton illiquide PLTU et de médoïdes qui ne sont pas des titres performants. Ensuite, les clusters ne sont pas des secteurs ($V=0{,}24$, $p=0{,}40$ à $0{,}60$) : ils mélangent les secteurs et reflètent surtout la liquidité et le bêta. Enfin, le Sortino et le turnover confirment le classement, et le HRP est une alternative crédible à $1/N$ lorsque l'on veut réduire le turnover, mais il ne bat pas Markowitz sur cette période. La bonne lecture n'est pas « le clustering ne marche pas », mais « un portefeuille de trois titres, choisis par leur centre de cluster, est trop fragile pour la BVMT ».
+\end{retenir}
+
+% =====================================================================
 \section*{Conclusion et perspectives}
 \addcontentsline{toc}{section}{Conclusion et perspectives}
 % =====================================================================
@@ -709,15 +797,16 @@ Sur des données officielles 2023-2026, corrigées des opérations sur titres, n
   \item les groupes ne suivent pas les secteurs : ils reflètent la liquidité et la sensibilité au marché, avec une structure faible ;
   \item la plupart des anomalies sont des artefacts d'illiquidité ;
   \item ces conclusions résistent au retrait des features redondantes ;
-  \item hors échantillon (2026), réduire Markowitz à 10 ou 20 titres n'améliore pas le Sharpe : une trentaine de titres, que l'optimisation sélectionne d'elle-même, est le meilleur compromis, et le portefeuille 1/N fait presque aussi bien.
+  \item hors échantillon (2026), réduire Markowitz à 10 ou 20 titres n'améliore pas le Sharpe : une trentaine de titres, que l'optimisation sélectionne d'elle-même, est le meilleur compromis, et le portefeuille 1/N fait presque aussi bien ;
+  \item l'Extension A tranche la question de l'article : un portefeuille « un titre par cluster » sous-performe nettement (Sharpe OOS de $-0{,}66$ sur 75 titres et 1,42 sur 57 liquides), contre 3,83 et 3,77 pour Markowitz complet, 3,82 et 3,54 pour 1/N. À titres identiques, Markowitz sur les médoïdes fait mieux que l'équipondération, mais reste loin de l'univers complet : le problème vient du nombre de titres et du choix des médoïdes, pas de l'optimisation. Les clusters ne sont pas des secteurs ($V=0{,}24$, $p=0{,}40$ à $0{,}60$) ; le HRP, proche de 1/N, réduit le turnover ; SOTET et AB sont des anomalies liquides dont la hausse 2026 s'explique en partie par les comptes, mais surtout par une revalorisation de multiples.
 \end{enumerate}
 
 \paragraph{Prochaines étapes.}
 \begin{itemize}
-  \item construire le portefeuille « un titre par groupe » et le comparer, avec le même protocole (apprentissage 2023-2025, test 2026), au 1/N et aux portefeuilles de Markowitz de la section~\ref{sec:selection} ;
-  \item remplacer le test unique par un test glissant sur plusieurs fenêtres, avec des frais de transaction ;
-  \item lire les groupes par secteur ;
-  \item justifier les anomalies liquides (SOTET, AB) avec les états financiers et les communiqués du CMF.
+  \item imposer une taille minimale de cluster ou un filtre de liquidité avant le clustering, puis choisir $k$ par validation, pour éviter les singletons comme PLTU ;
+  \item remplacer le test unique par un test glissant sur plusieurs fenêtres, avec des frais de transaction et des contraintes de liquidité à l'exécution ;
+  \item tester un clustering sectoriel (un titre par secteur) et le comparer à l'Extension A ;
+  \item prolonger l'analyse des anomalies liquides avec les publications ultérieures (T1, S1 2026) et la profondeur du carnet d'ordres, pour distinguer revalorisation fondamentale et momentum.
 \end{itemize}
 
 % =====================================================================
@@ -738,6 +827,11 @@ Sur des données officielles 2023-2026, corrigées des opérations sur titres, n
   \item Davies, D. L. et Bouldin, D. W. (1979). A Cluster Separation Measure. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 1(2), 224-227.
   \item Liu, F. T., Ting, K. M. et Zhou, Z.-H. (2008). Isolation Forest. \emph{Proceedings of the 8th IEEE International Conference on Data Mining}, 413-422.
   \item Hubert, L. et Arabie, P. (1985). Comparing Partitions. \emph{Journal of Classification}, 2(1), 193-218.
-  \item Bourse des valeurs mobilières de Tunis : archives de cotation et bulletins officiels de la cote, 2023-2026.
+  \item Sortino, F. A. et Price, L. N. (1994). Performance Measurement in a Downside Risk Framework. \emph{Journal of Investing}, 3(3), 59-64.
+  \item López de Prado, M. (2016). Building Diversified Portfolios that Outperform Out of Sample. \emph{The Journal of Portfolio Management}, 42(4), 59-69.
+  \item Cramér, H. (1946). \emph{Mathematical Methods of Statistics}. Princeton University Press.
+  \item Amen Bank (2026). \emph{États financiers consolidés arrêtés au 31/12/2025} et communiqué de presse du 31/03/2026. CMF.
+  \item SOTETEL (2026). \emph{États financiers arrêtés au 31/12/2025}, indicateurs d'activité du T1 2026 et étude de Tunisie Valeurs du 12/06/2026. CMF.
+  \item Bourse des valeurs mobilières de Tunis : archives de cotation, bulletins officiels de la cote et classification sectorielle ICB, 2023-2026.
 \end{enumerate}
 \end{document}

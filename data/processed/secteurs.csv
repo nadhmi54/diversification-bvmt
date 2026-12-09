@@ -1,0 +1,76 @@
+ticker,secteur_icb,secteur
+AB,Banques,Financier
+ATB,Banques,Financier
+BH,Banques,Financier
+BIAT,Banques,Financier
+BNA,Banques,Financier
+BT,Banques,Financier
+BTE,Banques,Financier
+STB,Banques,Financier
+UBCI,Banques,Financier
+UIB,Banques,Financier
+WIFAK,Banques,Financier
+TJARI,Banques,Financier
+AMV,Assurances,Financier
+ASSMA,Assurances,Financier
+AST,Assurances,Financier
+BHASS,Assurances,Financier
+BNASS,Assurances,Financier
+STAR,Assurances,Financier
+TRE,Assurances,Financier
+ATL,Services financiers,Financier
+BHL,Services financiers,Financier
+BL,Services financiers,Financier
+CIL,Services financiers,Financier
+HL,Services financiers,Financier
+PLTU,Services financiers,Financier
+SPDIT,Services financiers,Financier
+TINV,Services financiers,Financier
+TJL,Services financiers,Financier
+TLS,Services financiers,Financier
+ARTES,Distribution,Consommation
+CELL,Distribution,Consommation
+CITY,Distribution,Consommation
+MAG,Distribution,Consommation
+MGR,Distribution,Consommation
+MNP,Distribution,Consommation
+NAKL,Distribution,Consommation
+SMART,Distribution,Consommation
+STA,Distribution,Consommation
+UADH,Distribution,Consommation
+TAIR,Voyage et loisirs,Consommation
+ASSAD,Automobiles et equipementiers,Consommation
+STIP,Automobiles et equipementiers,Consommation
+DH,Agroalimentaire et boissons,Consommation
+LNDOR,Agroalimentaire et boissons,Consommation
+PGH,Agroalimentaire et boissons,Consommation
+SFBT,Agroalimentaire et boissons,Consommation
+ECYCL,Produits menagers et soins,Consommation
+NBL,Produits menagers et soins,Consommation
+PLAST,Produits menagers et soins,Consommation
+SAH,Produits menagers et soins,Consommation
+SIPHA,Sante,Sante
+UMED,Sante,Sante
+CC,Batiment et materiaux,Industries
+MPBS,Batiment et materiaux,Industries
+SCB,Batiment et materiaux,Industries
+SIMPA,Batiment et materiaux,Industries
+SITS,Batiment et materiaux,Industries
+SMD,Batiment et materiaux,Industries
+SOKNA,Batiment et materiaux,Industries
+SOMOC,Batiment et materiaux,Industries
+SOTEM,Batiment et materiaux,Industries
+OTH,Biens et services industriels,Industries
+SAM,Biens et services industriels,Industries
+SIAME,Biens et services industriels,Industries
+SOTUV,Biens et services industriels,Industries
+AL,Chimie,Industries
+ALKIM,Chimie,Industries
+ICF,Chimie,Industries
+STPAP,Matieres premieres,Industries
+TPR,Matieres premieres,Industries
+STPIL,Petrole et gaz,Industries
+AETEC,Technologie,Technologie et telecoms
+TLNET,Technologie,Technologie et telecoms
+SOTET,Telecommunications,Technologie et telecoms
+TGH,Telecommunications,Technologie et telecoms

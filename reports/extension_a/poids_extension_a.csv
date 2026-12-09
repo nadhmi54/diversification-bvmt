@@ -1,0 +1,471 @@
+Univers,Portefeuille,ticker,poids
+75 titres,Clusters EW (1 titre par cluster),UMED,0.333333
+75 titres,Clusters EW (1 titre par cluster),SIPHA,0.333333
+75 titres,Clusters EW (1 titre par cluster),PLTU,0.333333
+75 titres,Clusters Markowitz (mêmes médoïdes),UMED,1.000000
+75 titres,Clusters variance minimale (mêmes médoïdes),PLTU,0.901338
+75 titres,Clusters variance minimale (mêmes médoïdes),UMED,0.069594
+75 titres,Clusters variance minimale (mêmes médoïdes),SIPHA,0.029069
+75 titres,Markowitz Sharpe complet,AB,0.094250
+75 titres,Markowitz Sharpe complet,TINV,0.064637
+75 titres,Markowitz Sharpe complet,TLS,0.058896
+75 titres,Markowitz Sharpe complet,BHASS,0.055826
+75 titres,Markowitz Sharpe complet,ATL,0.054707
+75 titres,Markowitz Sharpe complet,TPR,0.050762
+75 titres,Markowitz Sharpe complet,ARTES,0.047874
+75 titres,Markowitz Sharpe complet,AL,0.042528
+75 titres,Markowitz Sharpe complet,TJL,0.041069
+75 titres,Markowitz Sharpe complet,MGR,0.039669
+75 titres,Markowitz Sharpe complet,CITY,0.038632
+75 titres,Markowitz Sharpe complet,BNA,0.035051
+75 titres,Markowitz Sharpe complet,MPBS,0.032136
+75 titres,Markowitz Sharpe complet,CIL,0.030363
+75 titres,Markowitz Sharpe complet,HL,0.029848
+75 titres,Markowitz Sharpe complet,STPIL,0.029710
+75 titres,Markowitz Sharpe complet,UBCI,0.027653
+75 titres,Markowitz Sharpe complet,SAM,0.027172
+75 titres,Markowitz Sharpe complet,SPDIT,0.027061
+75 titres,Markowitz Sharpe complet,TJARI,0.026151
+75 titres,Markowitz Sharpe complet,PGH,0.025979
+75 titres,Markowitz Sharpe complet,LNDOR,0.021348
+75 titres,Markowitz Sharpe complet,TRE,0.018654
+75 titres,Markowitz Sharpe complet,DH,0.017526
+75 titres,Markowitz Sharpe complet,SOTET,0.016306
+75 titres,Markowitz Sharpe complet,BNASS,0.010414
+75 titres,Markowitz Sharpe complet,STA,0.009975
+75 titres,Markowitz Sharpe complet,BHL,0.005600
+75 titres,Markowitz Sharpe complet,PLAST,0.004593
+75 titres,Markowitz Sharpe complet,SOTUV,0.004391
+75 titres,Markowitz Sharpe complet,MAG,0.003788
+75 titres,Markowitz Sharpe complet,SITS,0.002585
+75 titres,Markowitz Sharpe complet,SMART,0.002169
+75 titres,Markowitz Sharpe complet,ASSAD,0.001700
+75 titres,Markowitz Sharpe complet,SAH,0.000975
+75 titres,Markowitz variance minimale complète,PLTU,0.214463
+75 titres,Markowitz variance minimale complète,SIMPA,0.168500
+75 titres,Markowitz variance minimale complète,BHASS,0.066313
+75 titres,Markowitz variance minimale complète,BT,0.031487
+75 titres,Markowitz variance minimale complète,AST,0.022549
+75 titres,Markowitz variance minimale complète,AL,0.019139
+75 titres,Markowitz variance minimale complète,MGR,0.018516
+75 titres,Markowitz variance minimale complète,ATL,0.017066
+75 titres,Markowitz variance minimale complète,AMV,0.016103
+75 titres,Markowitz variance minimale complète,WIFAK,0.015444
+75 titres,Markowitz variance minimale complète,UBCI,0.015248
+75 titres,Markowitz variance minimale complète,NAKL,0.014841
+75 titres,Markowitz variance minimale complète,SFBT,0.014834
+75 titres,Markowitz variance minimale complète,HL,0.014249
+75 titres,Markowitz variance minimale complète,SAH,0.014193
+75 titres,Markowitz variance minimale complète,AB,0.013975
+75 titres,Markowitz variance minimale complète,ARTES,0.012413
+75 titres,Markowitz variance minimale complète,SPDIT,0.012261
+75 titres,Markowitz variance minimale complète,BIAT,0.012183
+75 titres,Markowitz variance minimale complète,ICF,0.011567
+75 titres,Markowitz variance minimale complète,SITS,0.010772
+75 titres,Markowitz variance minimale complète,SOMOC,0.010754
+75 titres,Markowitz variance minimale complète,STB,0.010496
+75 titres,Markowitz variance minimale complète,ALKIM,0.010434
+75 titres,Markowitz variance minimale complète,TJL,0.009924
+75 titres,Markowitz variance minimale complète,STPIL,0.009610
+75 titres,Markowitz variance minimale complète,TAIR,0.009244
+75 titres,Markowitz variance minimale complète,BL,0.008964
+75 titres,Markowitz variance minimale complète,CITY,0.008667
+75 titres,Markowitz variance minimale complète,CIL,0.008575
+75 titres,Markowitz variance minimale complète,UMED,0.008213
+75 titres,Markowitz variance minimale complète,MAG,0.008154
+75 titres,Markowitz variance minimale complète,SIAME,0.007952
+75 titres,Markowitz variance minimale complète,STPAP,0.007895
+75 titres,Markowitz variance minimale complète,NBL,0.007867
+75 titres,Markowitz variance minimale complète,SIPHA,0.007596
+75 titres,Markowitz variance minimale complète,BNASS,0.007574
+75 titres,Markowitz variance minimale complète,SOTUV,0.007526
+75 titres,Markowitz variance minimale complète,SAM,0.007478
+75 titres,Markowitz variance minimale complète,CC,0.007107
+75 titres,Markowitz variance minimale complète,OTH,0.006999
+75 titres,Markowitz variance minimale complète,TLS,0.006941
+75 titres,Markowitz variance minimale complète,DH,0.006863
+75 titres,Markowitz variance minimale complète,LNDOR,0.006776
+75 titres,Markowitz variance minimale complète,TRE,0.006387
+75 titres,Markowitz variance minimale complète,SOTET,0.006169
+75 titres,Markowitz variance minimale complète,CELL,0.005628
+75 titres,Markowitz variance minimale complète,TINV,0.005598
+75 titres,Markowitz variance minimale complète,PGH,0.005395
+75 titres,Markowitz variance minimale complète,UIB,0.005051
+75 titres,Markowitz variance minimale complète,BH,0.005015
+75 titres,Markowitz variance minimale complète,STA,0.004504
+75 titres,Markowitz variance minimale complète,SMD,0.004162
+75 titres,Markowitz variance minimale complète,SOTEM,0.003797
+75 titres,Markowitz variance minimale complète,STIP,0.003186
+75 titres,Markowitz variance minimale complète,MPBS,0.003144
+75 titres,Markowitz variance minimale complète,SMART,0.003034
+75 titres,Markowitz variance minimale complète,BNA,0.002978
+75 titres,Markowitz variance minimale complète,TGH,0.002270
+75 titres,Markowitz variance minimale complète,BHL,0.002258
+75 titres,Markowitz variance minimale complète,AETEC,0.001862
+75 titres,Markowitz variance minimale complète,PLAST,0.000478
+75 titres,Markowitz variance minimale complète,MNP,0.000473
+75 titres,Markowitz variance minimale complète,SCB,0.000450
+75 titres,Markowitz variance minimale complète,SOKNA,0.000438
+75 titres,1/N,AB,0.013333
+75 titres,1/N,AETEC,0.013333
+75 titres,1/N,AL,0.013333
+75 titres,1/N,ALKIM,0.013333
+75 titres,1/N,AMV,0.013333
+75 titres,1/N,ARTES,0.013333
+75 titres,1/N,ASSAD,0.013333
+75 titres,1/N,ASSMA,0.013333
+75 titres,1/N,AST,0.013333
+75 titres,1/N,ATB,0.013333
+75 titres,1/N,ATL,0.013333
+75 titres,1/N,BH,0.013333
+75 titres,1/N,BHASS,0.013333
+75 titres,1/N,BHL,0.013333
+75 titres,1/N,BIAT,0.013333
+75 titres,1/N,BL,0.013333
+75 titres,1/N,BNA,0.013333
+75 titres,1/N,BNASS,0.013333
+75 titres,1/N,BT,0.013333
+75 titres,1/N,BTE,0.013333
+75 titres,1/N,CC,0.013333
+75 titres,1/N,CELL,0.013333
+75 titres,1/N,CIL,0.013333
+75 titres,1/N,CITY,0.013333
+75 titres,1/N,DH,0.013333
+75 titres,1/N,ECYCL,0.013333
+75 titres,1/N,HL,0.013333
+75 titres,1/N,ICF,0.013333
+75 titres,1/N,LNDOR,0.013333
+75 titres,1/N,MAG,0.013333
+75 titres,1/N,MGR,0.013333
+75 titres,1/N,MNP,0.013333
+75 titres,1/N,MPBS,0.013333
+75 titres,1/N,NAKL,0.013333
+75 titres,1/N,NBL,0.013333
+75 titres,1/N,OTH,0.013333
+75 titres,1/N,PGH,0.013333
+75 titres,1/N,PLAST,0.013333
+75 titres,1/N,PLTU,0.013333
+75 titres,1/N,SAH,0.013333
+75 titres,1/N,SAM,0.013333
+75 titres,1/N,SCB,0.013333
+75 titres,1/N,SFBT,0.013333
+75 titres,1/N,SIAME,0.013333
+75 titres,1/N,SIMPA,0.013333
+75 titres,1/N,SIPHA,0.013333
+75 titres,1/N,SITS,0.013333
+75 titres,1/N,SMART,0.013333
+75 titres,1/N,SMD,0.013333
+75 titres,1/N,SOKNA,0.013333
+75 titres,1/N,SOMOC,0.013333
+75 titres,1/N,SOTEM,0.013333
+75 titres,1/N,SOTET,0.013333
+75 titres,1/N,SOTUV,0.013333
+75 titres,1/N,SPDIT,0.013333
+75 titres,1/N,STA,0.013333
+75 titres,1/N,STAR,0.013333
+75 titres,1/N,STB,0.013333
+75 titres,1/N,STIP,0.013333
+75 titres,1/N,STPAP,0.013333
+75 titres,1/N,STPIL,0.013333
+75 titres,1/N,TAIR,0.013333
+75 titres,1/N,TGH,0.013333
+75 titres,1/N,TINV,0.013333
+75 titres,1/N,TJARI,0.013333
+75 titres,1/N,TJL,0.013333
+75 titres,1/N,TLNET,0.013333
+75 titres,1/N,TLS,0.013333
+75 titres,1/N,TPR,0.013333
+75 titres,1/N,TRE,0.013333
+75 titres,1/N,UADH,0.013333
+75 titres,1/N,UBCI,0.013333
+75 titres,1/N,UIB,0.013333
+75 titres,1/N,UMED,0.013333
+75 titres,1/N,WIFAK,0.013333
+75 titres,HRP,PLTU,0.208081
+75 titres,HRP,SIMPA,0.146345
+75 titres,HRP,BHASS,0.044484
+75 titres,HRP,BT,0.026264
+75 titres,HRP,WIFAK,0.020757
+75 titres,HRP,AST,0.017285
+75 titres,HRP,CC,0.017018
+75 titres,HRP,CITY,0.016185
+75 titres,HRP,AMV,0.016021
+75 titres,HRP,MGR,0.015881
+75 titres,HRP,AL,0.015354
+75 titres,HRP,HL,0.014539
+75 titres,HRP,STPIL,0.014191
+75 titres,HRP,BIAT,0.013624
+75 titres,HRP,ATL,0.012908
+75 titres,HRP,AB,0.012544
+75 titres,HRP,SAH,0.012446
+75 titres,HRP,SMART,0.012432
+75 titres,HRP,TRE,0.012187
+75 titres,HRP,BNA,0.011674
+75 titres,HRP,OTH,0.010793
+75 titres,HRP,SFBT,0.010401
+75 titres,HRP,STAR,0.010339
+75 titres,HRP,STB,0.010137
+75 titres,HRP,SITS,0.009839
+75 titres,HRP,BL,0.009752
+75 titres,HRP,UBCI,0.009493
+75 titres,HRP,TJL,0.008993
+75 titres,HRP,SOTUV,0.008457
+75 titres,HRP,NAKL,0.008244
+75 titres,HRP,SIAME,0.008237
+75 titres,HRP,ARTES,0.008054
+75 titres,HRP,UMED,0.007833
+75 titres,HRP,PGH,0.007741
+75 titres,HRP,ASSMA,0.007718
+75 titres,HRP,TLS,0.007705
+75 titres,HRP,TAIR,0.007488
+75 titres,HRP,BNASS,0.007306
+75 titres,HRP,STPAP,0.007282
+75 titres,HRP,NBL,0.007170
+75 titres,HRP,ALKIM,0.007136
+75 titres,HRP,TPR,0.007136
+75 titres,HRP,UIB,0.007034
+75 titres,HRP,TJARI,0.007011
+75 titres,HRP,MAG,0.006718
+75 titres,HRP,CIL,0.006673
+75 titres,HRP,SAM,0.005966
+75 titres,HRP,LNDOR,0.005943
+75 titres,HRP,DH,0.005839
+75 titres,HRP,SPDIT,0.005586
+75 titres,HRP,ICF,0.005509
+75 titres,HRP,SOMOC,0.005459
+75 titres,HRP,TLNET,0.005387
+75 titres,HRP,BH,0.005305
+75 titres,HRP,SOTET,0.005135
+75 titres,HRP,STA,0.005050
+75 titres,HRP,MNP,0.004973
+75 titres,HRP,ATB,0.004878
+75 titres,HRP,TINV,0.004478
+75 titres,HRP,SMD,0.004391
+75 titres,HRP,AETEC,0.004366
+75 titres,HRP,CELL,0.004268
+75 titres,HRP,ECYCL,0.004191
+75 titres,HRP,SCB,0.003750
+75 titres,HRP,STIP,0.003630
+75 titres,HRP,BTE,0.003496
+75 titres,HRP,BHL,0.003363
+75 titres,HRP,SOKNA,0.003351
+75 titres,HRP,SIPHA,0.003297
+75 titres,HRP,PLAST,0.003089
+75 titres,HRP,SOTEM,0.003051
+75 titres,HRP,UADH,0.002949
+75 titres,HRP,TGH,0.002826
+75 titres,HRP,ASSAD,0.002801
+75 titres,HRP,MPBS,0.002760
+75 titres,Top-3 liquidité Markowitz (contrôle),BIAT,0.546233
+75 titres,Top-3 liquidité Markowitz (contrôle),SAH,0.453767
+57 liquides,Clusters EW (1 titre par cluster),TRE,0.333333
+57 liquides,Clusters EW (1 titre par cluster),SOTUV,0.333333
+57 liquides,Clusters EW (1 titre par cluster),TGH,0.333333
+57 liquides,Clusters Markowitz (mêmes médoïdes),SOTUV,0.551735
+57 liquides,Clusters Markowitz (mêmes médoïdes),TRE,0.432138
+57 liquides,Clusters Markowitz (mêmes médoïdes),TGH,0.016127
+57 liquides,Clusters variance minimale (mêmes médoïdes),SOTUV,0.519566
+57 liquides,Clusters variance minimale (mêmes médoïdes),TRE,0.367703
+57 liquides,Clusters variance minimale (mêmes médoïdes),TGH,0.112731
+57 liquides,Markowitz Sharpe complet,AB,0.115346
+57 liquides,Markowitz Sharpe complet,TLS,0.066444
+57 liquides,Markowitz Sharpe complet,TPR,0.064724
+57 liquides,Markowitz Sharpe complet,MGR,0.056731
+57 liquides,Markowitz Sharpe complet,ATL,0.055438
+57 liquides,Markowitz Sharpe complet,CITY,0.049980
+57 liquides,Markowitz Sharpe complet,AL,0.048059
+57 liquides,Markowitz Sharpe complet,ARTES,0.046807
+57 liquides,Markowitz Sharpe complet,STPIL,0.043520
+57 liquides,Markowitz Sharpe complet,TJL,0.043228
+57 liquides,Markowitz Sharpe complet,BNA,0.038056
+57 liquides,Markowitz Sharpe complet,PGH,0.036313
+57 liquides,Markowitz Sharpe complet,MPBS,0.035969
+57 liquides,Markowitz Sharpe complet,CIL,0.035539
+57 liquides,Markowitz Sharpe complet,TJARI,0.032674
+57 liquides,Markowitz Sharpe complet,SPDIT,0.029362
+57 liquides,Markowitz Sharpe complet,SAM,0.028668
+57 liquides,Markowitz Sharpe complet,LNDOR,0.027539
+57 liquides,Markowitz Sharpe complet,TRE,0.020179
+57 liquides,Markowitz Sharpe complet,DH,0.017720
+57 liquides,Markowitz Sharpe complet,SOTET,0.017717
+57 liquides,Markowitz Sharpe complet,BT,0.017686
+57 liquides,Markowitz Sharpe complet,STA,0.014702
+57 liquides,Markowitz Sharpe complet,BNASS,0.012147
+57 liquides,Markowitz Sharpe complet,SOTUV,0.011046
+57 liquides,Markowitz Sharpe complet,ASSAD,0.010316
+57 liquides,Markowitz Sharpe complet,BHL,0.005880
+57 liquides,Markowitz Sharpe complet,SAH,0.004950
+57 liquides,Markowitz Sharpe complet,SMART,0.004931
+57 liquides,Markowitz Sharpe complet,PLAST,0.003920
+57 liquides,Markowitz Sharpe complet,STAR,0.002477
+57 liquides,Markowitz Sharpe complet,BIAT,0.001932
+57 liquides,Markowitz variance minimale complète,BT,0.091105
+57 liquides,Markowitz variance minimale complète,AL,0.042329
+57 liquides,Markowitz variance minimale complète,WIFAK,0.039296
+57 liquides,Markowitz variance minimale complète,MGR,0.038396
+57 liquides,Markowitz variance minimale complète,AB,0.034781
+57 liquides,Markowitz variance minimale complète,BIAT,0.033527
+57 liquides,Markowitz variance minimale complète,NAKL,0.033174
+57 liquides,Markowitz variance minimale complète,AMV,0.032874
+57 liquides,Markowitz variance minimale complète,ATL,0.031910
+57 liquides,Markowitz variance minimale complète,SFBT,0.030904
+57 liquides,Markowitz variance minimale complète,OTH,0.029408
+57 liquides,Markowitz variance minimale complète,STPIL,0.028055
+57 liquides,Markowitz variance minimale complète,CC,0.024032
+57 liquides,Markowitz variance minimale complète,CITY,0.024000
+57 liquides,Markowitz variance minimale complète,STPAP,0.022660
+57 liquides,Markowitz variance minimale complète,SAH,0.021789
+57 liquides,Markowitz variance minimale complète,SOTUV,0.021780
+57 liquides,Markowitz variance minimale complète,ARTES,0.020759
+57 liquides,Markowitz variance minimale complète,SOMOC,0.020758
+57 liquides,Markowitz variance minimale complète,TAIR,0.019945
+57 liquides,Markowitz variance minimale complète,TRE,0.019777
+57 liquides,Markowitz variance minimale complète,SPDIT,0.019611
+57 liquides,Markowitz variance minimale complète,UMED,0.018968
+57 liquides,Markowitz variance minimale complète,STB,0.018655
+57 liquides,Markowitz variance minimale complète,SAM,0.017616
+57 liquides,Markowitz variance minimale complète,SMART,0.016426
+57 liquides,Markowitz variance minimale complète,CIL,0.015499
+57 liquides,Markowitz variance minimale complète,BNASS,0.014936
+57 liquides,Markowitz variance minimale complète,TLS,0.014330
+57 liquides,Markowitz variance minimale complète,UIB,0.014306
+57 liquides,Markowitz variance minimale complète,NBL,0.013754
+57 liquides,Markowitz variance minimale complète,TJL,0.013505
+57 liquides,Markowitz variance minimale complète,PGH,0.013124
+57 liquides,Markowitz variance minimale complète,BNA,0.012873
+57 liquides,Markowitz variance minimale complète,LNDOR,0.012504
+57 liquides,Markowitz variance minimale complète,SIAME,0.011889
+57 liquides,Markowitz variance minimale complète,CELL,0.010820
+57 liquides,Markowitz variance minimale complète,STA,0.010812
+57 liquides,Markowitz variance minimale complète,ICF,0.009745
+57 liquides,Markowitz variance minimale complète,MPBS,0.009346
+57 liquides,Markowitz variance minimale complète,SOTET,0.008140
+57 liquides,Markowitz variance minimale complète,ECYCL,0.008052
+57 liquides,Markowitz variance minimale complète,DH,0.007936
+57 liquides,Markowitz variance minimale complète,BHL,0.006725
+57 liquides,Markowitz variance minimale complète,TGH,0.006549
+57 liquides,Markowitz variance minimale complète,TPR,0.005969
+57 liquides,Markowitz variance minimale complète,MNP,0.005244
+57 liquides,Markowitz variance minimale complète,PLAST,0.004550
+57 liquides,Markowitz variance minimale complète,BTE,0.004173
+57 liquides,Markowitz variance minimale complète,SOKNA,0.003966
+57 liquides,Markowitz variance minimale complète,BH,0.003016
+57 liquides,Markowitz variance minimale complète,SCB,0.002706
+57 liquides,Markowitz variance minimale complète,STAR,0.002130
+57 liquides,Markowitz variance minimale complète,ATB,0.000869
+57 liquides,1/N,AB,0.017544
+57 liquides,1/N,AL,0.017544
+57 liquides,1/N,AMV,0.017544
+57 liquides,1/N,ARTES,0.017544
+57 liquides,1/N,ASSAD,0.017544
+57 liquides,1/N,ATB,0.017544
+57 liquides,1/N,ATL,0.017544
+57 liquides,1/N,BH,0.017544
+57 liquides,1/N,BHL,0.017544
+57 liquides,1/N,BIAT,0.017544
+57 liquides,1/N,BNA,0.017544
+57 liquides,1/N,BNASS,0.017544
+57 liquides,1/N,BT,0.017544
+57 liquides,1/N,BTE,0.017544
+57 liquides,1/N,CC,0.017544
+57 liquides,1/N,CELL,0.017544
+57 liquides,1/N,CIL,0.017544
+57 liquides,1/N,CITY,0.017544
+57 liquides,1/N,DH,0.017544
+57 liquides,1/N,ECYCL,0.017544
+57 liquides,1/N,ICF,0.017544
+57 liquides,1/N,LNDOR,0.017544
+57 liquides,1/N,MGR,0.017544
+57 liquides,1/N,MNP,0.017544
+57 liquides,1/N,MPBS,0.017544
+57 liquides,1/N,NAKL,0.017544
+57 liquides,1/N,NBL,0.017544
+57 liquides,1/N,OTH,0.017544
+57 liquides,1/N,PGH,0.017544
+57 liquides,1/N,PLAST,0.017544
+57 liquides,1/N,SAH,0.017544
+57 liquides,1/N,SAM,0.017544
+57 liquides,1/N,SCB,0.017544
+57 liquides,1/N,SFBT,0.017544
+57 liquides,1/N,SIAME,0.017544
+57 liquides,1/N,SMART,0.017544
+57 liquides,1/N,SOKNA,0.017544
+57 liquides,1/N,SOMOC,0.017544
+57 liquides,1/N,SOTET,0.017544
+57 liquides,1/N,SOTUV,0.017544
+57 liquides,1/N,SPDIT,0.017544
+57 liquides,1/N,STA,0.017544
+57 liquides,1/N,STAR,0.017544
+57 liquides,1/N,STB,0.017544
+57 liquides,1/N,STPAP,0.017544
+57 liquides,1/N,STPIL,0.017544
+57 liquides,1/N,TAIR,0.017544
+57 liquides,1/N,TGH,0.017544
+57 liquides,1/N,TJARI,0.017544
+57 liquides,1/N,TJL,0.017544
+57 liquides,1/N,TLNET,0.017544
+57 liquides,1/N,TLS,0.017544
+57 liquides,1/N,TPR,0.017544
+57 liquides,1/N,TRE,0.017544
+57 liquides,1/N,UIB,0.017544
+57 liquides,1/N,UMED,0.017544
+57 liquides,1/N,WIFAK,0.017544
+57 liquides,HRP,BT,0.064031
+57 liquides,HRP,WIFAK,0.038306
+57 liquides,HRP,AMV,0.033678
+57 liquides,HRP,CC,0.032768
+57 liquides,HRP,AL,0.031806
+57 liquides,HRP,CITY,0.031699
+57 liquides,HRP,MGR,0.031216
+57 liquides,HRP,BIAT,0.028565
+57 liquides,HRP,SAH,0.027601
+57 liquides,HRP,STPIL,0.025807
+57 liquides,HRP,TRE,0.024371
+57 liquides,HRP,BNA,0.023601
+57 liquides,HRP,OTH,0.023513
+57 liquides,HRP,ATL,0.023032
+57 liquides,HRP,AB,0.021899
+57 liquides,HRP,SMART,0.021651
+57 liquides,HRP,SFBT,0.021177
+57 liquides,HRP,TJL,0.020195
+57 liquides,HRP,STB,0.019805
+57 liquides,HRP,STAR,0.018565
+57 liquides,HRP,ARTES,0.017394
+57 liquides,HRP,SAM,0.017058
+57 liquides,HRP,NAKL,0.016803
+57 liquides,HRP,PGH,0.016716
+57 liquides,HRP,STPAP,0.016564
+57 liquides,HRP,TPR,0.016466
+57 liquides,HRP,NBL,0.016101
+57 liquides,HRP,SOTUV,0.015456
+57 liquides,HRP,SPDIT,0.015419
+57 liquides,HRP,SIAME,0.014890
+57 liquides,HRP,TAIR,0.014505
+57 liquides,HRP,TJARI,0.014251
+57 liquides,HRP,UIB,0.014247
+57 liquides,HRP,UMED,0.014244
+57 liquides,HRP,BNASS,0.014191
+57 liquides,HRP,TLS,0.013573
+57 liquides,HRP,BH,0.013415
+57 liquides,HRP,CIL,0.012520
+57 liquides,HRP,LNDOR,0.012113
+57 liquides,HRP,DH,0.012053
+57 liquides,HRP,STA,0.011339
+57 liquides,HRP,ATB,0.011257
+57 liquides,HRP,SOMOC,0.010985
+57 liquides,HRP,ICF,0.010407
+57 liquides,HRP,TLNET,0.009796
+57 liquides,HRP,SOTET,0.009702
+57 liquides,HRP,MNP,0.009634
+57 liquides,HRP,ECYCL,0.008534
+57 liquides,HRP,CELL,0.007939
+57 liquides,HRP,SCB,0.007345
+57 liquides,HRP,BTE,0.007041
+57 liquides,HRP,SOKNA,0.006264
+57 liquides,HRP,BHL,0.006202
+57 liquides,HRP,PLAST,0.006139
+57 liquides,HRP,MPBS,0.005698
+57 liquides,HRP,ASSAD,0.005355
+57 liquides,HRP,TGH,0.005096
+57 liquides,Top-3 liquidité Markowitz (contrôle),BIAT,0.546233
+57 liquides,Top-3 liquidité Markowitz (contrôle),SAH,0.453767

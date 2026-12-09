@@ -1,0 +1,7 @@
+Univers,cluster,taille,medoide,rendement_annualise_median,volatilite_annualisee_median,skewness_median,cvar_95_median,beta_median
+75 titres,1,44,UMED,0.210162,0.199828,0.510207,-0.027578,0.397932
+75 titres,2,30,SIPHA,-0.029158,0.306146,-0.062316,-0.044437,0.199510
+75 titres,3,1,PLTU,0.059047,0.054246,10.394654,-0.000049,-0.002967
+57 liquides,1,24,TRE,0.153038,0.241366,0.217868,-0.034982,0.385035
+57 liquides,2,22,SOTUV,0.245490,0.187954,0.819290,-0.023502,0.649116
+57 liquides,3,11,TGH,0.024872,0.386907,-0.085340,-0.045148,0.319054

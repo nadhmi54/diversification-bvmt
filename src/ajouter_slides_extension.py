@@ -1,0 +1,285 @@
+"""Ajoute les slides de l'Extension A à la présentation BVMT.
+
+Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
+existantes, insère quatre slides avant la conclusion et écrit
+reports/Presentation_BVMT_v4.pptx.
+"""
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE_TYPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
+
+RACINE = Path(__file__).resolve().parent.parent
+ENTREE = RACINE / "reports" / "Presentation_BVMT_v3.pptx"
+SORTIE = RACINE / "reports" / "Presentation_BVMT_v4.pptx"
+
+NAVY = RGBColor(0x1F, 0x3A, 0x5F)
+ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
+DARK = RGBColor(0x1B, 0x24, 0x30)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+GREY = RGBColor(0x5A, 0x6B, 0x7F)
+
+
+def clone_slide(prs: Presentation, src):
+    """Clone une slide (sans image, pour éviter les relations cassées)."""
+    new = prs.slides.add_slide(src.slide_layout)
+    for sh in list(new.shapes):
+        sh._element.getparent().remove(sh._element)
+    for sh in src.shapes:
+        if sh.shape_type == MSO_SHAPE_TYPE.PICTURE:
+            continue
+        new.shapes._spTree.append(copy.deepcopy(sh._element))
+    return new
+
+
+def shape_by_name(slide, name):
+    for sh in slide.shapes:
+        if sh.name == name:
+            return sh
+    raise KeyError(f"{name} absent de la slide")
+
+
+def set_text(shape, texte: str):
+    """Remplace le texte en conservant la mise en forme du premier run."""
+    p = shape.text_frame.paragraphs[0]
+    runs = list(p.runs)
+    if runs:
+        runs[0].text = texte
+        for r in runs[1:]:
+            r._r.getparent().remove(r._r)
+    else:
+        p.add_run().text = texte
+
+
+def set_body(shape, blocs):
+    """blocs = [(texte, gras, taille, couleur), ...] ; vide = saut de ligne."""
+    tf = shape.text_frame
+    tf.clear()
+    tf.word_wrap = True
+    for i, (texte, gras, taille, couleur) in enumerate(blocs):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.space_after = Pt(5)
+        p.line_spacing = 1.0
+        r = p.add_run()
+        r.text = texte
+        r.font.bold = gras
+        r.font.size = Pt(taille)
+        r.font.color.rgb = couleur
+
+
+def add_table(slide, donnees, left, top, width, height, largeurs, col_orange=()):
+    nlig, ncol = len(donnees), len(donnees[0])
+    shape = slide.shapes.add_table(nlig, ncol, Inches(left), Inches(top), Inches(width), Inches(height))
+    table = shape.table
+    table.first_row = True
+    table.horz_banding = False
+    for i, w in enumerate(largeurs):
+        table.columns[i].width = Inches(w)
+    for r, ligne in enumerate(donnees):
+        table.rows[r].height = Inches(height / nlig)
+        for c, valeur in enumerate(ligne):
+            cell = table.cell(r, c)
+            cell.margin_left = Inches(0.06)
+            cell.margin_right = Inches(0.06)
+            cell.margin_top = Inches(0.02)
+            cell.margin_bottom = Inches(0.02)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = NAVY if r == 0 else WHITE
+            tf = cell.text_frame
+            tf.clear()
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.CENTER
+            run = p.add_run()
+            run.text = str(valeur)
+            run.font.size = Pt(11 if r == 0 else 12)
+            run.font.bold = r == 0 or c in col_orange
+            run.font.color.rgb = WHITE if r == 0 else (ORANGE if c in col_orange else DARK)
+    return shape
+
+
+def nouvelle_slide(prs, modele, titre, sous_titre, note):
+    s = clone_slide(prs, modele)
+    for sh in list(s.shapes):
+        if sh.has_table:
+            sh._element.getparent().remove(sh._element)
+    set_text(shape_by_name(s, "Text 0"), titre)
+    set_text(shape_by_name(s, "TextBox 25"), sous_titre)
+    set_text(shape_by_name(s, "TextBox 860"), note)
+    set_text(shape_by_name(s, "Text_etape6"), "7. Extension A")
+    return s
+
+
+def main():
+    prs = Presentation(ENTREE)
+    modele_texte = prs.slides[21]  # slide 22 : titre + texte + tableau
+    modele_image = prs.slides[20]  # slide 21 : titre + texte + image
+    nouvelles = []
+
+    # ---------------------------------------------------------------- 1. protocole
+    s1 = nouvelle_slide(
+        prs, modele_texte,
+        "Extension A : un titre par cluster, vraiment ?",
+        "Apprentissage 2023-2025 · test 2026 · tous les choix sont faits sur l'apprentissage",
+        "Un médoïde n'est pas le meilleur titre : c'est le plus central. Le portefeuille de clusters est une contrainte, pas une optimisation.",
+    )
+    body = shape_by_name(s1, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(0.6), Inches(2.02), Inches(6.3), Inches(3.05)
+    set_body(body, [
+        ("Le protocole", True, 13, NAVY),
+        ("5 features recalculées sur 2023-2025", False, 11.5, DARK),
+        ("Standardisation puis k-means, k = 3", False, 11.5, DARK),
+        ("Un médoïde par cluster = titre le plus central", False, 11.5, DARK),
+        ("Trois portefeuilles sur les mêmes médoïdes", False, 11.5, DARK),
+        ("", False, 5, DARK),
+        ("La comparaison équitable", True, 13, NAVY),
+        ("Mêmes titres, poids différents : EW, Markowitz, variance minimale.", False, 11.5, DARK),
+        ("Références : Markowitz complet, 1/N, HRP, Top-3 liquidité.", False, 11.5, DARK),
+    ])
+    droite = s1.shapes.add_textbox(Inches(7.2), Inches(2.02), Inches(5.5), Inches(3.05))
+    set_body(droite, [
+        ("75 titres — 44 / 30 / 1", True, 13, NAVY),
+        ("UMED · SIPHA · PLTU", True, 12.5, ORANGE),
+        ("PLTU : 98 % de rendements nuls, 4 % de séances échangées.", False, 11.5, DARK),
+        ("", False, 5, DARK),
+        ("57 liquides — 24 / 22 / 11", True, 13, NAVY),
+        ("TRE · SOTUV · TGH", True, 12.5, ORANGE),
+        ("Aucun singleton : le portefeuille reste diversifié.", False, 11.5, DARK),
+        ("", False, 5, DARK),
+        ("HRP", True, 13, NAVY),
+        ("Alternative hiérarchique, sans rendement espéré ni inversion de matrice.", False, 11.5, DARK),
+    ])
+    nouvelles.append(s1)
+
+    # ---------------------------------------------------------------- 2. résultats
+    s2 = nouvelle_slide(
+        prs, modele_texte,
+        "Extension A : le portefeuille de clusters sous-performe",
+        "Sharpe et Sortino hors échantillon (2026) · poids fixés sur 2023-2025",
+        "Le problème vient du nombre de titres et du choix des médoïdes, pas de Markowitz. HRP est proche de 1/N avec moins de turnover.",
+    )
+    body = shape_by_name(s2, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.85), Inches(2.02), Inches(4.85), Inches(3.0)
+    set_body(body, [
+        ("75 titres", True, 13, NAVY),
+        ("PLTU singleton → EW −0,66 ; Markowitz sur 3 médoïdes = 100 % UMED → −0,52.", False, 11.5, DARK),
+        ("", False, 5, DARK),
+        ("57 liquides", True, 13, NAVY),
+        ("EW 1,42 ; Markowitz 1,97 ; mais 3,77 pour l'univers complet et 3,54 pour 1/N.", False, 11.5, DARK),
+        ("", False, 5, DARK),
+        ("Comparaison équitable", True, 13, NAVY),
+        ("À titres identiques, Markowitz améliore (1,42 → 1,97) ; à méthode identique, 3 titres coûtent 1,80 point de Sharpe.", False, 11.5, DARK),
+    ])
+    add_table(
+        s2,
+        [
+            ["Portefeuille", "Sharpe 75", "Sharpe 57", "Sortino 75", "Sortino 57"],
+            ["Clusters EW", "−0,66", "1,42", "−0,92", "2,24"],
+            ["Clusters Markowitz", "−0,52", "1,97", "−0,70", "3,41"],
+            ["Markowitz complet", "3,83", "3,77", "6,49", "6,18"],
+            ["1/N", "3,82", "3,54", "6,17", "5,61"],
+            ["HRP", "3,46", "3,56", "5,64", "5,72"],
+            ["Tunindex", "2,64", "2,64", "4,14", "4,14"],
+        ],
+        left=0.6, top=2.02, width=7.0, height=2.95,
+        largeurs=[2.35, 1.15, 1.15, 1.18, 1.17],
+        col_orange=(4,),
+    )
+    nouvelles.append(s2)
+
+    # ---------------------------------------------------------------- 3. secteurs
+    s3 = nouvelle_slide(
+        prs, modele_image,
+        "Les clusters ne sont pas des secteurs",
+        "Classification BVMT (ICB) · train 2023-2025 · 75 titres et 57 liquides",
+        "Les clusters séparent la liquidité et le bêta, pas les secteurs. Pour une diversification sectorielle, contraindre le clustering par secteur.",
+    )
+    note = shape_by_name(s3, "note_box2")
+    note.top = Inches(4.78)
+    txt_note = shape_by_name(s3, "TextBox 860")
+    txt_note.top = Inches(4.85)
+    txt_note.width = Inches(11.88)
+    pic = s3.shapes.add_picture(str(RACINE / "reports" / "extension_a" / "secteurs_clusters.png"),
+                                Inches(0.6), Inches(1.98), width=Inches(7.1))
+    body = shape_by_name(s3, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(8.0), Inches(2.0), Inches(4.7), Inches(2.7)
+    set_body(body, [
+        ("75 titres", True, 12.5, NAVY),
+        ("Cluster 1 : 50 % financier, 23 % consommation, 20 % industries.", False, 10.5, DARK),
+        ("Cluster 2 : 37 % consommation, 33 % industries, 20 % financier.", False, 10.5, DARK),
+        ("Cluster 3 : PLTU seul.", False, 10.5, DARK),
+        ("", False, 4, DARK),
+        ("57 liquides", True, 12.5, NAVY),
+        ("Cluster 1 : 46 % financier. Clusters 2 et 3 : consommation, industries et finance mélangés.", False, 10.5, DARK),
+        ("", False, 4, DARK),
+        ("Indépendance cluster × secteur", True, 12.5, NAVY),
+        ("V de Cramér = 0,24 ; p = 0,40 (75) et p = 0,60 (57).", False, 10.5, DARK),
+    ])
+    nouvelles.append(s3)
+
+    # ---------------------------------------------------------------- 4. anomalies
+    s4 = nouvelle_slide(
+        prs, modele_texte,
+        "SOTET et AB : deux anomalies liquides",
+        "Comptes 2025 et performance 2026 · prix ajustés · sources CMF et sociétés",
+        "Les deux titres entrent dans Markowitz complet (AB 9,4 %, SOTET 1,6 % sur 75) : sélection faite sans information 2026.",
+    )
+    body = shape_by_name(s4, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.25), Inches(2.02), Inches(5.45), Inches(3.0)
+    set_body(body, [
+        ("SOTETEL", True, 13, NAVY),
+        ("CA 2025 76,3 MD (+7,8 %) ; RN 4,66 MD (+13,4 %). T1 2026 : EBITDA +118,7 %. Mais cours +358 % et PER 5,1 → 23,2 : revalorisation + momentum.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Amen Bank", True, 13, NAVY),
+        ("RN consolidé 2025 264,8 MD (+8,7 %) ; BPA 7,584 DT. Cours +93,5 %, PER 6,3 → 12,1, P/B 1,75. 2e titre le plus liquide.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Lecture", True, 13, NAVY),
+        ("Fondamentaux réels, mais une seule trajectoire 2026 ne fait pas une règle.", False, 10.8, DARK),
+    ])
+    add_table(
+        s4,
+        [
+            ["Titre", "2024", "2025", "2026 YTD", "PER 2026", "P/B 2026"],
+            ["SOTET", "+110,3 %", "−18,3 %", "+357,8 %", "23,2", "3,1"],
+            ["AB", "+38,2 %", "+47,2 %", "+93,5 %", "12,1", "1,8"],
+        ],
+        left=0.6, top=2.05, width=6.35, height=1.75,
+        largeurs=[0.95, 1.15, 1.05, 1.25, 0.95, 1.0],
+        col_orange=(3, 4),
+    )
+    cumul = s4.shapes.add_textbox(Inches(0.6), Inches(4.0), Inches(6.35), Inches(0.7))
+    set_body(cumul, [
+        ("Cumul 2023-2026 : SOTET +860 %, AB +510 %", True, 12, ORANGE),
+        ("2023 : +22,0 % / +55,0 %", False, 11, DARK),
+    ])
+    nouvelles.append(s4)
+
+    # ---------------------------------------------------------------- ordre : avant la conclusion
+    xml_slides = prs.slides._sldIdLst
+    elements = list(xml_slides)
+    conclusion = elements[22]
+    xml_slides.remove(conclusion)
+    xml_slides.append(conclusion)
+
+    # ---------------------------------------------------------------- conclusion mise à jour
+    derniere = prs.slides[26]
+    set_text(shape_by_name(derniere, "Text_etape6"), "7. Extension A")
+    txt6 = shape_by_name(derniere, "Text 6")
+    # On ne touche qu'au troisième paragraphe : le style (blanc, 16 pt, aligné
+    # à gauche) et le bloc orange restent ceux de la conclusion d'origine.
+    ps = txt6.text_frame.paragraphs
+    if len(ps) >= 3 and ps[2].runs:
+        ps[2].runs[0].text = "≈ 30 titres ; 1/N presque aussi bon ; un titre par cluster sous-performe"
+
+    prs.save(SORTIE)
+    print("Écrit", SORTIE, "avec", len(prs.slides), "slides")
+
+
+if __name__ == "__main__":
+    main()

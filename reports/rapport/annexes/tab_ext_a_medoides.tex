@@ -1,0 +1,14 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Profils médians des clusters d'apprentissage et médoïdes (5 features, train 2023-2025)}\label{tab:ext-a-medoides}
+{\setlength{\tabcolsep}{3pt}\begin{tabular}{llrlrrrrr}\toprule
+Univers & Cluster & $n$ & Médoïde & Rdt médian & Vol.\ médiane & Skew.\ médian & CVaR 95\,\% & Bêta médian \\ \midrule
+75 titres & 1 & 44 & \textbf{UMED} & 21{,}0~\% & 20{,}0~\% & 0{,}51 & $-$2{,}8~\% & 0{,}40 \\
+ & 2 & 30 & \textbf{SIPHA} & $-$2{,}9~\% & 30{,}6~\% & $-$0{,}06 & $-$4{,}4~\% & 0{,}20 \\
+ & 3 & 1 & \textbf{PLTU} & 5{,}9~\% & 5{,}4~\% & 10{,}39 & $-$0{,}0~\% & $-$0{,}00 \\
+\midrule
+57 liquides & 1 & 24 & \textbf{TRE} & 15{,}3~\% & 24{,}1~\% & 0{,}22 & $-$3{,}5~\% & 0{,}39 \\
+ & 2 & 22 & \textbf{SOTUV} & 24{,}5~\% & 18{,}8~\% & 0{,}82 & $-$2{,}4~\% & 0{,}65 \\
+ & 3 & 11 & \textbf{TGH} & 2{,}5~\% & 38{,}7~\% & $-$0{,}09 & $-$4{,}5~\% & 0{,}32 \\
+\bottomrule\end{tabular}}
+\par\smallskip{\footnotesize Les colonnes sont les médianes des 5 features dans le cluster. Le médoïde est le titre qui minimise la somme des distances standardisées aux autres titres du cluster. Un cluster de taille 1 (PLTU) est un point isolé : le médoïde est le titre lui-même.}
+\end{table}
