@@ -18,6 +18,8 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
 | Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `reports/comparaison_markowitz_clusters/` |
+| S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
+| Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit : données, paramètres, Markowitz, segmentation, anomalies, fiche par titre ; réglages pour explorer | `app/` |
 
 ## Structure
@@ -29,7 +31,8 @@ data/raw/                données brutes — NON versionnées (voir ci-dessous),
 data/interim/            extractions intermédiaires des bulletins 2026
 data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/processed/s4/, de la S4b dans data/processed/s4_5f/
 data/s3/                 sorties de la S3
-reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz (CSV, figures, contrôles)
+reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz et clusters k=3 train-only (CSV, figures, contrôles)
+reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
 reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, pages/, commun.py, verifier_coherence.py)
 reports/                 note qualité (S2), rapport PDF de la S3, présentation, texte de présentation, explications frontière et choix de k
@@ -56,6 +59,12 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/S3_S4_complet.ipyn
 
 # Markowitz avec sélection de titres (≈ 30 s) — depuis la racine du projet
 python src/markowitz_selection.py                         # -> reports/comparaison_markowitz_clusters/
+
+# Extension A : clusters train-only, HRP, secteurs, drawdown (~ 20 s)
+python src/extension_a.py                                 # -> reports/extension_a/
+
+# Comparaison Markowitz vs clustering : médoïdes k=3 au format détaillé (~ 10 s)
+python src/portefeuille_k3.py                             # -> reports/comparaison_markowitz_clusters/clusters_train_*.csv
 
 # tableaux du rapport pour cette partie — depuis reports/rapport/
 python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
@@ -103,6 +112,50 @@ sont des **heuristiques** : l'optimum exact sous contrainte de cardinalité est 
 **Contrôle.** Les rendements et la liquidité de 2026 remplacés par du bruit donnent exactement les mêmes sélections :
 aucune information du test n'a servi aux choix.
 
+## S5 / Extension A : Markowitz vs clustering
+
+Question : l'idée de l'article — un titre par groupe — fait-elle mieux qu'un Markowitz classique ?
+Protocole strict : apprentissage 2023-2025, test 2026 ; les 5 features (rendement, volatilité, skewness,
+CVaR 95 %, bêta), la standardisation et le k-means ($k=3$, k-means++, 50 départs, graine 42) sont estimés
+sur le train uniquement. Le médoïde d'un cluster est le titre le plus proche du centre (distance euclidienne
+dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
+
+**Scripts et sorties**
+
+| Élément | Chemin |
+|---|---|
+| Analyse Extension A (clusters, HRP, secteurs, drawdown) | `src/extension_a.py` → `reports/extension_a/` |
+| Médoïdes k=3 au format détaillé | `src/portefeuille_k3.py` → `reports/comparaison_markowitz_clusters/` |
+| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A ») |
+| Présentation | `reports/Presentation_BVMT_v4.pptx` (4 slides avant la conclusion) |
+
+Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
+`portefeuille_cluster_75.csv`, `portefeuille_cluster_57.csv`, `metriques_cluster_IS_OOS.csv`
+(dans `reports/comparaison_markowitz_clusters/`).
+
+**Résultats (Sharpe OOS 2026)**
+
+| Portefeuille | 75 titres | 57 liquides |
+|---|---|---|
+| Markowitz complet | 3,83 (35 titres) | 3,77 (32 titres) |
+| Markowitz top-N (validation 2025) | 3,79 (33 titres) | 3,77 (32 titres) |
+| Clusters EW (3 médoïdes) | −0,66 | 3,28 |
+| Clusters Markowitz (mêmes 3 titres) | −0,52 (100 % UMED) | 1,82 (100 % SOTUV) |
+| Clusters variance minimale | −3,45 | 2,89 |
+| 1/N | 3,82 | 3,54 |
+| HRP | 3,46 | 3,56 |
+| Tunindex | 2,64 | 2,64 |
+
+- Sur 75 titres, le cluster singleton PLTU ruine le portefeuille : PLTU est presque jamais échangé.
+- Sur 57 liquides, l'équipondération des 3 médoïdes (ICF, SOTUV, MNP) fait 3,28, mais Markowitz sur ces
+  mêmes 3 titres se concentre sur SOTUV et tombe à 1,82. Le clustering ne bat ni Markowitz complet ni 1/N.
+- Les clusters ne sont pas des secteurs (V de Cramér 0,24 ; $p$ = 0,40 à 0,60).
+- HRP est proche de 1/N avec un turnover plus faible ; SOTET et AB sont des anomalies liquides justifiées
+  par les comptes 2025 et les communiqués 2026, pas par une simple illiquidité.
+
+Interprétation : le problème vient du nombre de titres (3) et du choix des médoïdes, pas de l'optimisation
+de Markowitz. Un portefeuille de trois titres centraux est trop fragile pour la BVMT.
+
 ### Interface (Streamlit)
 
 L'interface présente tout le projet dans le navigateur : données, paramètres, Markowitz, segmentation, anomalies
@@ -145,6 +198,7 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |
 | Markowitz | Frontière efficiente interactive, poids du Sharpe maximal et de la variance minimale | taux sans risque, titres liquides seulement |
 | Sélection Markowitz | Sharpe IS et OOS selon N, N retenu sur l'apprentissage, combinaisons retenues | univers, objectif, méthode |
+| Comparaison | Markowitz vs clustering : tableau IS/OOS, valeur cumulée 2026, drawdown, médoïdes | univers, portefeuille de référence |
 | Segmentation | Vote des 4 critères pour k, carte des groupes, profil de chaque groupe | espace (7F, 5F, ACP, RV), k, titres liquides seulement |
 | Anomalies | Scores Isolation Forest, nature de chaque anomalie, stabilité sur 12 tests | espace, taux de contamination, titres liquides seulement |
 | Fiche titre | Features en écarts-types, groupe dans chaque espace, anomalie ou non, cours | choix du titre |
@@ -183,7 +237,7 @@ app/
   Accueil.py               page d'accueil (point d'entrée)
   commun.py                chargement des données et calculs partagés (Markowitz, k-means, Isolation Forest)
   verifier_coherence.py    contrôle : l'interface redonne les résultats des notebooks
-  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Sélection Markowitz)
+  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Sélection Markowitz, Comparaison)
 .streamlit/config.toml     couleurs de l'interface
 ```
 

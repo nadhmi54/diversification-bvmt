@@ -102,7 +102,7 @@ def medoides_table():
     L[-1] = r"\bottomrule\end{tabular}}"
     L.append(
         r"\par\smallskip{\footnotesize Les colonnes sont les médianes des 5 features dans le cluster. "
-        r"Le médoïde est le titre qui minimise la somme des distances standardisées aux autres titres du cluster. "
+        r"Le médoïde est le titre le plus proche du centre du cluster (distance euclidienne dans l'espace standardisé). "
         r"Un cluster de taille 1 (PLTU) est un point isolé : le médoïde est le titre lui-même.}"
     )
     L.append(r"\end{table}")

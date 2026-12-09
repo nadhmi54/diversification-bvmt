@@ -37,14 +37,14 @@ Univers,ticker,cluster,medoide,distance_au_centre
 75 titres,OTH,1,False,0.916039
 75 titres,PGH,1,False,1.111956
 75 titres,PLAST,2,False,1.130531
-75 titres,PLTU,3,False,0.000000
+75 titres,PLTU,3,True,0.000000
 75 titres,SAH,1,False,1.295247
 75 titres,SAM,1,False,0.943414
 75 titres,SCB,2,False,2.007434
 75 titres,SFBT,1,False,2.477794
 75 titres,SIAME,2,False,0.976829
 75 titres,SIMPA,1,False,3.385747
-75 titres,SIPHA,2,False,0.389196
+75 titres,SIPHA,2,True,0.389196
 75 titres,SITS,2,False,1.324495
 75 titres,SMART,1,False,0.743934
 75 titres,SMD,2,False,1.710382
@@ -72,7 +72,7 @@ Univers,ticker,cluster,medoide,distance_au_centre
 75 titres,UADH,2,False,1.744440
 75 titres,UBCI,1,False,0.892678
 75 titres,UIB,1,False,1.469162
-75 titres,UMED,1,False,0.432325
+75 titres,UMED,1,True,0.432325
 75 titres,WIFAK,1,False,1.482960
 57 liquides,AB,2,False,2.258376
 57 liquides,AL,1,False,1.510046
@@ -94,10 +94,10 @@ Univers,ticker,cluster,medoide,distance_au_centre
 57 liquides,CITY,2,False,1.393594
 57 liquides,DH,2,False,1.190741
 57 liquides,ECYCL,1,False,2.089174
-57 liquides,ICF,1,False,0.735341
+57 liquides,ICF,1,True,0.735341
 57 liquides,LNDOR,1,False,0.903606
 57 liquides,MGR,2,False,1.685016
-57 liquides,MNP,3,False,0.619224
+57 liquides,MNP,3,True,0.619224
 57 liquides,MPBS,1,False,2.248099
 57 liquides,NAKL,1,False,0.954972
 57 liquides,NBL,1,False,1.488590
@@ -113,7 +113,7 @@ Univers,ticker,cluster,medoide,distance_au_centre
 57 liquides,SOKNA,3,False,1.508877
 57 liquides,SOMOC,3,False,1.467383
 57 liquides,SOTET,1,False,0.794104
-57 liquides,SOTUV,2,False,0.582981
+57 liquides,SOTUV,2,True,0.582981
 57 liquides,SPDIT,1,False,0.860331
 57 liquides,STA,1,False,1.375980
 57 liquides,STAR,1,False,1.360788

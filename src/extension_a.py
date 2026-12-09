@@ -7,7 +7,7 @@ Protocole strict, identique à la section 18 du rapport :
 Tous les choix sont faits sur l'apprentissage :
   1. calcul des 5 features (rendement, volatilité, skewness, CVaR 95 %, bêta) ;
   2. standardisation, k-means k = 3 (k-means++, 50 départs, graine 42) ;
-  3. un médoïde par cluster (titre minimisant la somme des distances aux autres) ;
+  3. un médoïde par cluster (titre le plus proche du centre, distance euclidienne) ;
   4. poids des portefeuilles.
 
 Portefeuilles comparés, pour l'univers des 75 titres et celui des 57 liquides :
@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.cluster.hierarchy import linkage
-from scipy.spatial.distance import cdist, squareform
+from scipy.spatial.distance import squareform
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
@@ -90,14 +90,13 @@ def segmenter(F: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
 
 
 def medoides(Z: pd.DataFrame, lab: pd.Series) -> dict[int, str]:
-    """Médoïde = titre qui minimise la somme des distances aux autres titres du cluster."""
-    D = cdist(Z.values, Z.values)
+    """Médoïde = titre le plus proche du centre du cluster (distance euclidienne)."""
     med = {}
     for c in sorted(lab.unique()):
-        idx = list(Z.index[lab == c])
-        pos = [Z.index.get_loc(i) for i in idx]
-        sub = D[np.ix_(pos, pos)]
-        med[int(c)] = idx[int(np.argmin(sub.sum(axis=1)))]
+        idx = Z.index[lab == c]
+        centre = Z.loc[idx].mean()
+        d = np.linalg.norm(Z.loc[idx].values - centre.values, axis=1)
+        med[int(c)] = idx[int(np.argmin(d))]
     return med
 
 
@@ -295,11 +294,11 @@ def main() -> None:
     med_lignes, cl_lignes = [], []
     for univ, info in infos.items():
         F, Z, lab, med = info["F"], info["Z"], info["lab"], info["med"]
-        med_inv = {v: k for k, v in med.items()}
         for tk in lab.index:
-            cl_lignes.append({"Univers": univ, "ticker": tk, "cluster": int(lab[tk]),
-                              "medoide": tk == med_inv.get(tk),
-                              "distance_au_centre": float(np.linalg.norm(Z.loc[tk].values - Z[lab == lab[tk]].mean().values))})
+            cl = int(lab[tk])
+            cl_lignes.append({"Univers": univ, "ticker": tk, "cluster": cl,
+                              "medoide": tk == med[cl],
+                              "distance_au_centre": float(np.linalg.norm(Z.loc[tk].values - Z[lab == cl].mean().values))})
         for c in sorted(med):
             g = F[lab == c]
             med_lignes.append({"Univers": univ, "cluster": c, "taille": int(len(g)), "medoide": med[c],
@@ -375,6 +374,25 @@ def main() -> None:
     axes[0].legend(fontsize=7)
     fig.suptitle("Performance hors échantillon (2026), poids fixés sur 2023-2025", fontweight="bold")
     fig.tight_layout(); fig.savefig(OUT / "performance_oos.png", dpi=160); plt.close(fig)
+
+    # drawdown OOS (mêmes portefeuilles que la figure de performance)
+    poids_df = pd.DataFrame(tous_poids)
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.4), sharey=True)
+    for a, univ in zip(axes, ["75 titres", "57 liquides"]):
+        for nom in ["Clusters EW (1 titre par cluster)", "Clusters Markowitz (mêmes médoïdes)",
+                    "Markowitz Sharpe complet", "1/N", "HRP"]:
+            w = poids_df[(poids_df.Univers == univ) & (poids_df.Portefeuille == nom)].set_index("ticker")["poids"]
+            rr = np.expm1(Rte[w.index].values) @ w.values
+            valeur = np.exp(np.log1p(rr).cumsum())
+            a.plot(Rte.index, valeur / np.maximum.accumulate(valeur) - 1.0, label=nom, lw=1.6)
+        ti = t[t.index >= DEBUT_TEST]
+        valeur = np.exp(ti.cumsum())
+        a.plot(ti.index, valeur / np.maximum.accumulate(valeur) - 1.0, label="Tunindex", c="k", lw=1.2, ls="--")
+        a.set_title(univ); a.set_ylabel("drawdown")
+        a.tick_params(axis="x", rotation=30)
+    axes[0].legend(fontsize=7)
+    fig.suptitle("Drawdown hors échantillon (2026), poids fixés sur 2023-2025", fontweight="bold")
+    fig.tight_layout(); fig.savefig(OUT / "drawdown_oos.png", dpi=160); plt.close(fig)
 
     # barres Sharpe / Sortino OOS
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.4), sharey=True)

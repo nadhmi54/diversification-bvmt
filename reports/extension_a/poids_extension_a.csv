@@ -258,15 +258,13 @@ Univers,Portefeuille,ticker,poids
 75 titres,HRP,MPBS,0.002760
 75 titres,Top-3 liquidité Markowitz (contrôle),BIAT,0.546233
 75 titres,Top-3 liquidité Markowitz (contrôle),SAH,0.453767
-57 liquides,Clusters EW (1 titre par cluster),TRE,0.333333
+57 liquides,Clusters EW (1 titre par cluster),ICF,0.333333
 57 liquides,Clusters EW (1 titre par cluster),SOTUV,0.333333
-57 liquides,Clusters EW (1 titre par cluster),TGH,0.333333
-57 liquides,Clusters Markowitz (mêmes médoïdes),SOTUV,0.551735
-57 liquides,Clusters Markowitz (mêmes médoïdes),TRE,0.432138
-57 liquides,Clusters Markowitz (mêmes médoïdes),TGH,0.016127
-57 liquides,Clusters variance minimale (mêmes médoïdes),SOTUV,0.519566
-57 liquides,Clusters variance minimale (mêmes médoïdes),TRE,0.367703
-57 liquides,Clusters variance minimale (mêmes médoïdes),TGH,0.112731
+57 liquides,Clusters EW (1 titre par cluster),MNP,0.333333
+57 liquides,Clusters Markowitz (mêmes médoïdes),SOTUV,1.000000
+57 liquides,Clusters variance minimale (mêmes médoïdes),SOTUV,0.580086
+57 liquides,Clusters variance minimale (mêmes médoïdes),ICF,0.260780
+57 liquides,Clusters variance minimale (mêmes médoïdes),MNP,0.159134
 57 liquides,Markowitz Sharpe complet,AB,0.115346
 57 liquides,Markowitz Sharpe complet,TLS,0.066444
 57 liquides,Markowitz Sharpe complet,TPR,0.064724

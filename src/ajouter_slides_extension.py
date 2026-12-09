@@ -135,7 +135,7 @@ def main():
         ("Le protocole", True, 13, NAVY),
         ("5 features recalculées sur 2023-2025", False, 11.5, DARK),
         ("Standardisation puis k-means, k = 3", False, 11.5, DARK),
-        ("Un médoïde par cluster = titre le plus central", False, 11.5, DARK),
+        ("Un médoïde par cluster = titre le plus proche du centre", False, 11.5, DARK),
         ("Trois portefeuilles sur les mêmes médoïdes", False, 11.5, DARK),
         ("", False, 5, DARK),
         ("La comparaison équitable", True, 13, NAVY),
@@ -149,7 +149,7 @@ def main():
         ("PLTU : 98 % de rendements nuls, 4 % de séances échangées.", False, 11.5, DARK),
         ("", False, 5, DARK),
         ("57 liquides — 24 / 22 / 11", True, 13, NAVY),
-        ("TRE · SOTUV · TGH", True, 12.5, ORANGE),
+        ("ICF · SOTUV · MNP", True, 12.5, ORANGE),
         ("Aucun singleton : le portefeuille reste diversifié.", False, 11.5, DARK),
         ("", False, 5, DARK),
         ("HRP", True, 13, NAVY),
@@ -162,7 +162,7 @@ def main():
         prs, modele_texte,
         "Extension A : le portefeuille de clusters sous-performe",
         "Sharpe et Sortino hors échantillon (2026) · poids fixés sur 2023-2025",
-        "Le problème vient du nombre de titres et du choix des médoïdes, pas de Markowitz. HRP est proche de 1/N avec moins de turnover.",
+        "Le problème vient du nombre de titres et du choix des médoïdes, pas de Markowitz. Sur 57 liquides, Markowitz sur 3 titres se concentre sur SOTUV et fait moins bien que l'équipondération.",
     )
     body = shape_by_name(s2, "TextBox 27")
     body.left, body.top, body.width, body.height = Inches(7.85), Inches(2.02), Inches(4.85), Inches(3.0)
@@ -171,17 +171,17 @@ def main():
         ("PLTU singleton → EW −0,66 ; Markowitz sur 3 médoïdes = 100 % UMED → −0,52.", False, 11.5, DARK),
         ("", False, 5, DARK),
         ("57 liquides", True, 13, NAVY),
-        ("EW 1,42 ; Markowitz 1,97 ; mais 3,77 pour l'univers complet et 3,54 pour 1/N.", False, 11.5, DARK),
+        ("EW 3,28 ; Markowitz sur 3 médoïdes = 100 % SOTUV → 1,82 ; l'univers complet fait 3,77 et 1/N 3,54.", False, 11.5, DARK),
         ("", False, 5, DARK),
         ("Comparaison équitable", True, 13, NAVY),
-        ("À titres identiques, Markowitz améliore (1,42 → 1,97) ; à méthode identique, 3 titres coûtent 1,80 point de Sharpe.", False, 11.5, DARK),
+        ("À titres identiques, Markowitz dégrade (3,28 → 1,82) ; à méthode identique, les 3 médoïdes coûtent 0,49 point (3,28 vs 3,77).", False, 11.5, DARK),
     ])
     add_table(
         s2,
         [
             ["Portefeuille", "Sharpe 75", "Sharpe 57", "Sortino 75", "Sortino 57"],
-            ["Clusters EW", "−0,66", "1,42", "−0,92", "2,24"],
-            ["Clusters Markowitz", "−0,52", "1,97", "−0,70", "3,41"],
+            ["Clusters EW", "−0,66", "3,28", "−0,92", "5,79"],
+            ["Clusters Markowitz", "−0,52", "1,82", "−0,70", "3,32"],
             ["Markowitz complet", "3,83", "3,77", "6,49", "6,18"],
             ["1/N", "3,82", "3,54", "6,17", "5,61"],
             ["HRP", "3,46", "3,56", "5,64", "5,72"],
