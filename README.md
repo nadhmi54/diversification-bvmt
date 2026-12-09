@@ -17,6 +17,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
+| Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit : données, paramètres, Markowitz, segmentation, anomalies, fiche par titre ; réglages pour explorer | `app/` |
 
 ## Structure
@@ -28,6 +29,8 @@ data/raw/                données brutes — NON versionnées (voir ci-dessous),
 data/interim/            extractions intermédiaires des bulletins 2026
 data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/processed/s4/, de la S4b dans data/processed/s4_5f/
 data/s3/                 sorties de la S3
+reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz (CSV, figures, contrôles)
+reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, pages/, commun.py, verifier_coherence.py)
 reports/                 note qualité (S2), rapport PDF de la S3, présentation, texte de présentation, explications frontière et choix de k
 ```
@@ -50,7 +53,55 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/S4b_segmentation_5
 
 # ou tout d'un coup (S3 + S4 + S4b)
 jupyter nbconvert --to notebook --execute --inplace notebooks/S3_S4_complet.ipynb
+
+# Markowitz avec sélection de titres (≈ 30 s) — depuis la racine du projet
+python src/markowitz_selection.py                         # -> reports/comparaison_markowitz_clusters/
+
+# tableaux du rapport pour cette partie — depuis reports/rapport/
+python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
 ```
+
+## Markowitz avec un nombre limité de titres
+
+Question : combien de titres garder dans le portefeuille de Markowitz, et lesquels ?
+
+**Protocole.** Apprentissage = séances du 03/01/2023 au 31/12/2025 (750) ; test = 02/01/2026 au 03/11/2026 (209).
+Classement par liquidité, choix de N, titres et poids : tout est décidé sur l'apprentissage. Poids ≥ 0, somme = 1,
+r_f = ln(1,07), 252 séances par an, graine 42. Sur le test, les poids sont fixés et le portefeuille est rééquilibré chaque jour.
+
+**Méthodes.** (a) top-N par liquidité, N = 5, 10, …, 75 (5 … 57 pour les liquides) ; (b) seuil de poids 1, 2 ou 5 %
+puis ré-optimisation ; (c) ajout glouton jusqu'à 20 titres et meilleur de 1 000 tirages aléatoires de 10 titres.
+Chaque méthode pour le Sharpe maximal et la variance minimale, sur 75 et 57 titres. Le glouton et le tirage aléatoire
+sont des **heuristiques** : l'optimum exact sous contrainte de cardinalité est un problème MIQP.
+
+**Sorties** (`reports/comparaison_markowitz_clusters/`) :
+
+| Fichier | Contenu |
+|---|---|
+| `selection_N.csv` | une ligne par univers, méthode, objectif et N : Sharpe, rendement, volatilité et drawdown, IS et OOS, titres retenus |
+| `N_retenu_train.csv` | N choisi sur l'apprentissage, et N choisi par validation 2025 (estimation 2023-2024) |
+| `selection_greedy.csv` | combinaisons retenues (glouton 10 et 20, meilleur tirage aléatoire), poids, performances IS et OOS |
+| `greedy_chemin.csv`, `choix_N_validation_2025.csv`, `liquidite_train.csv` | détail des étapes |
+| `sharpe_vs_N_topN.png`, `sharpe_vs_N_greedy.png` | Sharpe IS et OOS selon N |
+| `parametres_et_controles.json` | dates de découpe, paramètres, résultat du contrôle de non-fuite |
+
+**Ce que montrent les résultats (Sharpe maximal, 75 titres)** :
+
+| Portefeuille | N effectif | Sharpe IS | Sharpe OOS 2026 |
+|---|---|---|---|
+| Univers complet | 35 | 5,83 | 3,83 |
+| Glouton, 20 titres | 20 | 5,59 | 3,70 |
+| Glouton, 10 titres | 10 | 4,92 | 2,82 |
+| 1/N | 75 | 2,07 | 3,82 |
+| Tunindex | — | 1,86 | 2,64 |
+
+- Sans vente à découvert, Markowitz ne garde déjà que 35 titres sur 75 (32 sur 57) : le « bon N » est en partie fixé par l'optimisation.
+- Choisir N sur l'apprentissage donne toujours le N maximal (ensembles emboîtés) ; une validation sur 2025 retient 70 candidats (33 titres effectifs).
+- Réduire à 10 ou 20 titres fait baisser le Sharpe hors échantillon ; le portefeuille 1/N fait presque aussi bien que Markowitz.
+- Une seule fenêtre de test (10 mois, marché haussier), sans frais de transaction : à lire comme une tendance, pas comme une règle.
+
+**Contrôle.** Les rendements et la liquidité de 2026 remplacés par du bruit donnent exactement les mêmes sélections :
+aucune information du test n'a servi aux choix.
 
 ### Interface (Streamlit)
 
@@ -93,6 +144,7 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 | Données | Liquidité des 75 titres ; cours brut et ajusté d'un titre avec ses opérations sur titres | choix du titre |
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |
 | Markowitz | Frontière efficiente interactive, poids du Sharpe maximal et de la variance minimale | taux sans risque, titres liquides seulement |
+| Sélection Markowitz | Sharpe IS et OOS selon N, N retenu sur l'apprentissage, combinaisons retenues | univers, objectif, méthode |
 | Segmentation | Vote des 4 critères pour k, carte des groupes, profil de chaque groupe | espace (7F, 5F, ACP, RV), k, titres liquides seulement |
 | Anomalies | Scores Isolation Forest, nature de chaque anomalie, stabilité sur 12 tests | espace, taux de contamination, titres liquides seulement |
 | Fiche titre | Features en écarts-types, groupe dans chaque espace, anomalie ou non, cours | choix du titre |
@@ -131,7 +183,7 @@ app/
   Accueil.py               page d'accueil (point d'entrée)
   commun.py                chargement des données et calculs partagés (Markowitz, k-means, Isolation Forest)
   verifier_coherence.py    contrôle : l'interface redonne les résultats des notebooks
-  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre)
+  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Sélection Markowitz)
 .streamlit/config.toml     couleurs de l'interface
 ```
 

@@ -1,0 +1,25 @@
+Univers,Methode,Objectif,N_candidats_retenu,N_retenu_train,critere,valeur_critere,sharpe_IS,sharpe_OOS,volatilite_IS,volatilite_OOS,N_maximal_teste
+57 liquides,greedy,sharpe,20,20.000000,Sharpe ex ante train (max),4.753390,5.110763,3.534180,0.056935,0.120716,20.000000
+57 liquides,greedy,variance,20,20.000000,variance train (min),0.001856,2.100594,3.573412,0.043183,0.099567,20.000000
+57 liquides,seuil_1pct,sharpe,26,26.000000,Sharpe ex ante train (max),4.822913,5.210259,3.777518,0.053136,0.117210,26.000000
+57 liquides,seuil_1pct,variance,38,38.000000,variance train (min),0.001459,2.899045,3.624897,0.038306,0.090669,38.000000
+57 liquides,seuil_2pct,sharpe,19,19.000000,Sharpe ex ante train (max),4.732368,5.076604,3.352512,0.056676,0.120583,19.000000
+57 liquides,seuil_2pct,variance,19,19.000000,variance train (min),0.001960,2.204680,3.489998,0.044403,0.099450,19.000000
+57 liquides,seuil_5pct,sharpe,5,5.000000,Sharpe ex ante train (max),3.426190,3.567597,3.434470,0.090629,0.172440,5.000000
+57 liquides,seuil_5pct,variance,1,1.000000,variance train (min),0.014283,0.526232,1.369039,0.119512,0.257945,1.000000
+57 liquides,top_N_liquidite,sharpe,55,32.000000,Sharpe ex ante train (max),4.833174,5.238500,3.767340,0.052342,0.116015,32.000000
+57 liquides,top_N_liquidite,variance,57,54.000000,variance train (min),0.001388,2.952760,3.753218,0.037360,0.088773,54.000000
+75 titres,greedy,sharpe,20,20.000000,Sharpe ex ante train (max),5.201362,5.591773,3.702362,0.054540,0.113116,20.000000
+75 titres,greedy,variance,20,20.000000,variance train (min),0.000795,0.965709,3.116406,0.028370,0.052256,20.000000
+75 titres,seuil_1pct,sharpe,26,26.000000,Sharpe ex ante train (max),5.342888,5.767913,3.710970,0.048987,0.105376,26.000000
+75 titres,seuil_1pct,variance,24,24.000000,variance train (min),0.000753,1.026845,3.274274,0.027600,0.053667,24.000000
+75 titres,seuil_2pct,sharpe,22,22.000000,Sharpe ex ante train (max),5.269700,5.667528,3.431597,0.051219,0.105977,22.000000
+75 titres,seuil_2pct,variance,5,5.000000,variance train (min),0.001278,-0.445864,0.928678,0.035972,0.056259,5.000000
+75 titres,seuil_5pct,sharpe,6,6.000000,Sharpe ex ante train (max),3.873945,4.055777,2.786924,0.086381,0.153126,6.000000
+75 titres,seuil_5pct,variance,3,3.000000,variance train (min),0.001442,-0.569237,-0.261703,0.038201,0.054085,3.000000
+75 titres,top_N_liquidite,sharpe,75,35.000000,Sharpe ex ante train (max),5.367033,5.825273,3.826451,0.047715,0.103659,35.000000
+75 titres,top_N_liquidite,variance,75,65.000000,variance train (min),0.000606,1.742576,3.449990,0.024750,0.052666,65.000000
+57 liquides,top_N_liquidite (N choisi sur validation 2025),sharpe,55,32.000000,"Sharpe validation 2025 (max), estimation 2023-2024",4.445036,5.238500,3.767340,0.052342,0.116015,
+57 liquides,top_N_liquidite (N choisi sur validation 2025),variance,57,54.000000,"Sharpe validation 2025 (max), estimation 2023-2024",5.043176,2.952760,3.753218,0.037360,0.088773,
+75 titres,top_N_liquidite (N choisi sur validation 2025),sharpe,70,33.000000,"Sharpe validation 2025 (max), estimation 2023-2024",4.768920,5.773752,3.787216,0.050663,0.107520,
+75 titres,top_N_liquidite (N choisi sur validation 2025),variance,65,60.000000,"Sharpe validation 2025 (max), estimation 2023-2024",6.017518,3.242994,4.060889,0.035553,0.083155,

@@ -1,0 +1,26 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Portefeuilles de Sharpe maximal avec sélection de titres : apprentissage 2023-2025, test 2026}\label{tab:sel-sharpe}
+{\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrr}\toprule
+Univers & Portefeuille & $N$ & Sharpe IS & Sharpe OOS & Rdt OOS & Vol.\ OOS & Drawdown \\ \midrule
+75 titres & Univers complet & 35 & 5{,}83 & 3{,}83 & 46{,}4~\% & 10{,}4~\% & $-$11{,}3~\% \\
+ & Top-70 (validation 2025) & 33 & 5{,}77 & 3{,}79 & 47{,}5~\% & 10{,}8~\% & $-$11{,}4~\% \\
+ & Seuil de poids 1\pc{} & 26 & 5{,}77 & 3{,}71 & 45{,}9~\% & 10{,}5~\% & $-$11{,}6~\% \\
+ & Seuil de poids 5\pc{} & 6 & 4{,}06 & 2{,}79 & 49{,}4~\% & 15{,}3~\% & $-$15{,}8~\% \\
+ & Greedy, 20 titres & 20 & 5{,}59 & 3{,}70 & 48{,}6~\% & 11{,}3~\% & $-$11{,}6~\% \\
+ & Greedy, 10 titres & 10 & 4{,}92 & 2{,}82 & 43{,}7~\% & 13{,}1~\% & $-$13{,}0~\% \\
+ & Meilleur de 1\,000 tirages & 8 & 4{,}00 & 2{,}70 & 40{,}0~\% & 12{,}3~\% & $-$14{,}4~\% \\
+ & 1/N & 75 & 2{,}07 & 3{,}82 & 33{,}3~\% & 6{,}9~\% & $-$10{,}3~\% \\
+ & Tunindex & — & 1{,}86 & 2{,}64 & 39{,}6~\% & 12{,}4~\% & $-$14{,}9~\% \\
+\midrule
+57 liquides & Univers complet & 32 & 5{,}24 & 3{,}77 & 50{,}5~\% & 11{,}6~\% & $-$11{,}2~\% \\
+ & Top-55 (validation 2025) & 32 & 5{,}24 & 3{,}77 & 50{,}5~\% & 11{,}6~\% & $-$11{,}2~\% \\
+ & Seuil de poids 1\pc{} & 26 & 5{,}21 & 3{,}78 & 51{,}0~\% & 11{,}7~\% & $-$11{,}3~\% \\
+ & Seuil de poids 5\pc{} & 5 & 3{,}57 & 3{,}43 & 66{,}0~\% & 17{,}2~\% & $-$9{,}4~\% \\
+ & Greedy, 20 titres & 20 & 5{,}11 & 3{,}53 & 49{,}4~\% & 12{,}1~\% & $-$11{,}9~\% \\
+ & Greedy, 10 titres & 10 & 4{,}47 & 3{,}04 & 48{,}6~\% & 13{,}7~\% & $-$11{,}4~\% \\
+ & Meilleur de 1\,000 tirages & 10 & 3{,}76 & 4{,}23 & 64{,}4~\% & 13{,}6~\% & $-$7{,}3~\% \\
+ & 1/N & 57 & 2{,}45 & 3{,}54 & 36{,}5~\% & 8{,}4~\% & $-$11{,}2~\% \\
+ & Tunindex & — & 1{,}86 & 2{,}64 & 39{,}6~\% & 12{,}4~\% & $-$14{,}9~\% \\
+\bottomrule\end{tabular}}
+\par\smallskip{\footnotesize Drawdown : perte maximale depuis un sommet, sur le test. $N$ : nombre de titres de poids non nul. IS : apprentissage 03/01/2023-31/12/2025 (750 séances) ; OOS : test 02/01/2026-03/11/2026 (209 séances). Sharpe avec $r_f = \ln(1{,}07)$.}
+\end{table}

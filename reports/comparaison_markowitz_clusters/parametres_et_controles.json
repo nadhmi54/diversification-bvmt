@@ -1,0 +1,16 @@
+{
+  "train": [
+    "2023-01-03",
+    "2025-12-31",
+    750
+  ],
+  "test": [
+    "2026-01-02",
+    "2026-11-03",
+    209
+  ],
+  "rf": 0.06765864847381486,
+  "graine": 42,
+  "controle_sans_fuite_2026": true,
+  "note": "greedy et recherche aléatoire = heuristiques ; l'optimum sous contrainte de cardinalité est un MIQP"
+}

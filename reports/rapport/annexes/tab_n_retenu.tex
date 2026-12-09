@@ -1,0 +1,17 @@
+\begin{table}[H]\centering\small\caption{$N$ retenu sur les seules données d'apprentissage (objectif Sharpe maximal)}\label{tab:n-retenu}
+\begin{tabular}{llrrrr}\toprule
+Univers & Méthode et critère & $N$ candidats & $N$ effectif & Sharpe IS & Sharpe OOS \\ \midrule
+75 titres & Top-N liquidité, critère train & 75 & 35 & 5{,}83 & 3{,}83 \\
+ & Top-N liquidité, validation 2025 & 70 & 33 & 5{,}77 & 3{,}79 \\
+ & Greedy (10 ou 20), critère train & 20 & 20 & 5{,}59 & 3{,}70 \\
+ & Seuil 1\pc{} & 26 & 26 & 5{,}77 & 3{,}71 \\
+ & Seuil 2\pc{} & 22 & 22 & 5{,}67 & 3{,}43 \\
+ & Seuil 5\pc{} & 6 & 6 & 4{,}06 & 2{,}79 \\
+\midrule
+57 liquides & Top-N liquidité, critère train & 55 & 32 & 5{,}24 & 3{,}77 \\
+ & Top-N liquidité, validation 2025 & 55 & 32 & 5{,}24 & 3{,}77 \\
+ & Greedy (10 ou 20), critère train & 20 & 20 & 5{,}11 & 3{,}53 \\
+ & Seuil 1\pc{} & 26 & 26 & 5{,}21 & 3{,}78 \\
+ & Seuil 2\pc{} & 19 & 19 & 5{,}08 & 3{,}35 \\
+ & Seuil 5\pc{} & 5 & 5 & 3{,}57 & 3{,}43 \\
+\bottomrule\end{tabular}\end{table}
