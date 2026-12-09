@@ -11,7 +11,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 
 | Séance | Contenu | Où |
 |---|---|---|
-| S1 | Analyse critique de l'article de référence | rapport (hors dépôt) |
+| S1 | Analyse critique de l'article de référence | `reports/rapport/rapport.pdf` (`rapport_complet.tex`, §2–8) |
 | S2 | Collecte, nettoyage, opérations sur titres, filtres, note qualité | `src/`, `data/processed/`, `reports/note_qualite_donnees.md` |
 | S3 | 7 features par titre, covariance, Markowitz (variance minimale, Sharpe maximal, frontière) | `notebooks/S3_features_markowitz.ipynb`, `data/s3/`, `reports/S3_Features_Markowitz_BVMT.pdf` |
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
@@ -20,12 +20,13 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
-| Interface | Application Streamlit : données, paramètres, Markowitz, segmentation, anomalies, fiche par titre ; réglages pour explorer | `app/` |
+| Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
+| Livrables finaux | Rapport LaTeX/PDF (40 p., annexe IA), présentation 30 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
 ```
-src/                     scripts de la S2 (collecte, extraction des bulletins PDF, construction du jeu de données)
+src/                     collecte, bulletins PDF, construction du dataset (S2) ; sélection Markowitz, Extension A, synthèse IS/OOS, robustesse et génération PPTX
 notebooks/               S3, S4, S4b et le notebook réuni S3_S4_complet, exécutables de bout en bout (chemins relatifs, graine fixe)
 data/raw/                données brutes — NON versionnées (voir ci-dessous), sauf manifeste_bulletins.csv
 data/interim/            extractions intermédiaires des bulletins 2026
@@ -33,9 +34,9 @@ data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/p
 data/s3/                 sorties de la S3
 reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz et clusters k=3 train-only (CSV, figures, contrôles)
 reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
-reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf ; figures/, annexes/)
-app/                     interface Streamlit (Accueil.py, pages/, commun.py, verifier_coherence.py)
-reports/                 note qualité (S2), rapport PDF de la S3, présentation, texte de présentation, explications frontière et choix de k
+reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 40 p. ; figures/, annexes/)
+app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
+reports/                 note qualité (S2), rapport S3, Presentation_BVMT_v5.pptx, Pitch_Presentation_BVMT_v5.pdf, Guide_Complet_Soutenance_BVMT.pdf
 ```
 
 ## Reproduire
@@ -72,8 +73,13 @@ python src/comparaison_finale.py                          # -> reports/comparais
 # Contrôles anti-look-ahead et robustesse (prompt 5, ~ 30 s)
 python src/controles_robustesse.py                        # -> controles_robustesse.csv, note_robustesse.md
 
-# tableaux du rapport pour cette partie — depuis reports/rapport/
+# tableaux du rapport — depuis reports/rapport/
+python gen_tables.py                                      # -> reports/rapport/annexes/tab_*.tex
 python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
+python gen_tables_extension.py                            # -> reports/rapport/annexes/tab_ext_a_*.tex
+
+# présentation PowerPoint complète (30 slides) — depuis la racine du projet
+python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
 ```
 
 ## Markowitz avec un nombre limité de titres
@@ -180,8 +186,9 @@ exclues) et sensibilité du classement au taux sans risque.
 
 ### Interface (Streamlit)
 
-L'interface présente tout le projet dans le navigateur : données, paramètres, Markowitz, segmentation, anomalies
-et une fiche par titre. Elle lit les sorties des notebooks (`data/processed/`, `data/s3/`) et refait les calculs
+L'interface présente tout le projet dans le navigateur : données, paramètres, Markowitz, segmentation, anomalies,
+fiche par titre, sélection Markowitz, comparaison Extension A (rééquilibrée et statique), secteurs ICB et robustesse.
+Elle lit les sorties des notebooks (`data/processed/`, `data/s3/`) et des scripts (`reports/`) et refait les calculs
 avec les mêmes paramètres (graine 42) : par défaut, elle affiche exactement les résultats du projet.
 
 #### 1. Installer les dépendances (une seule fois)
@@ -189,7 +196,7 @@ avec les mêmes paramètres (graine 42) : par défaut, elle affiche exactement l
 Depuis le dossier du projet :
 
 ```powershell
-cd "chemin\vers\Projet Math Assurance"
+cd "chemin\vers\diversification-bvmt"
 python -m pip install -r requirements.txt
 ```
 
@@ -215,16 +222,16 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 
 | Page | Contenu | Réglages (barre de gauche) |
 |---|---|---|
-| Accueil | Chiffres clés, étapes, conclusions | — |
+| Accueil | Chiffres clés, liens vers les 9 pages, verdict OOS Extension A | — |
 | Données | Liquidité des 75 titres ; cours brut et ajusté d'un titre avec ses opérations sur titres | choix du titre |
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |
 | Markowitz | Frontière efficiente interactive, poids du Sharpe maximal et de la variance minimale | taux sans risque, titres liquides seulement |
-| Sélection Markowitz | Sharpe IS et OOS selon N, N retenu sur l'apprentissage, combinaisons retenues | univers, objectif, méthode |
-| Comparaison | Markowitz vs clustering : tableau IS/OOS, valeur cumulée et drawdown 2026 (rééquilibrés ou statiques), poids, médoïdes | univers, portefeuille de référence, convention |
-| Secteurs et Robustesse | Composition sectorielle ICB ($V$ de Cramér), comptes SOTET/AB, 7 contrôles anti-look-ahead | univers |
 | Segmentation | Vote des 4 critères pour k, carte des groupes, profil de chaque groupe | espace (7F, 5F, ACP, RV), k, titres liquides seulement |
 | Anomalies | Scores Isolation Forest, nature de chaque anomalie, stabilité sur 12 tests | espace, taux de contamination, titres liquides seulement |
 | Fiche titre | Features en écarts-types, groupe dans chaque espace, anomalie ou non, cours | choix du titre |
+| Sélection Markowitz | Sharpe IS et OOS selon N, N retenu sur l'apprentissage, combinaisons retenues | univers, objectif |
+| Comparaison | Markowitz vs clustering : tableau IS/OOS, valeur cumulée et drawdown 2026 (rééquilibrés ou statiques), poids, médoïdes | univers, portefeuille de référence, convention |
+| Secteurs et Robustesse | Composition sectorielle ICB ($V$ de Cramér), comptes SOTET/AB, 7 contrôles anti-look-ahead | univers |
 
 - Avec les réglages par défaut, chaque page affiche les résultats du projet (bandeau vert).
 - Quand un réglage s'écarte des choix du projet, la page l'indique (bandeau orange) : c'est de l'exploration.
