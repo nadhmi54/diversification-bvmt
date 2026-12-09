@@ -1,0 +1,31 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Synthèse IS/OOS : Markowitz, top-N, médoïdes, clustering et 1/N. Poids estimés sur 2023-2025, appliqués sans rééquilibrage en 2026.}\label{tab:synthese}
+{\setlength{\tabcolsep}{1.8pt}\begin{tabular}{lrrrrrrrr}\toprule
+Stratégie & $N$ & Sharpe IS & Sharpe OOS & $\Delta$ Sharpe & Rdt OOS & Vol.\ OOS & Sortino OOS & DD OOS \\ \midrule
+\multicolumn{9}{l}{\textbf{75 titres}} \\
+Markowitz Sharpe (complet) & 35 & 5{,}213 & 3{,}887 & -1{,}326 & 49{,}8~\% & 11{,}1~\% & 6{,}609 & -11{,}4~\% \\
+Markowitz variance min. (complet) & 65 & 2{,}266 & 3{,}614 & 1{,}347 & 28{,}1~\% & 5{,}9~\% & 5{,}996 & -6{,}2~\% \\
+Markowitz Sharpe (top-N) & 19 & 4{,}027 & 3{,}626 & -0{,}401 & 59{,}4~\% & 14{,}5~\% & 5{,}985 & -13{,}3~\% \\
+Markowitz variance min. (top-N) & 56 & 3{,}151 & 4{,}072 & 0{,}921 & 44{,}4~\% & 9{,}2~\% & 6{,}767 & -9{,}6~\% \\
+Markowitz Sharpe (3 médoïdes) & 1 & 0{,}385 & -0{,}521 & -0{,}906 & -3{,}9~\% & 20{,}5~\% & -0{,}699 & -20{,}6~\% \\
+Markowitz variance min. (3 médoïdes) & 3 & -0{,}084 & -3{,}421 & -3{,}337 & 0{,}2~\% & 1{,}9~\% & -4{,}230 & -2{,}2~\% \\
+Clusters k=3 (EW) & 3 & -0{,}025 & -0{,}732 & -0{,}707 & -3{,}3~\% & 13{,}8~\% & -1{,}008 & -17{,}6~\% \\
+1/N (complet) & 75 & 2{,}547 & 4{,}040 & 1{,}493 & 37{,}3~\% & 7{,}6~\% & 6{,}419 & -10{,}7~\% \\
+HRP (complet) & 75 & 2{,}324 & 3{,}547 & 1{,}223 & 28{,}4~\% & 6{,}1~\% & 5{,}705 & -7{,}4~\% \\
+Tunindex & -- & 1{,}864 & 2{,}636 & 0{,}771 & 39{,}6~\% & 12{,}4~\% & 4{,}143 & -14{,}9~\% \\
+\midrule
+\multicolumn{9}{l}{\textbf{57 liquides}} \\
+Markowitz Sharpe (complet) & 32 & 4{,}690 & 3{,}906 & -0{,}784 & 54{,}5~\% & 12{,}2~\% & 6{,}438 & -10{,}8~\% \\
+Markowitz variance min. (complet) & 54 & 3{,}099 & 3{,}919 & 0{,}820 & 43{,}7~\% & 9{,}4~\% & 6{,}387 & -9{,}6~\% \\
+Markowitz Sharpe (top-N) & 19 & 4{,}027 & 3{,}626 & -0{,}401 & 59{,}4~\% & 14{,}5~\% & 5{,}985 & -13{,}3~\% \\
+Markowitz variance min. (top-N) & 51 & 3{,}168 & 3{,}987 & 0{,}818 & 44{,}9~\% & 9{,}6~\% & 6{,}522 & -9{,}5~\% \\
+Markowitz Sharpe (3 médoïdes) & 1 & 0{,}631 & 1{,}820 & 1{,}189 & 64{,}5~\% & 31{,}7~\% & 3{,}324 & -24{,}5~\% \\
+Markowitz variance min. (3 médoïdes) & 3 & 0{,}420 & 2{,}673 & 2{,}253 & 67{,}0~\% & 22{,}5~\% & 5{,}014 & -15{,}7~\% \\
+Clusters k=3 (EW) & 3 & 0{,}153 & 3{,}087 & 2{,}933 & 70{,}9~\% & 20{,}8~\% & 5{,}425 & -12{,}3~\% \\
+1/N (complet) & 57 & 2{,}687 & 3{,}762 & 1{,}075 & 41{,}1~\% & 9{,}1~\% & 5{,}946 & -11{,}2~\% \\
+HRP (complet) & 57 & 3{,}042 & 3{,}716 & 0{,}675 & 42{,}1~\% & 9{,}5~\% & 5{,}935 & -10{,}9~\% \\
+Tunindex & -- & 1{,}864 & 2{,}636 & 0{,}771 & 39{,}6~\% & 12{,}4~\% & 4{,}143 & -14{,}9~\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize $N$ : nombre de titres de poids non nul. $\Delta$ Sharpe = Sharpe OOS $-$ Sharpe IS (négatif = dégradation). Poids statiques : le portefeuille est acheté au premier jour du test puis laissé dériver, donc le turnover est nul par construction. IS : 03/01/2023-31/12/2025 (750 séances) ; OOS : 02/01/2026-03/11/2026 (209 séances). Sharpe avec $r_f=\ln(1{,}07)$, annualisation 252 séances.}
+\end{table}

@@ -136,3 +136,31 @@ if metriques.exists():
     mm = pd.read_csv(metriques)
     st.caption("Fichier détaillé : `reports/comparaison_markowitz_clusters/metriques_cluster_IS_OOS.csv` "
                f"({len(mm)} lignes).")
+
+# ------------------------------------------------------------------ synthèse prompt 3/4
+synth = SEL / "synthese_IS_OOS.csv"
+if synth.exists():
+    s = pd.read_csv(synth)
+    s = s[s.Univers == univ][["Strategie", "N", "sharpe_IS", "sharpe_OOS", "degradation_sharpe",
+                              "rendement_OOS", "volatilite_OOS", "sortino_OOS", "drawdown_max_OOS"]].copy()
+    for col in ["rendement_OOS", "volatilite_OOS", "drawdown_max_OOS"]:
+        s[col] = 100 * s[col]
+    s.columns = ["Stratégie", "N", "Sharpe IS", "Sharpe OOS", "Δ Sharpe",
+                 "Rdt OOS", "Vol. OOS", "Sortino OOS", "Drawdown OOS"]
+    st.subheader("Synthèse IS/OOS (poids statiques, sans rééquilibrage)")
+    st.dataframe(s, hide_index=True, width="stretch",
+                 column_config={
+                     "N": st.column_config.NumberColumn(format="%d"),
+                     **{k: st.column_config.NumberColumn(format="%.2f") for k in
+                        ["Sharpe IS", "Sharpe OOS", "Δ Sharpe", "Sortino OOS"]},
+                     **{k: st.column_config.NumberColumn(format="%.1f %%") for k in
+                        ["Rdt OOS", "Vol. OOS", "Drawdown OOS"]},
+                 })
+    c.note("Cette synthèse applique les poids sans rééquilibrage (buy-and-hold, turnover nul). "
+           "Le tableau plus haut rééquilibre chaque jour aux poids cibles : les deux conventions donnent "
+           "des chiffres proches et le même classement.")
+
+note = SEL / "note_robustesse.md"
+if note.exists():
+    with st.expander("Note de robustesse (prompt 5)"):
+        st.markdown(note.read_text(encoding="utf-8"))

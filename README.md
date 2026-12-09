@@ -66,6 +66,12 @@ python src/extension_a.py                                 # -> reports/extension
 # Comparaison Markowitz vs clustering : médoïdes k=3 au format détaillé (~ 10 s)
 python src/portefeuille_k3.py                             # -> reports/comparaison_markowitz_clusters/clusters_train_*.csv
 
+# Synthèse IS/OOS (prompts 3-4) : poids statiques, figures, Excel (~ 10 s)
+python src/comparaison_finale.py                          # -> reports/comparaison_markowitz_clusters/
+
+# Contrôles anti-look-ahead et robustesse (prompt 5, ~ 30 s)
+python src/controles_robustesse.py                        # -> controles_robustesse.csv, note_robustesse.md
+
 # tableaux du rapport pour cette partie — depuis reports/rapport/
 python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
 ```
@@ -126,7 +132,10 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 |---|---|
 | Analyse Extension A (clusters, HRP, secteurs, drawdown) | `src/extension_a.py` → `reports/extension_a/` |
 | Médoïdes k=3 au format détaillé | `src/portefeuille_k3.py` → `reports/comparaison_markowitz_clusters/` |
-| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A ») |
+| Synthèse IS/OOS (prompt 3) | `src/comparaison_finale.py` → `synthese_IS_OOS.csv`, `sharpe_IS_OOS_75.png`, `sharpe_IS_OOS_57.png`, `valeur_OOS_2026.png`, `comparaison_markowitz_clusters.xlsx` |
+| Extension A à poids statiques (prompt 4) | `src/comparaison_finale.py` → `extension_A_train_2023_2025_test_2026.csv`, `drawdown_OOS_2026.png` |
+| Contrôles et note de robustesse (prompt 5) | `src/controles_robustesse.py` → `controles_robustesse.csv`, `note_robustesse.md` |
+| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A » et « Synthèse IS/OOS ») |
 | Présentation | `reports/Presentation_BVMT_v4.pptx` (4 slides avant la conclusion) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
@@ -155,6 +164,19 @@ Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 
 Interprétation : le problème vient du nombre de titres (3) et du choix des médoïdes, pas de l'optimisation
 de Markowitz. Un portefeuille de trois titres centraux est trop fragile pour la BVMT.
+
+**Deux conventions de rééquilibrage.** Le tableau ci-dessus rééquilibre chaque jour aux poids cibles. La
+synthèse `synthese_IS_OOS.csv` (prompt 4) applique les mêmes poids **sans rééquilibrage** (poids statiques,
+turnover nul). Les Sharpe OOS y sont légèrement différents : clusters EW 3,09 (57), Markowitz complet 3,91
+(57) et 3,89 (75), 1/N 3,76 (57) et 4,04 (75), Tunindex 2,64. Le classement ne change pas : le clustering
+ne bat ni Markowitz complet ni 1/N.
+
+**Contrôles (prompt 5).** `controles_robustesse.csv` et `note_robustesse.md` : anti-look-ahead OK ; les 57
+liquides recalculés avec la liquidité du train sont identiques ; le bootstrap du Sharpe OOS donne des
+intervalles larges ; sans PLTU, les clusters EW des 75 titres remontent à 0,90 mais restent loin de Markowitz
+et de 1/N ; la variante « 1/3 par cluster sur tous les membres » donne 3,53, ce qui montre que la règle
+« un seul titre par cluster » est le point faible. Alertes : biais du survivant (10 sociétés non cotées
+exclues) et sensibilité du classement au taux sans risque.
 
 ### Interface (Streamlit)
 
