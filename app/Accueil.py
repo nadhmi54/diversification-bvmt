@@ -22,10 +22,12 @@ etapes = [("1. Données", "Sources officielles BVMT, prix corrigés des opérati
           ("2. Paramètres", "7 features par titre ; version à 5 features sans redondance", "Paramètres"),
           ("3. Markowitz", "Variance minimale, Sharpe maximal, frontière efficiente", "Markowitz"),
           ("4. Segmentation", "k-means dans 4 espaces, choix de k par 4 critères", "Segmentation"),
-          ("5. Anomalies", "Isolation Forest, stabilité, nature de chaque anomalie", "Anomalies")]
-cols = st.columns(5)
-for col, (t, d, _) in zip(cols, etapes):
-    with col:
+          ("5. Anomalies", "Isolation Forest, stabilité, nature de chaque anomalie", "Anomalies"),
+          ("6. Sélection N", "Top-N, seuil, glouton, tirages aléatoires (train 2023-2025, test 2026)", "Sélection_Markowitz"),
+          ("7. Comparaison", "Extension A : médoïdes k=3, HRP, 1/N, poids statiques et robustesse", "Comparaison")]
+cols = st.columns(4)
+for idx_e, (t, d, _) in enumerate(etapes):
+    with cols[idx_e % 4]:
         st.markdown(f"**{t}**")
         st.caption(d)
 
@@ -39,10 +41,10 @@ with a:
            "dans un marché très haussier. La variance minimale est piégée par PLTU, presque jamais échangée.")
 with b:
     c.note("<b>La plupart des anomalies sont de l'illiquidité.</b> PLTU, SIMPA et BHASS sont signalées parce que leur prix "
-           "ne bouge presque jamais. SOTET et AB sont de vrais extrêmes de performance, à confirmer avec des sources externes. "
+           "ne bouge presque jamais. SOTET et AB sont de vrais extrêmes de performance, justifiés par les comptes 2025 et les communiqués 2026. "
            "Aucune anomalie n'est présentée comme une société en difficulté.")
-    c.note("<b>Prochaine étape</b> : construire un portefeuille « un titre par cluster » et le comparer au 1/N et à Markowitz "
-           "<b>hors échantillon</b>.")
+    c.note("<b>Hors échantillon (2026)</b> : réduire Markowitz à 10 ou 20 titres dégrade le Sharpe, le portefeuille « un titre par cluster » "
+           "sous-performe (Sharpe OOS −0,66 sur 75 titres, 3,28 sur 57 liquides en rééquilibrage quotidien), et 1/N fait presque aussi bien que Markowitz complet.")
 
 st.subheader("Comment utiliser l'interface")
 st.markdown("""

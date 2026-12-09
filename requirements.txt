@@ -8,3 +8,5 @@ jupyter
 scikit-learn
 streamlit
 plotly
+openpyxl
+python-pptx

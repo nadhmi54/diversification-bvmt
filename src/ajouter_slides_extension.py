@@ -1,14 +1,15 @@
-"""Ajoute les slides de l'Extension A à la présentation BVMT.
+"""Ajoute les slides de l'Extension A, de la synthèse IS/OOS et de la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère quatre slides avant la conclusion et écrit
-reports/Presentation_BVMT_v4.pptx.
+existantes, insère sept slides avant la conclusion (Extension A + Prompts 3-5)
+et écrit reports/Presentation_BVMT_v5.pptx.
 """
 from __future__ import annotations
 
 import copy
 from pathlib import Path
 
+import pandas as pd
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE_TYPE
@@ -17,7 +18,7 @@ from pptx.util import Inches, Pt
 
 RACINE = Path(__file__).resolve().parent.parent
 ENTREE = RACINE / "reports" / "Presentation_BVMT_v3.pptx"
-SORTIE = RACINE / "reports" / "Presentation_BVMT_v4.pptx"
+SORTIE = RACINE / "reports" / "Presentation_BVMT_v5.pptx"
 
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
@@ -73,7 +74,7 @@ def set_body(shape, blocs):
         r.font.color.rgb = couleur
 
 
-def add_table(slide, donnees, left, top, width, height, largeurs, col_orange=()):
+def add_table(slide, donnees, left, top, width, height, largeurs, col_orange=(), font_body=12):
     nlig, ncol = len(donnees), len(donnees[0])
     shape = slide.shapes.add_table(nlig, ncol, Inches(left), Inches(top), Inches(width), Inches(height))
     table = shape.table
@@ -98,7 +99,7 @@ def add_table(slide, donnees, left, top, width, height, largeurs, col_orange=())
             p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.CENTER
             run = p.add_run()
             run.text = str(valeur)
-            run.font.size = Pt(11 if r == 0 else 12)
+            run.font.size = Pt(max(10, font_body - 1) if r == 0 else font_body)
             run.font.bold = r == 0 or c in col_orange
             run.font.color.rgb = WHITE if r == 0 else (ORANGE if c in col_orange else DARK)
     return shape
@@ -114,6 +115,10 @@ def nouvelle_slide(prs, modele, titre, sous_titre, note):
     set_text(shape_by_name(s, "TextBox 860"), note)
     set_text(shape_by_name(s, "Text_etape6"), "7. Extension A")
     return s
+
+
+def _fmt_fr(x: float, dec: int = 2) -> str:
+    return f"{x:.{dec}f}".replace(".", ",").replace("-", "−")
 
 
 def main():
@@ -205,8 +210,8 @@ def main():
     txt_note = shape_by_name(s3, "TextBox 860")
     txt_note.top = Inches(4.85)
     txt_note.width = Inches(11.88)
-    pic = s3.shapes.add_picture(str(RACINE / "reports" / "extension_a" / "secteurs_clusters.png"),
-                                Inches(0.6), Inches(1.98), width=Inches(7.1))
+    s3.shapes.add_picture(str(RACINE / "reports" / "extension_a" / "secteurs_clusters.png"),
+                          Inches(0.6), Inches(1.98), width=Inches(7.1))
     body = shape_by_name(s3, "TextBox 27")
     body.left, body.top, body.width, body.height = Inches(8.0), Inches(2.0), Inches(4.7), Inches(2.7)
     set_body(body, [
@@ -260,6 +265,116 @@ def main():
     ])
     nouvelles.append(s4)
 
+    # ---------------------------------------------------------------- 5. synthèse IS/OOS (poids statiques)
+    synth = pd.read_csv(RACINE / "reports" / "comparaison_markowitz_clusters" / "synthese_IS_OOS.csv")
+    g75 = synth[synth.Univers == "75 titres"].set_index("Strategie")
+    g57 = synth[synth.Univers == "57 liquides"].set_index("Strategie")
+    strategies = [
+        ("Markowitz Sharpe (univers complet)", "Markowitz Sharpe (complet)"),
+        ("Markowitz Sharpe (top-N retenu)", "Markowitz Sharpe (top-N)"),
+        ("Markowitz Sharpe (3 médoïdes)", "Markowitz (3 médoïdes)"),
+        ("Clusters k=3 (médoïdes EW)", "Clusters k=3 (médoïdes EW)"),
+        ("1/N (univers complet)", "1/N (univers complet)"),
+        ("HRP (univers complet)", "HRP (univers complet)"),
+        ("Tunindex", "Tunindex"),
+    ]
+    lignes_s5 = [["Stratégie", "IS 75", "OOS 75", "IS 57", "OOS 57"]]
+    for cle, lib in strategies:
+        r75, r57 = g75.loc[cle], g57.loc[cle]
+        lignes_s5.append([
+            lib,
+            _fmt_fr(r75.sharpe_IS), _fmt_fr(r75.sharpe_OOS),
+            _fmt_fr(r57.sharpe_IS), _fmt_fr(r57.sharpe_OOS),
+        ])
+
+    s5 = nouvelle_slide(
+        prs, modele_texte,
+        "Synthèse IS/OOS : poids statiques (sans rééquilibrage)",
+        "Sharpe IS (2023-2025) et OOS (2026) · portefeuilles buy-and-hold (turnover nul par construction)",
+        "Sur 75 titres, le top-N variance min. (56 titres) atteint 4,07 OOS ; sur 209 séances très haussières (Tunindex +39,6 %), les écarts entre 3,6 et 4,1 sont faibles.",
+    )
+    add_table(
+        s5, lignes_s5,
+        left=0.6, top=2.02, width=7.1, height=2.98,
+        largeurs=[3.1, 1.0, 1.0, 1.0, 1.0],
+        col_orange=(2, 4),
+        font_body=10.5,
+    )
+    body = shape_by_name(s5, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.95), Inches(2.02), Inches(4.75), Inches(3.0)
+    set_body(body, [
+        ("Deux conventions cohérentes", True, 12.5, NAVY),
+        ("Poids statiques (ici) et rééquilibrage quotidien (slide 24) donnent exactement le même classement.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Dégradation IS → OOS", True, 12.5, NAVY),
+        (f"Markowitz complet recule ({_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_OOS'])} sur 75) ; 1/N ({_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_OOS'])}) et Clusters 57 ({_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_IS'])} → {_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_OOS'])}) montent.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Verdict", True, 12.5, NAVY),
+        ("Le clustering ne bat ni Markowitz complet ni 1/N.", False, 10.8, DARK),
+    ])
+    nouvelles.append(s5)
+
+    # ---------------------------------------------------------------- 6. trajectoires OOS (poids statiques)
+    s6 = nouvelle_slide(
+        prs, modele_image,
+        "Trajectoires hors échantillon (2026, poids statiques)",
+        "Valeur cumulée d'un dinar investi le 02/01/2026 · apprentissage 2023-2025 · aucun rééquilibrage",
+        "Sur 57 liquides, l'équipondération des 3 médoïdes (3,09) bat Markowitz (1,82) : 100 % SOTUV coûte −24,5 % de drawdown.",
+    )
+    note6 = shape_by_name(s6, "note_box2")
+    note6.top = Inches(4.92)
+    note6.height = Inches(0.58)
+    txt6_note = shape_by_name(s6, "TextBox 860")
+    txt6_note.top = Inches(5.00)
+    txt6_note.width = Inches(11.88)
+    s6.shapes.add_picture(str(RACINE / "reports" / "comparaison_markowitz_clusters" / "valeur_OOS_2026.png"),
+                          Inches(0.6), Inches(1.98), width=Inches(7.8))
+    body = shape_by_name(s6, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(8.6), Inches(1.98), Inches(4.1), Inches(2.85)
+    set_body(body, [
+        ("75 titres", True, 12.5, NAVY),
+        ("1/N (+37,3 % ann.) et Markowitz (+49,8 %) devancent le Tunindex (+39,6 %) ; Clusters EW (−3,3 %, DD −17,6 %) décroche à cause de PLTU.", False, 10.5, DARK),
+        ("", False, 4, DARK),
+        ("57 liquides", True, 12.5, NAVY),
+        ("Clusters EW (+70,9 %, DD −12,3 %) profite de SOTUV, mais avec une volatilité double de 1/N (20,8 % vs 9,1 %).", False, 10.5, DARK),
+        ("", False, 4, DARK),
+        ("Drawdowns max", True, 12.5, NAVY),
+        ("1/N (−10,7 % / −11,2 %) et HRP (−7,4 % / −10,9 %) restent les plus stables.", False, 10.5, DARK),
+    ])
+    nouvelles.append(s6)
+
+    # ---------------------------------------------------------------- 7. contrôles anti-look-ahead et robustesse
+    s7 = nouvelle_slide(
+        prs, modele_texte,
+        "Contrôles anti-look-ahead et robustesse",
+        "7 vérifications sur 2023-2025 / 2026 · source : controles_robustesse.csv",
+        "Aucune alerte ne remet en cause la conclusion : un portefeuille de trois médoïdes ne remplace ni Markowitz ni 1/N.",
+    )
+    body = shape_by_name(s7, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(0.6), Inches(2.02), Inches(5.95), Inches(3.05)
+    set_body(body, [
+        ("Contrôles validés (OK)", True, 13, NAVY),
+        ("Anti-look-ahead : 2026 remplacé par du bruit → clusters, médoïdes, N et poids inchangés.", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Univers liquide train-only : 57/57 titres identiques ; médoïdes et Sharpe OOS (3,09) inchangés.", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Sensibilité à PLTU : sans PLTU, Clusters EW remonte à 0,90 (vs 3,89 Markowitz et 4,05 1/N).", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Variante 1/3 par cluster : réparti sur tous les membres → 3,53 (75 et 57) : la règle « 1 titre/cluster » est le point faible.", False, 11.2, DARK),
+    ])
+    droite7 = s7.shapes.add_textbox(Inches(6.8), Inches(2.02), Inches(5.9), Inches(3.05))
+    set_body(droite7, [
+        ("Alertes et limites", True, 13, ORANGE),
+        ("Bootstrap Sharpe OOS (1 000 tirages, 209 séances) : intervalles larges (largeur médiane 4,36) → écarts non significatifs.", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Biais du survivant : 10 sociétés radiées exclues (75 cotées au 03/11/2026) → rendements probables surestimés.", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Taux sans risque : le classement OOS change entre r_f = ln(1,07) et r_f = 0.", False, 11.2, DARK),
+        ("", False, 4, DARK),
+        ("Autres : 1 seul régime haussier (209 séances), frais absents, sélection gloutonne/aléatoire heuristique (optimum = MIQP).", False, 11.2, DARK),
+    ])
+    nouvelles.append(s7)
+
     # ---------------------------------------------------------------- ordre : avant la conclusion
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
@@ -268,7 +383,7 @@ def main():
     xml_slides.append(conclusion)
 
     # ---------------------------------------------------------------- conclusion mise à jour
-    derniere = prs.slides[26]
+    derniere = prs.slides[-1]
     set_text(shape_by_name(derniere, "Text_etape6"), "7. Extension A")
     txt6 = shape_by_name(derniere, "Text 6")
     # On ne touche qu'au troisième paragraphe : le style (blanc, 16 pt, aligné

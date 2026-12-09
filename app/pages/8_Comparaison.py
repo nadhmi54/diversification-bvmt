@@ -58,7 +58,9 @@ portefeuilles = [
 ]
 q = g.loc[[p for p in portefeuilles if p in g.index]].reset_index()
 q = q[["Portefeuille", "N", "sharpe_IS", "sharpe_OOS", "sortino_OOS",
-       "rendement_OOS", "volatilite_OOS", "drawdown_max_OOS", "turnover_annuel_OOS"]]
+       "rendement_OOS", "volatilite_OOS", "drawdown_max_OOS", "turnover_annuel_OOS"]].copy()
+for col_pct in ["rendement_OOS", "volatilite_OOS", "drawdown_max_OOS", "turnover_annuel_OOS"]:
+    q[col_pct] = 100 * q[col_pct]
 q.columns = ["Portefeuille", "N", "Sharpe IS", "Sharpe OOS", "Sortino OOS",
              "Rdt OOS", "Vol. OOS", "Drawdown OOS", "Turnover OOS"]
 st.dataframe(q, hide_index=True, width="stretch",

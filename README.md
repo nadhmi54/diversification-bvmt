@@ -136,7 +136,7 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Extension A à poids statiques (prompt 4) | `src/comparaison_finale.py` → `extension_A_train_2023_2025_test_2026.csv`, `drawdown_OOS_2026.png` |
 | Contrôles et note de robustesse (prompt 5) | `src/controles_robustesse.py` → `controles_robustesse.csv`, `note_robustesse.md` |
 | Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A » et « Synthèse IS/OOS ») |
-| Présentation | `reports/Presentation_BVMT_v4.pptx` (4 slides avant la conclusion) |
+| Présentation | `reports/Presentation_BVMT_v5.pptx` (7 slides avant la conclusion) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 `portefeuille_cluster_75.csv`, `portefeuille_cluster_57.csv`, `metriques_cluster_IS_OOS.csv`
@@ -274,7 +274,7 @@ La liste exacte des 209 bulletins utilisés (URL, taille, date d'extraction) est
 - **Rendements** : logarithmiques journaliers ; features et covariance annualisées (× 252).
 - **Taux sans risque** : TMM d'octobre 2026 (7 %), converti en taux continu ln(1,07) = 6,77 %.
 - **Limites connues** : volumes 2026 non publiés dans les bulletins ; biais du survivant (10 sociétés radiées depuis 2023
-  hors univers) ; résultats en échantillon, le test hors échantillon relève de la Phase 3.
+  hors univers) ; test hors échantillon sur une seule fenêtre de 10 mois (209 séances haussières en 2026), sans frais de transaction.
 
 ## Usage de l'IA générative
 
