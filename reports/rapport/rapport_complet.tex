@@ -686,8 +686,27 @@ Univers & Portefeuille & $N$ & Sharpe IS & Sharpe OOS & Rdt OOS & Vol.\ OOS & Dr
 \subsection{Contrôle : aucune information de 2026 dans les choix}
 Nous remplaçons les rendements et la liquidité de 2026 par du bruit, puis nous relançons la sélection : le classement par liquidité, les poids de Markowitz, le seuil de 2\pc{} et les cinq premiers titres du glouton sont \textbf{strictement identiques}. Les choix ne dépendent donc que des données 2023-2025.
 
+\subsection{Répéter Markowitz : plusieurs tirages, puis la moyenne}\label{sec:simulations}
+Un portefeuille de Markowitz n'est qu'un seul choix de titres. Pour savoir si le résultat tient au hasard du tirage, nous répétons l'expérience 1\,000 fois : à chaque fois, nous tirons au hasard un sous-univers de la taille du portefeuille complet (35 titres sur 75, 32 sur 57 pour le Sharpe maximal ; 65 et 54 pour la variance minimale), nous l'optimisons sur 2023-2025, puis nous appliquons les poids à 2026. Les tirages sont sans remise, indépendants, avec la graine 42 ; ni le tirage ni l'optimisation n'utilisent une donnée de 2026. Le tableau~\ref{tab:simulations} et la figure~\ref{fig:simulations} donnent la distribution des Sharpe OOS.
+
+\input{annexes/tab_simulations.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{simulations_markowitz.png}
+\caption{Markowitz répété : distribution du Sharpe OOS (2026) des 1\,000 sous-univers tirés au hasard, pour les deux objectifs et les deux univers. Trait plein orange : moyenne des tirages ; trait plein bleu : portefeuille complet ; tirets verts : $1/N$ ; pointillés noirs : Tunindex.}\label{fig:simulations}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Le portefeuille complet est bon, mais pas exceptionnel.} Son Sharpe OOS (3,83 sur 75 ; 3,77 sur 57) se situe au 79\textsuperscript{e} et au 76\textsuperscript{e} centile des tirages : 21~\% et 24~\% des sous-univers tirés au hasard font mieux. Il domine la moyenne (3,28 et 3,36), mais l'avantage reste modeste face à la dispersion (écart-type 0,67 et 0,61 ; valeurs extrêmes de 1,3 à 5,2).
+  \item \textbf{La moyenne des tirages perd contre $1/N$.} Sur 75 titres, le Sharpe OOS moyen du Sharpe maximal (3,28) et celui de la variance minimale (3,39) restent sous $1/N$ (3,82) ; sur 57 liquides, le Sharpe maximal moyen (3,36) est aussi sous $1/N$ (3,54). Seule la variance minimale des 57 liquides fait mieux en moyenne (3,72 contre 3,54) et reste proche du portefeuille complet (3,75). Le bon résultat de Markowitz complet vient donc en partie des titres que l'optimisation a retenus, pas de la méthode seule.
+  \item \textbf{La variance minimale dépend beaucoup moins du tirage.} Son écart-type OOS est de 0,33 (75) et 0,16 (57), contre 0,67 et 0,61 pour le Sharpe maximal : l'intervalle $p_5$--$p_{95}$ est deux à quatre fois plus étroit. Le choix des titres pèse donc surtout sur l'objectif de Sharpe.
+  \item \textbf{Moyenner les poids ne remplace pas le portefeuille complet.} Le portefeuille des poids moyens (moyenne des 1\,000 vecteurs de poids, calculable sur l'apprentissage) obtient 3,72, 3,52, 3,63 et 3,75 : il diversifie les tirages et se rapproche du portefeuille complet, sans le dépasser. La moyenne des Sharpe n'est pas le Sharpe de la moyenne des poids.
+\end{itemize}
+
+Un mot sur le protocole : les 35 titres du portefeuille complet sont ceux que l'optimisation garde sur 75 ; un tirage de 35 candidats n'en garde que 19 en médiane après suppression des poids inférieurs à 0,01~\%. La comparaison porte donc sur un même nombre de \emph{candidats}, pas sur un même nombre de lignes effectives. Enfin, le meilleur tirage (5,21 sur 75, 5,16 sur 57) ne doit pas être lu comme un résultat : son Sharpe IS (4,33 et 3,68) ne permettait pas de le distinguer des autres, et il n'est pas reproductible hors de cette fenêtre.
+
 \begin{retenir}
-Il n'y a pas de petit portefeuille « magique » : un portefeuille de Markowitz d'une trentaine de titres, que l'optimisation sélectionne d'elle-même, est le meilleur compromis sur nos données. Descendre à 10 ou 20 titres coûte du Sharpe hors échantillon. Ces conclusions reposent sur une seule période de test de 10 mois, très haussière, sans frais de transaction : elles indiquent une tendance, pas une règle.
+Il n'y a pas de petit portefeuille « magique » : un portefeuille de Markowitz d'une trentaine de titres, que l'optimisation sélectionne d'elle-même, est le meilleur compromis sur nos données. Descendre à 10 ou 20 titres coûte du Sharpe hors échantillon. Mais répété sur 1\,000 tirages, ce portefeuille complet n'est qu'au 76\textsuperscript{e}--79\textsuperscript{e} centile : le choix des titres compte, et $1/N$ reste une référence difficile à battre. Ces conclusions reposent sur une seule période de test de 10 mois, très haussière, sans frais de transaction : elles indiquent une tendance, pas une règle.
 \end{retenir}
 
 \subsection{Limites de cette analyse}

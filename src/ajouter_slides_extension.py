@@ -1,8 +1,8 @@
 """Ajoute les slides de l'Extension A, de la synthèse IS/OOS et de la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère sept slides avant la conclusion (Extension A + Prompts 3-5)
-et écrit reports/Presentation_BVMT_v5.pptx.
+existantes, insère huit slides avant la conclusion (Markowitz répété, Extension A
+et Prompts 3-5) et écrit reports/Presentation_BVMT_v5.pptx.
 """
 from __future__ import annotations
 
@@ -304,7 +304,7 @@ def main():
     body.left, body.top, body.width, body.height = Inches(7.95), Inches(2.02), Inches(4.75), Inches(3.0)
     set_body(body, [
         ("Deux conventions cohérentes", True, 12.5, NAVY),
-        ("Poids statiques (ici) et rééquilibrage quotidien (slide 24) donnent exactement le même classement.", False, 10.8, DARK),
+        ("Poids statiques (ici) et rééquilibrage quotidien (slide 25) donnent exactement le même classement.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Dégradation IS → OOS", True, 12.5, NAVY),
         (f"Markowitz complet recule ({_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_OOS'])} sur 75) ; 1/N ({_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_OOS'])}) et Clusters 57 ({_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_IS'])} → {_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_OOS'])}) montent.", False, 10.8, DARK),
@@ -375,11 +375,60 @@ def main():
     ])
     nouvelles.append(s7)
 
+    # ---------------------------------------------------------------- 8. Markowitz répété
+    mc = pd.read_csv(RACINE / "reports" / "comparaison_markowitz_clusters"
+                     / "synthese_simulations_markowitz.csv")
+    libelles = {"Sharpe max.": "Sharpe", "Variance min.": "Variance"}
+    lignes_mc = [["Portefeuille", "N", "Sharpe IS", "Sharpe OOS", "Écart-type",
+                  "p5 – p95", "Part > 1/N"]]
+    for _, r in mc.iterrows():
+        lignes_mc.append([
+            f"{r.Univers} · {libelles[r.Objectif]}",
+            str(int(r.N_candidats)),
+            _fmt_fr(r.sharpe_IS_moyen),
+            _fmt_fr(r.sharpe_OOS_moyen),
+            _fmt_fr(r.sharpe_OOS_std),
+            f"{_fmt_fr(r.sharpe_OOS_p5)} – {_fmt_fr(r.sharpe_OOS_p95)}",
+            f"{_fmt_fr(100 * r.part_battre_1N, 0)} %",
+        ])
+
+    s8 = nouvelle_slide(
+        prs, modele_texte,
+        "Markowitz répété : 1 000 tirages, puis la moyenne",
+        "Sous-univers tirés au hasard, taille du portefeuille complet · optimisation 2023-2025 · test 2026 · graine 42",
+        "Un tirage sur cinq bat le portefeuille complet : le choix des titres compte, et 1/N reste difficile à battre. Le meilleur tirage (5,21) n'est pas un résultat.",
+    )
+    set_text(shape_by_name(s8, "Text_etape6"), "6. Markowitz")
+    add_table(
+        s8, lignes_mc,
+        left=0.6, top=2.02, width=7.3, height=2.5,
+        largeurs=[1.95, 0.45, 0.95, 1.0, 0.95, 1.2, 0.8],
+        col_orange=(3,),
+        font_body=10.5,
+    )
+    body = shape_by_name(s8, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(8.15), Inches(2.02), Inches(4.55), Inches(2.9)
+    set_body(body, [
+        ("Portefeuille complet", True, 12.5, NAVY),
+        ("Sharpe 3,83 (75) et 3,77 (57) : 79e et 76e centile des tirages. Variance 3,45 et 3,75 : 59e et 54e centile.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Ce qui bat la moyenne", True, 12.5, NAVY),
+        ("Poids moyens : 3,72 / 3,52 / 3,63 / 3,75. 1/N : 3,82 (75) et 3,54 (57).", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Dispersion", True, 12.5, NAVY),
+        ("Le Sharpe maximal varie 2 à 4 fois plus que la variance minimale (écart-type 0,67 / 0,61 contre 0,33 / 0,16).", False, 10.8, DARK),
+    ])
+    nouvelles.append(s8)
+
     # ---------------------------------------------------------------- ordre : avant la conclusion
+    # Ordre voulu : Markowitz (dont le répété) puis Extension A (prompts 3-5), puis conclusion.
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     conclusion = elements[22]
+    mc = elements[-1]  # slide « Markowitz répété », créée en dernier
     xml_slides.remove(conclusion)
+    xml_slides.remove(mc)
+    xml_slides.insert(22, mc)
     xml_slides.append(conclusion)
 
     # ---------------------------------------------------------------- conclusion mise à jour

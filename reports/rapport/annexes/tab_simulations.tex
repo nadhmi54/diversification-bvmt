@@ -1,0 +1,11 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Markowitz répété : 1\,000 sous-univers tirés au hasard à taille égale, optimisés sur 2023-2025 et évalués en 2026.}\label{tab:simulations}
+{\setlength{\tabcolsep}{1.2pt}\begin{tabular}{llrrrrrrr}\toprule
+Univers & Objectif & $N$ & Sharpe IS moyen & Sharpe OOS moyen & Écart-type & $p_5$--$p_{95}$ & Part $>$ 1/N & Portefeuille complet \\ \midrule
+75 titres & Sharpe max. & 35 & 4{,}22 & 3{,}28 & 0{,}67 & 2{,}17--4{,}42 & 22~\% & 3{,}83 \\
+75 titres & Variance min. & 65 & 1{,}72 & 3{,}39 & 0{,}33 & 2{,}90--3{,}95 & 10~\% & 3{,}45 \\
+57 liquides & Sharpe max. & 32 & 4{,}22 & 3{,}36 & 0{,}61 & 2{,}32--4{,}40 & 38~\% & 3{,}77 \\
+57 liquides & Variance min. & 54 & 2{,}92 & 3{,}72 & 0{,}16 & 3{,}44--3{,}95 & 87~\% & 3{,}75 \\
+\bottomrule\end{tabular}}
+\par\smallskip{\footnotesize Chaque ligne résume 1\,000 simulations. $N$ : taille des sous-univers tirés, égale au nombre de titres de poids non nul du portefeuille complet. Les portefeuilles sont rééquilibrés chaque jour aux poids cibles ; IS : 2023-2025, OOS : 2026. Sharpe avec $r_f=\ln(1{,}07)$, annualisation 252 séances.}
+\end{table}

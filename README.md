@@ -17,11 +17,11 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
-| Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `reports/comparaison_markowitz_clusters/` |
+| Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire, puis 1 000 sous-univers tirés au hasard ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
-| Livrables finaux | Rapport LaTeX/PDF (40 p., annexe IA), présentation 30 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
+| Livrables finaux | Rapport LaTeX/PDF (41 p., annexe IA), présentation 31 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
@@ -61,6 +61,9 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/S3_S4_complet.ipyn
 # Markowitz avec sélection de titres (≈ 30 s) — depuis la racine du projet
 python src/markowitz_selection.py                         # -> reports/comparaison_markowitz_clusters/
 
+# Markowitz répété : 1 000 sous-univers tirés au hasard (≈ 3 min)
+python src/markowitz_monte_carlo.py                       # -> simulations_markowitz.csv, synthese_simulations_markowitz.csv, simulations_markowitz.png
+
 # Extension A : clusters train-only, HRP, secteurs, drawdown (~ 20 s)
 python src/extension_a.py                                 # -> reports/extension_a/
 
@@ -78,7 +81,7 @@ python gen_tables.py                                      # -> reports/rapport/a
 python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
 python gen_tables_extension.py                            # -> reports/rapport/annexes/tab_ext_a_*.tex
 
-# présentation PowerPoint complète (30 slides) — depuis la racine du projet
+# présentation PowerPoint complète (31 slides) — depuis la racine du projet
 python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
 ```
 
@@ -124,6 +127,16 @@ sont des **heuristiques** : l'optimum exact sous contrainte de cardinalité est 
 **Contrôle.** Les rendements et la liquidité de 2026 remplacés par du bruit donnent exactement les mêmes sélections :
 aucune information du test n'a servi aux choix.
 
+**Markowitz répété (1 000 tirages).** Pour tester la dépendance au choix des titres, 1 000 sous-univers de même
+taille que le portefeuille complet (35 et 32 titres pour le Sharpe maximal ; 65 et 54 pour la variance minimale)
+sont tirés au hasard (graine 42), optimisés sur 2023-2025 puis évalués en 2026, avec rééquilibrage quotidien.
+Le Sharpe OOS moyen vaut 3,28 (75 titres, Sharpe), 3,39 (75, variance), 3,36 (57, Sharpe) et 3,72 (57, variance).
+Le portefeuille complet reste au-dessus de la moyenne mais seulement au 79e/76e centile (Sharpe) et au
+59e/54e centile (variance) : 21 % à 46 % des tirages font mieux. Le portefeuille des poids moyens obtient
+3,72 / 3,52 / 3,63 / 3,75. La dispersion est bien plus forte pour le Sharpe maximal (écart-type 0,67 et 0,61) que
+pour la variance minimale (0,33 et 0,16). Sorties : `simulations_markowitz.csv`,
+`synthese_simulations_markowitz.csv`, `simulations_markowitz.png`.
+
 ## S5 / Extension A : Markowitz vs clustering
 
 Question : l'idée de l'article — un titre par groupe — fait-elle mieux qu'un Markowitz classique ?
@@ -141,8 +154,9 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Synthèse IS/OOS (prompt 3) | `src/comparaison_finale.py` → `synthese_IS_OOS.csv`, `sharpe_IS_OOS_75.png`, `sharpe_IS_OOS_57.png`, `valeur_OOS_2026.png`, `comparaison_markowitz_clusters.xlsx` |
 | Extension A à poids statiques (prompt 4) | `src/comparaison_finale.py` → `extension_A_train_2023_2025_test_2026.csv`, `drawdown_OOS_2026.png` |
 | Contrôles et note de robustesse (prompt 5) | `src/controles_robustesse.py` → `controles_robustesse.csv`, `note_robustesse.md` |
+| Markowitz répété (1 000 tirages) | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
 | Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A » et « Synthèse IS/OOS ») |
-| Présentation | `reports/Presentation_BVMT_v5.pptx` (7 slides avant la conclusion) |
+| Présentation | `reports/Presentation_BVMT_v5.pptx` (8 slides avant la conclusion) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 `portefeuille_cluster_75.csv`, `portefeuille_cluster_57.csv`, `metriques_cluster_IS_OOS.csv`
