@@ -121,8 +121,8 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Extension A à poids statiques (prompt 4) | `src/comparaison_finale.py` → `extension_A_train_2023_2025_test_2026.csv`, `drawdown_OOS_2026.png` |
 | Contrôles et note de robustesse (prompt 5) | `src/controles_robustesse.py` → `controles_robustesse.csv`, `note_robustesse.md` |
 | Markowitz répété (1 000 tirages) | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
-| Variante k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
-| Variante k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
+| Markowitz + clustering k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
+| Markowitz + clustering k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
 | Sections du rapport | `reports/rapport/rapport_complet.tex` (« Markowitz classique », « Clustering k=2 », « Markowitz combiné au clustering k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
 | Présentation | `reports/Presentation_BVMT_v5.pptx` (10 slides avant la conclusion) |
 

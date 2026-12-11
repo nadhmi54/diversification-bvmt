@@ -136,7 +136,7 @@ Synthèse & Analyse critique, rapport LaTeX et présentation & Ghassen Hamdi \\
 \end{table}
 
 \subsection{Plan du rapport}
-La partie~I (sections~\ref{sec:art-objectif} à~\ref{sec:art-limites}) présente l'article et ses limites. La partie~II (sections~\ref{sec:notre-objectif} à~\ref{sec:extension-a}) présente notre travail : données, paramètres, Markowitz, segmentation, anomalies, contrôle de robustesse avec cinq features, puis la construction des portefeuilles : Markowitz classique, clustering $k=2$ et combinaison des deux, calculés en échantillon, enfin l'Extension A (portefeuilles de clusters, HRP, lecture sectorielle et anomalies liquides), cette dernière étant testée hors échantillon. La conclusion résume les résultats et les pistes à poursuivre.
+La partie~I (sections~\ref{sec:art-objectif} à~\ref{sec:art-limites}) présente l'article et ses limites. La partie~II (sections~\ref{sec:notre-objectif} à~\ref{sec:extension-a}) présente notre travail : données, paramètres, Markowitz, segmentation, anomalies et contrôle de robustesse avec cinq features. Elle construit ensuite trois portefeuilles comparables : Markowitz classique sur 74 titres (section~\ref{sec:k2-benchmark}), clustering $k=2$ (section~\ref{sec:k2-clustering}) et combinaison des deux (section~\ref{sec:k2}), tous calculés en échantillon. L'Extension A (section~\ref{sec:extension-a}) teste hors échantillon la règle « un titre par cluster », puis complète par le HRP, la lecture sectorielle et les anomalies liquides. La conclusion résume les résultats.
 
 % =====================================================================
 \part{L'article de référence}
@@ -562,7 +562,7 @@ Retirer les features redondantes ne change pas les conclusions : mêmes groupes 
 
 % =====================================================================
 \clearpage
-\section{Construction du portefeuille de Markowitz classique}\label{sec:k2-benchmark}
+\section{Markowitz classique : le portefeuille de référence}\label{sec:k2-benchmark}
 Avant de tester si le clustering aide Markowitz, nous construisons le portefeuille de référence sans clustering. La méthode est celle de la section~\ref{sec:markowitz} : minimisation de la variance ou maximisation du Sharpe sous contrainte de poids longs, sur toute la période 2023-2026. Pour comparer à armes égales avec le clustering $k=2$, nous excluons PLTU, la sicaf que le k-means isole seule dans le cluster 3 (section~\ref{sec:clusters}) : son prix ne bouge presque jamais et sa volatilité quasi nulle est un artefact de non-cotation, pas une qualité. L'univers de référence compte donc 74 titres, et 57 titres liquides.
 
 Le tableau~\ref{tab:k2-benchmark} donne les résultats. Le portefeuille de Sharpe maximal atteint 4,93 sur 74 titres et 4,52 sur 57 liquides ; la variance minimale donne 1,33 et 1,96, avec 62 et 51 titres actifs. L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 sur l'univers complet : le titre illiquide ne faisait que baisser artificiellement la volatilité. Ces chiffres servent de référence dans toute la suite : une combinaison avec le clustering ne sera utile que si elle fait mieux.
@@ -717,19 +717,23 @@ L'Extension A apporte trois résultats. D'abord, le portefeuille « un titre par
 \end{retenir}
 
 % =====================================================================
-\section*{Conclusion et perspectives}
-\addcontentsline{toc}{section}{Conclusion et perspectives}
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
 % =====================================================================
-L'article de Rebai et al.\ (2021) a une bonne idée, mais une preuve incomplète : il ne construit aucun portefeuille, publie des ratios de Sharpe irréalistes et ne contrôle pas la liquidité des titres qu'il juge anormaux.
+L'article de Rebai et al.\ (2021) propose une idée simple : utiliser l'apprentissage non supervisé pour regrouper les actions qui se ressemblent, puis diversifier en choisissant un titre par groupe. Mais il ne construit aucun portefeuille, publie des ratios de Sharpe irréalistes et ne contrôle pas la liquidité des titres qu'il juge anormaux. Notre travail comble ces trois manques sur les données officielles de la BVMT 2023-2026, corrigées des opérations sur titres.
 
-Sur des données officielles 2023-2026, corrigées des opérations sur titres, nous montrons que :
+La première partie reproduit et critique l'article. La seconde construit les portefeuilles et les teste. Les cinq features (rendement, volatilité, skewness, CVaR à 95\,\%, bêta) donnent une structure de clusters faible (silhouette inférieure à 0,5), qui sépare la liquidité et la sensibilité au marché, pas les secteurs. La plupart des anomalies détectées par Isolation Forest sont des artefacts d'illiquidité. Ces conclusions résistent au retrait des features redondantes.
+
+La construction se fait en trois étapes, comparées au même taux sans risque ($r_f=\ln(1{,}07)$) et sur la même période :
 \begin{enumerate}
-  \item Markowitz exact reproduit les excès de l'article : un Sharpe de 4,93 dans l'échantillon, et un portefeuille de variance minimale piégé par des titres illiquides ;
-  \item les groupes ne suivent pas les secteurs : ils reflètent la liquidité et la sensibilité au marché, avec une structure faible ;
-  \item la plupart des anomalies sont des artefacts d'illiquidité ;
-  \item ces conclusions résistent au retrait des features redondantes ;
-  \item l'Extension A tranche la question de l'article : un portefeuille « un titre par cluster » sous-performe (Sharpe OOS de $-0{,}66$ sur 75 titres et 3,28 sur 57 liquides), contre 3,83 et 3,77 pour Markowitz complet, 3,82 et 3,54 pour 1/N. À titres identiques, Markowitz sur les médoïdes se concentre sur un seul titre et fait moins bien que l'équipondération sur 57 liquides (1,82 contre 3,28) : le problème vient du nombre de titres et du choix des médoïdes, pas de l'optimisation. La combinaison de Markowitz avec le clustering $k=2$ ne renverse pas ce constat : la présélection de 15 titres par cluster donne un Sharpe de 4,74 contre 4,93 sur 74 titres, et les 500 tirages équilibrés font moins bien que les tirages libres (3,48 contre 3,55 en moyenne). Les clusters ne sont pas des secteurs ($V=0{,}24$, $p=0{,}40$ à $0{,}60$) ; le HRP, proche de 1/N, réduit le turnover ; SOTET et AB sont des anomalies liquides dont la hausse 2026 s'explique en partie par les comptes, mais surtout par une revalorisation de multiples.
+  \item \textbf{Markowitz classique sur 74 titres} sert de référence : Sharpe maximal de 4,93 et variance minimale de 1,33 (4,52 et 1,96 sur 57 liquides). Le portefeuille de variance minimale utilise 62 titres : la diversification est large.
+  \item \textbf{Le clustering $k=2$} ne permet pas de faire mieux. La présélection de 15 titres par cluster donne un Sharpe de 4,74 contre 4,93 ($-0{,}18$) et fait chuter la variance minimale de 1,33 à 0,29 ; les 500 tirages équilibrés font moins bien que les tirages libres (3,48 contre 3,55, $p=0{,}004$). Réduire l'univers à 30 candidats retire précisément les titres qui diversifient.
+  \item \textbf{L'Extension A} teste la règle littérale de l'article, un titre par cluster, hors échantillon (train 2023-2025, test 2026). Elle échoue : Sharpe de $-0{,}66$ sur 75 titres et 3,28 sur 57 liquides, contre 3,83 et 3,77 pour Markowitz complet. Le singleton PLTU, quasi jamais échangé, est forcé dans le portefeuille ; sur les 57 liquides, Markowitz sur les trois médoïdes se concentre à 100\,\% sur SOTUV et tombe à 1,82.
 \end{enumerate}
+
+Le message est donc double. Le clustering \emph{décrit} correctement le marché : il isole des profils de liquidité et de risque, et il ne recoupe pas les secteurs ($V=0{,}24$, $p=0{,}40$ à $0{,}60$). Mais il ne \emph{construit} pas un meilleur portefeuille : le problème vient du nombre de titres retenus et du choix des médoïdes, pas de l'optimisation de Markowitz. Le HRP, proche de $1/N$ en performance, réduit en revanche le turnover, et les anomalies liquides SOTET et AB s'expliquent en partie par les comptes 2025, mais surtout par une revalorisation de multiples.
+
+Ces résultats valent pour une seule fenêtre de test (209 séances), un univers qui exclut les sociétés non cotées (biais du survivant) et des performances brutes de frais. Ils suffisent néanmoins à répondre à la question de l'article : sur la BVMT, regrouper les titres ne remplace pas la diversification tout court.
 
 % =====================================================================
 \clearpage
