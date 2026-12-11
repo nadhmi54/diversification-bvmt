@@ -93,7 +93,11 @@ def n_retenu(univ: str) -> dict[str, int]:
     d = d[d.Univers == univ]
     if d.empty:
         raise FileNotFoundError(f"N retenu absent pour {univ}")
-    return {o: int(d[d.Objectif == o].N_retenu_train.iloc[0]) for o in ["sharpe", "variance"]}
+    # N_candidats_retenu (70, 65, 55, 57) est le nombre de titres gardés avant
+    # l'optimisation ; N_retenu_train est le nombre de titres effectivement actifs
+    # après optimisation. Pour reconstruire le portefeuille top-N, il faut le
+    # premier, pas le second.
+    return {o: int(d[d.Objectif == o].N_candidats_retenu.iloc[0]) for o in ["sharpe", "variance"]}
 
 
 def poids_strategies(Rtr: pd.DataFrame, Mtr: pd.Series, ech, cap, univ: str,
@@ -275,7 +279,7 @@ def main() -> None:
             d = ligne_statique(univ, nom, familles[nom], w, Rtr, Rte)
             lignes.append(d)
             series[(univ, nom)] = rendements_statiques(Rte, w[w > POIDS_MIN])
-        print(f"{univ} : N top-N retenu = {n['N_top_sharpe']} (Sharpe), "
+        print(f"{univ} : N candidats top-N = {n['N_top_sharpe']} (Sharpe), "
               f"{n['N_top_variance']} (variance)")
 
     # Tunindex : même convention, aucun choix.

@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Variante $k=2$ : Markowitz classique contre Markowitz sur les 15 meilleurs titres de chaque cluster. Période 2023-2026 complète, donc \emph{en échantillon}.}\label{tab:k2-top}
+{\setlength{\tabcolsep}{2pt}\begin{tabular}{llrrrrrr}\toprule
+Univers & Méthode & Objectif & $N$ & Rdt & Vol. & Sharpe & $\Delta$ Sharpe \\ \midrule
+\multirow{4}{*}{74 titres} & Markowitz & Sharpe max. & 34 & 36{,}95~\% & 6{,}12~\% & 4{,}93 & \\
+ & Markowitz & Variance min. & 62 & 11{,}61~\% & 3{,}63~\% & 1{,}33 & \\
+ & Clustering top & Sharpe max. & 25 & 39{,}50~\% & 6{,}90~\% & 4{,}74 & $-0{,}18$ \\
+ & Clustering top & Variance min. & 30 & 7{,}96~\% & 4{,}18~\% & 0{,}29 & $-1{,}05$ \\ \midrule
+\multirow{4}{*}{57 liquides} & Markowitz & Sharpe max. & 29 & 38{,}25~\% & 6{,}96~\% & 4{,}52 & \\
+ & Markowitz & Variance min. & 51 & 16{,}20~\% & 4{,}80~\% & 1{,}96 & \\
+ & Clustering top & Sharpe max. & 21 & 40{,}01~\% & 7{,}56~\% & 4{,}40 & $-0{,}12$ \\
+ & Clustering top & Variance min. & 30 & 14{,}59~\% & 5{,}50~\% & 1{,}42 & $-0{,}54$ \\ \bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize $N$ : nombre de titres de poids non nul. « Clustering top » présélectionne les 15 titres de chaque cluster au meilleur Sharpe individuel (objectif Sharpe) ou à la volatilité la plus faible (objectif variance), puis optimise Markowitz sur les 30 titres retenus. $\Delta$ Sharpe = clustering top $-$ Markowitz classique. Rendements log annualisés, $r_f=\ln(1{,}07)$, 252 séances.}
+\end{table}
