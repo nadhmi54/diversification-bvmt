@@ -428,6 +428,7 @@ def main():
         "Période 2023-2026 complète · en échantillon · 15 titres par cluster, puis Markowitz sur 30 titres",
         "La contrainte de clustering coûte du Sharpe ; la variance minimale s'effondre, faute de largeur d'univers.",
     )
+    set_text(shape_by_name(s9, "Text_etape6"), "6. Markowitz")
     add_table(
         s9,
         [
@@ -463,6 +464,7 @@ def main():
         "30 titres par tirage · 15 par cluster contre tirage libre · 2023-2026, en échantillon",
         "Le tirage équilibré surpondère le petit cluster (41/33 et 34/23) : il fait moins bien que le hasard, à nombre de titres égal.",
     )
+    set_text(shape_by_name(s10, "Text_etape6"), "6. Markowitz")
     add_table(
         s10,
         [
@@ -492,10 +494,11 @@ def main():
     nouvelles.append(s10)
 
     # ---------------------------------------------------------------- ordre des slides
-    # Ordre voulu : Markowitz (dont le répété), Extension A (protocole, résultats,
-    # variante k=2), secteurs, anomalies, synthèse, trajectoires, robustesse, conclusion.
+    # Ordre voulu : Markowitz (dont le répété), variante k=2, puis Extension A
+    # (protocole, résultats), secteurs, anomalies, synthèse, trajectoires,
+    # robustesse, conclusion.
     ordre = (base[:22]
-             + [s8, s1, s2, s9, s10, s3, s4, s5, s6, s7, base[22]])
+             + [s8, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[22]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}

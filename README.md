@@ -163,7 +163,7 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Markowitz répété (1 000 tirages) | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
 | Variante k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
 | Variante k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
-| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Extension A », « Synthèse IS/OOS » et « Variante k=2 ») |
+| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Variante k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
 | Présentation | `reports/Presentation_BVMT_v5.pptx` (10 slides avant la conclusion) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
