@@ -1,8 +1,9 @@
 """Ajoute les slides de l'Extension A, de la synthèse IS/OOS et de la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère huit slides avant la conclusion (Markowitz répété, Extension A
-et Prompts 3-5) et écrit reports/Presentation_BVMT_v5.pptx.
+existantes, insère dix slides avant la conclusion (Markowitz répété, variante k=2,
+Extension A et Prompts 3-5), retire les deux slides « Markowitz avec un nombre
+limité de titres » et écrit reports/Presentation_BVMT_v5.pptx.
 """
 from __future__ import annotations
 
@@ -123,7 +124,10 @@ def _fmt_fr(x: float, dec: int = 2) -> str:
 
 def main():
     prs = Presentation(ENTREE)
-    base = list(prs.slides)  # ordre d'origine (v3), avant ajout des slides
+    # Les slides 21 et 22 de la v3 (« Markowitz : combien de titres garder ? »
+    # et « Markowitz : résultats hors échantillon ») sont retirées : elles
+    # correspondent à la section « nombre limité de titres » supprimée du rapport.
+    base = [s for i, s in enumerate(prs.slides) if i not in (20, 21)]
     modele_texte = prs.slides[21]  # slide 22 : titre + texte + tableau
     modele_image = prs.slides[20]  # slide 21 : titre + texte + image
     nouvelles = []
@@ -272,7 +276,6 @@ def main():
     g57 = synth[synth.Univers == "57 liquides"].set_index("Strategie")
     strategies = [
         ("Markowitz Sharpe (univers complet)", "Markowitz Sharpe (complet)"),
-        ("Markowitz Sharpe (top-N retenu)", "Markowitz Sharpe (top-N)"),
         ("Markowitz Sharpe (3 médoïdes)", "Markowitz (3 médoïdes)"),
         ("Clusters k=3 (médoïdes EW)", "Clusters k=3 (médoïdes EW)"),
         ("1/N (univers complet)", "1/N (univers complet)"),
@@ -292,7 +295,7 @@ def main():
         prs, modele_texte,
         "Synthèse IS/OOS : poids statiques (sans rééquilibrage)",
         "Sharpe IS (2023-2025) et OOS (2026) · portefeuilles buy-and-hold (turnover nul par construction)",
-        "Sur 75 titres, le top-N variance min. (60 titres) atteint 4,16 OOS ; sur 209 séances très haussières (Tunindex +39,6 %), les écarts entre 3,6 et 4,2 restent faibles.",
+        "Sur 75 titres, 1/N (4,04 OOS) devance Markowitz complet (3,89) ; sur 209 séances très haussières (Tunindex +39,6 %), les écarts restent faibles.",
     )
     add_table(
         s5, lignes_s5,
@@ -497,8 +500,8 @@ def main():
     # Ordre voulu : Markowitz (dont le répété), variante k=2, puis Extension A
     # (protocole, résultats), secteurs, anomalies, synthèse, trajectoires,
     # robustesse, conclusion.
-    ordre = (base[:22]
-             + [s8, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[22]])
+    ordre = (base[:20]
+             + [s8, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}
@@ -517,7 +520,7 @@ def main():
     # à gauche) et le bloc orange restent ceux de la conclusion d'origine.
     ps = txt6.text_frame.paragraphs
     if len(ps) >= 3 and ps[2].runs:
-        ps[2].runs[0].text = "≈ 30 titres ; 1/N presque aussi bon ; un titre par cluster sous-performe"
+        ps[2].runs[0].text = "1/N presque aussi bon ; la contrainte de clusters sous-performe"
 
     prs.save(SORTIE)
     print("Écrit", SORTIE, "avec", len(prs.slides), "slides")

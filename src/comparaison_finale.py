@@ -162,7 +162,8 @@ COULEURS = {
 
 
 def figure_sharpe(df: pd.DataFrame, univ: str, chemin: Path) -> None:
-    g = df[df.Univers == univ].copy()
+    # Le top-N a été retiré du rapport : on ne le trace pas dans les figures.
+    g = df[(df.Univers == univ) & (~df.Strategie.str.contains("top-N"))].copy()
     x = np.arange(len(g))
     fig, ax = plt.subplots(figsize=(10.5, 4.6))
     ax.bar(x - 0.2, g.sharpe_IS, 0.4, label="Sharpe IS (2023-2025)", color="#8A94A6")
@@ -185,7 +186,6 @@ def figure_valeur(series: dict[tuple[str, str], pd.Series], t: pd.Series,
     for a, univ in zip(axes, ["75 titres", "57 liquides"]):
         for nom in [
             "Markowitz Sharpe (univers complet)",
-            "Markowitz Sharpe (top-N retenu)",
             "Markowitz Sharpe (3 médoïdes)",
             "Clusters k=3 (médoïdes EW)",
             "1/N (univers complet)",
@@ -229,9 +229,11 @@ LABELS_LATEX = {
 
 
 def ecrire_tableau_latex(df: pd.DataFrame, chemin: Path) -> None:
+    # Le top-N (section « nombre limité de titres ») n'est plus repris dans le rapport.
+    df = df[~df.Strategie.str.contains("top-N")].copy()
     lignes = [
         r"\begin{table}[htbp]\centering\scriptsize",
-        r"\caption{Synthèse IS/OOS : Markowitz, top-N, médoïdes, clustering et 1/N. "
+        r"\caption{Synthèse IS/OOS : Markowitz, médoïdes, clustering et 1/N. "
         r"Poids estimés sur 2023-2025, appliqués sans rééquilibrage en 2026.}\label{tab:synthese}",
         r"{\setlength{\tabcolsep}{1.8pt}\begin{tabular}{lrrrrrrrr}\toprule",
         r"Stratégie & $N$ & Sharpe IS & Sharpe OOS & $\Delta$ Sharpe & Rdt OOS & Vol.\ OOS & Sortino OOS & DD OOS \\ \midrule",

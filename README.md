@@ -17,11 +17,11 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
-| Sélection Markowitz | Combien de titres et lesquels : top-N par liquidité, seuil de poids, glouton, recherche aléatoire, puis 1 000 sous-univers tirés au hasard ; apprentissage 2023-2025, test 2026 | `src/markowitz_selection.py`, `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
+| Markowitz répété | 1 000 sous-univers tirés au hasard : moyenne, dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
-| Livrables finaux | Rapport LaTeX/PDF (43 p., annexe IA), présentation 33 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
+| Livrables finaux | Rapport LaTeX/PDF (36 p., annexe IA), présentation 31 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
@@ -34,7 +34,7 @@ data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/p
 data/s3/                 sorties de la S3
 reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz et clusters k=3 train-only (CSV, figures, contrôles)
 reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
-reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 40 p. ; figures/, annexes/)
+reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 36 p. ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
 reports/                 note qualité (S2), rapport S3, Presentation_BVMT_v5.pptx, Pitch_Presentation_BVMT_v5.pdf, Guide_Complet_Soutenance_BVMT.pdf
 ```
@@ -87,53 +87,13 @@ python gen_tables.py                                      # -> reports/rapport/a
 python gen_tables_selection.py                            # -> reports/rapport/annexes/tab_sel_*.tex
 python gen_tables_extension.py                            # -> reports/rapport/annexes/tab_ext_a_*.tex
 
-# présentation PowerPoint complète (33 slides) — depuis la racine du projet
+# présentation PowerPoint complète (31 slides) — depuis la racine du projet
 python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
 ```
 
-## Markowitz avec un nombre limité de titres
+## Markowitz répété (1 000 tirages)
 
-Question : combien de titres garder dans le portefeuille de Markowitz, et lesquels ?
-
-**Protocole.** Apprentissage = séances du 03/01/2023 au 31/12/2025 (750) ; test = 02/01/2026 au 03/11/2026 (209).
-Classement par liquidité, choix de N, titres et poids : tout est décidé sur l'apprentissage. Poids ≥ 0, somme = 1,
-r_f = ln(1,07), 252 séances par an, graine 42. Sur le test, les poids sont fixés et le portefeuille est rééquilibré chaque jour.
-
-**Méthodes.** (a) top-N par liquidité, N = 5, 10, …, 75 (5 … 57 pour les liquides) ; (b) seuil de poids 1, 2 ou 5 %
-puis ré-optimisation ; (c) ajout glouton jusqu'à 20 titres et meilleur de 1 000 tirages aléatoires de 10 titres.
-Chaque méthode pour le Sharpe maximal et la variance minimale, sur 75 et 57 titres. Le glouton et le tirage aléatoire
-sont des **heuristiques** : l'optimum exact sous contrainte de cardinalité est un problème MIQP.
-
-**Sorties** (`reports/comparaison_markowitz_clusters/`) :
-
-| Fichier | Contenu |
-|---|---|
-| `selection_N.csv` | une ligne par univers, méthode, objectif et N : Sharpe, rendement, volatilité et drawdown, IS et OOS, titres retenus |
-| `N_retenu_train.csv` | N choisi sur l'apprentissage, et N choisi par validation 2025 (estimation 2023-2024) |
-| `selection_greedy.csv` | combinaisons retenues (glouton 10 et 20, meilleur tirage aléatoire), poids, performances IS et OOS |
-| `greedy_chemin.csv`, `choix_N_validation_2025.csv`, `liquidite_train.csv` | détail des étapes |
-| `sharpe_vs_N_topN.png`, `sharpe_vs_N_greedy.png` | Sharpe IS et OOS selon N |
-| `parametres_et_controles.json` | dates de découpe, paramètres, résultat du contrôle de non-fuite |
-
-**Ce que montrent les résultats (Sharpe maximal, 75 titres)** :
-
-| Portefeuille | N effectif | Sharpe IS | Sharpe OOS 2026 |
-|---|---|---|---|
-| Univers complet | 35 | 5,83 | 3,83 |
-| Glouton, 20 titres | 20 | 5,59 | 3,70 |
-| Glouton, 10 titres | 10 | 4,92 | 2,82 |
-| 1/N | 75 | 2,07 | 3,82 |
-| Tunindex | — | 1,86 | 2,64 |
-
-- Sans vente à découvert, Markowitz ne garde déjà que 35 titres sur 75 (32 sur 57) : le « bon N » est en partie fixé par l'optimisation.
-- Choisir N sur l'apprentissage donne toujours le N maximal (ensembles emboîtés) ; une validation sur 2025 retient 70 candidats (33 titres effectifs).
-- Réduire à 10 ou 20 titres fait baisser le Sharpe hors échantillon ; le portefeuille 1/N fait presque aussi bien que Markowitz.
-- Une seule fenêtre de test (10 mois, marché haussier), sans frais de transaction : à lire comme une tendance, pas comme une règle.
-
-**Contrôle.** Les rendements et la liquidité de 2026 remplacés par du bruit donnent exactement les mêmes sélections :
-aucune information du test n'a servi aux choix.
-
-**Markowitz répété (1 000 tirages).** Pour tester la dépendance au choix des titres, 1 000 sous-univers de même
+Pour tester la dépendance au choix des titres, 1 000 sous-univers de même
 taille que le portefeuille complet (35 et 32 titres pour le Sharpe maximal ; 65 et 54 pour la variance minimale)
 sont tirés au hasard (graine 42), optimisés sur 2023-2025 puis évalués en 2026, avec rééquilibrage quotidien.
 Le Sharpe OOS moyen vaut 3,28 (75 titres, Sharpe), 3,39 (75, variance), 3,36 (57, Sharpe) et 3,72 (57, variance).
@@ -175,7 +135,6 @@ Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 | Portefeuille | 75 titres | 57 liquides |
 |---|---|---|
 | Markowitz complet | 3,83 (35 titres) | 3,77 (32 titres) |
-| Markowitz top-N (validation 2025) | 3,79 (33 titres) | 3,91 (32 titres) |
 | Clusters EW (3 médoïdes) | −0,66 | 3,28 |
 | Clusters Markowitz (mêmes 3 titres) | −0,52 (100 % UMED) | 1,82 (100 % SOTUV) |
 | Clusters variance minimale | −3,45 | 2,89 |
