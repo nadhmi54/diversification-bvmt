@@ -239,7 +239,7 @@ Nous gardons la même question, mais avec les sociétés cotées aujourd'hui et 
   \item vérification de la nature de chaque anomalie, en particulier de la liquidité ;
   \item chaque résultat refait sur les seuls titres liquides.
 \end{itemize}
-Le travail suit le cahier des charges : préparation des données, calcul des indicateurs et des portefeuilles, segmentation et détection des anomalies, contrôle de robustesse avec cinq features, puis sélection du nombre de titres de Markowitz testée hors échantillon.
+Le travail suit le cahier des charges : préparation des données, calcul des indicateurs et des portefeuilles, segmentation et détection des anomalies, contrôle de robustesse avec cinq features, puis construction de trois portefeuilles comparables (Markowitz classique, clustering $k=2$ et combinaison des deux) et test hors échantillon de la règle « un titre par cluster » (Extension A).
 
 \section{Nos données}\label{sec:donnees}
 \subsection{Sources et période}
@@ -251,7 +251,7 @@ Toutes les données viennent de \textbf{sources officielles de la Bourse de Tuni
 La période va du \textbf{02/01/2023 au 03/11/2026}, soit \textbf{960 séances} et 959 rendements journaliers, sans valeur manquante. Les données ont été extraites le 04/11/2026.
 
 \subsection{Univers de titres}
-Les sources contiennent 85 sociétés. Dix ne sont plus cotées au 03/11/2026 (par exemple AMS, SITEX ou la Société tunisienne du sucre) et sont retirées : il reste \textbf{75 titres}. Un titre est dit \textbf{liquide} s'il est échangé au moins 60\pc{} des séances : 57 titres sont liquides et 18 peu liquides (figure~\ref{fig:liquidite}).
+Les sources contiennent 85 sociétés. Dix ne sont plus cotées au 03/11/2026 (AMS, ADWYA, Cerealis, Sopat, Servicom, Electrostar, MIP, GIF-Filter, Sitex et STS) et sont retirées : il reste \textbf{75 titres}. Un titre est dit \textbf{liquide} s'il est échangé au moins 60\pc{} des séances : 57 titres sont liquides et 18 peu liquides (figure~\ref{fig:liquidite}). Les dix-huit titres sous le seuil sont PLTU, BHASS, SOTEM, SIMPA, ALKIM, AETEC, SITS, SMD, AST, SIPHA, BL, TINV, UBCI, MAG, STIP, UADH, HL et ASSMA.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{liquidite_75_titres.png}
@@ -275,6 +275,7 @@ et nous calculons le rendement du jour à partir du cours de référence (sectio
 \subsection{Qualité des données et limites connues}
 \begin{itemize}
   \item les volumes de 2026 ne sont pas publiés dans les bulletins quotidiens ;
+  \item \textbf{aucun jour manquant} pour les 75 titres : chaque titre figure à chaque séance, avec son cours de référence les jours sans échange ;
   \item une séance fictive (17/12/2025, jour férié) présente dans une source a été retirée ;
   \item \textbf{biais du survivant} : les dix sociétés radiées depuis 2023 sont hors univers ;
   \item certaines opérations sont classées « probables » quand leur nature exacte ne peut pas être confirmée par la source.
