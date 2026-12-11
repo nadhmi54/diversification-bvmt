@@ -731,14 +731,6 @@ Sur des données officielles 2023-2026, corrigées des opérations sur titres, n
   \item l'Extension A tranche la question de l'article : un portefeuille « un titre par cluster » sous-performe (Sharpe OOS de $-0{,}66$ sur 75 titres et 3,28 sur 57 liquides), contre 3,83 et 3,77 pour Markowitz complet, 3,82 et 3,54 pour 1/N. À titres identiques, Markowitz sur les médoïdes se concentre sur un seul titre et fait moins bien que l'équipondération sur 57 liquides (1,82 contre 3,28) : le problème vient du nombre de titres et du choix des médoïdes, pas de l'optimisation. La combinaison de Markowitz avec le clustering $k=2$ ne renverse pas ce constat : la présélection de 15 titres par cluster donne un Sharpe de 4,74 contre 4,93 sur 74 titres, et les 500 tirages équilibrés font moins bien que les tirages libres (3,48 contre 3,55 en moyenne). Les clusters ne sont pas des secteurs ($V=0{,}24$, $p=0{,}40$ à $0{,}60$) ; le HRP, proche de 1/N, réduit le turnover ; SOTET et AB sont des anomalies liquides dont la hausse 2026 s'explique en partie par les comptes, mais surtout par une revalorisation de multiples.
 \end{enumerate}
 
-\paragraph{Prochaines étapes.}
-\begin{itemize}
-  \item imposer une taille minimale de cluster ou un filtre de liquidité avant le clustering, puis choisir $k$ par validation, pour éviter les singletons comme PLTU ;
-  \item remplacer le test unique par un test glissant sur plusieurs fenêtres, avec des frais de transaction et des contraintes de liquidité à l'exécution ;
-  \item tester un clustering sectoriel (un titre par secteur) et le comparer à l'Extension A ;
-  \item prolonger l'analyse des anomalies liquides avec les publications ultérieures (T1, S1 2026) et la profondeur du carnet d'ordres, pour distinguer revalorisation fondamentale et momentum.
-\end{itemize}
-
 % =====================================================================
 \clearpage
 \section*{Références}
