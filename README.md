@@ -21,7 +21,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
-| Livrables finaux | Rapport LaTeX/PDF (36 p., annexe IA), présentation 31 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
+| Livrables finaux | Rapport LaTeX/PDF (38 p., annexe IA), présentation 31 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
@@ -34,7 +34,7 @@ data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/p
 data/s3/                 sorties de la S3
 reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Markowitz et clusters k=3 train-only (CSV, figures, contrôles)
 reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
-reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 36 p. ; figures/, annexes/)
+reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 38 p. ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
 reports/                 note qualité (S2), rapport S3, Presentation_BVMT_v5.pptx, Pitch_Presentation_BVMT_v5.pdf, Guide_Complet_Soutenance_BVMT.pdf
 ```
@@ -76,10 +76,10 @@ python src/comparaison_finale.py                          # -> reports/comparais
 # Contrôles anti-look-ahead et robustesse (prompt 5, ~ 30 s)
 python src/controles_robustesse.py                        # -> controles_robustesse.csv, note_robustesse.md
 
-# Variante k=2 : top 15 titres par cluster puis Markowitz (en échantillon 2023-2026)
+# Markowitz combiné au clustering k=2 : top 15 titres par cluster puis Markowitz (en échantillon 2023-2026)
 python src/markowitz_clustering_k2_top.py                 # -> reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx
 
-# Variante k=2 : 500 tirages équilibrés contre 500 tirages libres (en échantillon)
+# Markowitz combiné au clustering k=2 : 500 tirages équilibrés contre 500 tirages libres (en échantillon)
 python src/simulations_clustering_k2.py                   # -> reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx
 
 # tableaux du rapport — depuis reports/rapport/
@@ -123,7 +123,7 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Markowitz répété (1 000 tirages) | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
 | Variante k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
 | Variante k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
-| Section du rapport | `reports/rapport/rapport_complet.tex` (section « Variante k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
+| Sections du rapport | `reports/rapport/rapport_complet.tex` (« Markowitz classique », « Clustering k=2 », « Markowitz combiné au clustering k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
 | Présentation | `reports/Presentation_BVMT_v5.pptx` (10 slides avant la conclusion) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
@@ -152,8 +152,10 @@ Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 Interprétation : le problème vient du nombre de titres (3) et du choix des médoïdes, pas de l'optimisation
 de Markowitz. Un portefeuille de trois titres centraux est trop fragile pour la BVMT.
 
-**Variante k=2 (en échantillon, 2023-2026).** Deux expériences complètent l'Extension A, sans découpage
-train/test : les chiffres sont donc en échantillon et mesurent la sélection, pas la performance future.
+**Markowitz combiné au clustering k=2 (en échantillon, 2023-2026).** Après le Markowitz classique et le
+clustering k=2 (PLTU retiré, car isolé seul dans un troisième cluster), deux expériences mesurent l'apport
+du clustering, sans découpage train/test : les chiffres sont donc en échantillon et mesurent la sélection,
+pas la performance future.
 
 - Sélectionner les 15 meilleurs titres de chaque cluster (30 titres), puis optimiser Markowitz, coûte du
   Sharpe : 4,74 contre 4,93 sur 74 titres et 4,40 contre 4,52 sur 57 liquides. La variance minimale
