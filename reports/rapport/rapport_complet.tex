@@ -573,7 +573,9 @@ Le tableau~\ref{tab:k2-benchmark} donne les résultats. Le portefeuille de Sharp
 \section{Clustering \texorpdfstring{$k=2$}{k=2} : deux groupes plutôt que trois}\label{sec:k2-clustering}
 La section~\ref{sec:5f} retient $k=3$. Mais avec trois groupes, le troisième cluster ne contient qu'un seul titre, PLTU (section~\ref{sec:clusters}) : une sicaf dont 98,2~\% des rendements sont nuls et qui n'est échangée que 4~\% des séances. Un portefeuille « un titre par cluster » serait donc forcé de détenir ce titre illiquide. Pour tester la combinaison sans ce piège, nous retirons PLTU de l'univers et refaisons le k-means avec $k=2$.
 
-Les deux groupes sont de taille 41 et 33 sur 74 titres, 34 et 23 sur 57 liquides ; la silhouette est de 0,36 dans les deux cas, légèrement inférieure à celle de $k=3$ mais suffisante pour former deux groupes lisibles. Les médoïdes sont PGH et SIPHA sur 74 titres, PGH et SIAME sur 57 liquides. Le clustering n'est donc plus une fin en soi : il sert à définir deux sous-univers dans lesquels Markowitz pourra sélectionner des titres.
+Les deux groupes sont de taille 41 et 33 sur 74 titres, 34 et 23 sur 57 liquides ; la silhouette est de 0,36 dans les deux cas, légèrement inférieure à celle de $k=3$ mais suffisante pour former deux groupes lisibles. Les médoïdes sont PGH et SIPHA sur 74 titres, PGH et SIAME sur 57 liquides. Le tableau~\ref{tab:k2-clusters} donne les profils médians : le premier groupe rassemble les titres liquides, rentables et liés au marché ; le second, plus volatil et moins échangé, a un rendement médian proche de zéro et un bêta plus faible. Le clustering n'est donc plus une fin en soi : il sert à définir deux sous-univers dans lesquels Markowitz pourra sélectionner des titres.
+
+\input{annexes/tab_k2_clusters.tex}
 
 \clearpage
 \section{Markowitz combiné au clustering \texorpdfstring{$k=2$}{k=2}}\label{sec:k2}

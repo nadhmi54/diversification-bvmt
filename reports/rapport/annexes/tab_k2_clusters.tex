@@ -1,0 +1,11 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Clustering $k=2$ : profils médians des deux groupes, sur 74 titres (sans PLTU) et 57 titres liquides. Période 2023-2026 complète.}\label{tab:k2-clusters}
+{\setlength{\tabcolsep}{2.5pt}\begin{tabular}{llrlrrrrrrr}\toprule
+Univers & Cluster & $n$ & Médoïde & Sil. & Rdt médian & Vol.\ médiane & Skew.\ médian & CVaR 95\,\% & Bêta médian & Séances \\ \midrule
+74 titres & 1 & 41 & \textbf{PGH} & 0{,}36 & 25{,}7~\% & 22{,}3~\% & 0{,}54 & $-$3{,}0~\% & 0{,}62 & 96{,}0~\% \\
+ & 2 & 33 & \textbf{SIPHA} & 0{,}36 & 2{,}6~\% & 29{,}7~\% & $-$0{,}03 & $-$4{,}4~\% & 0{,}14 & 69{,}4~\% \\ \midrule
+57 liquides & 1 & 34 & \textbf{PGH} & 0{,}36 & 26{,}6~\% & 22{,}3~\% & 0{,}56 & $-$3{,}0~\% & 0{,}64 & 98{,}2~\% \\
+ & 2 & 23 & \textbf{SIAME} & 0{,}36 & 3{,}0~\% & 29{,}7~\% & 0{,}04 & $-$4{,}3~\% & 0{,}32 & 87{,}4~\% \\
+\bottomrule\end{tabular}}
+\par\smallskip{\footnotesize Les colonnes sont les médianes des 5 features dans le cluster, calculées sur toute la période 2023-2026. Rdt et vol.\ annualisés ; Sil.\ : silhouette moyenne du partitionnement ; Séances : part des séances où le titre est échangé (médiane du cluster). Le médoïde est le titre le plus proche du centre (distance euclidienne dans l'espace standardisé).}
+\end{table}
