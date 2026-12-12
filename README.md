@@ -17,7 +17,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
-| Markowitz répété | 500 sous-univers tirés au hasard : moyenne, dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
+| Markowitz classique | Référence = moyenne de 500 sous-univers tirés au hasard sur 75 titres : dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
@@ -61,7 +61,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/S3_S4_complet.ipyn
 # Markowitz avec sélection de titres (≈ 30 s) — depuis la racine du projet
 python src/markowitz_selection.py                         # -> reports/comparaison_markowitz_clusters/
 
-# Markowitz répété : 500 sous-univers tirés au hasard (≈ 3 min)
+# Markowitz classique : 500 sous-univers tirés au hasard (≈ 3 min)
 python src/markowitz_monte_carlo.py                       # -> simulations_markowitz.csv, synthese_simulations_markowitz.csv, simulations_markowitz.png
 
 # Extension A : clusters train-only, HRP, secteurs, drawdown (~ 20 s)
@@ -91,8 +91,9 @@ python gen_tables_extension.py                            # -> reports/rapport/a
 python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
 ```
 
-## Markowitz répété (500 tirages)
+## Markowitz classique : 500 tirages et moyenne (75 titres)
 
+La référence Markowitz n'est pas une optimisation unique : c'est la moyenne de 500 tirages.
 Pour tester la dépendance au choix des titres, 500 sous-univers de même
 taille que le portefeuille complet (35 et 32 titres pour le Sharpe maximal ; 65 et 54 pour la variance minimale)
 sont tirés au hasard (graine 42), optimisés sur 2023-2025 puis évalués en 2026, avec rééquilibrage quotidien.
@@ -120,10 +121,10 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Synthèse IS/OOS (prompt 3) | `src/comparaison_finale.py` → `synthese_IS_OOS.csv`, `sharpe_IS_OOS_75.png`, `sharpe_IS_OOS_57.png`, `valeur_OOS_2026.png`, `comparaison_markowitz_clusters.xlsx` |
 | Extension A à poids statiques (prompt 4) | `src/comparaison_finale.py` → `extension_A_train_2023_2025_test_2026.csv`, `drawdown_OOS_2026.png` |
 | Contrôles et note de robustesse (prompt 5) | `src/controles_robustesse.py` → `controles_robustesse.csv`, `note_robustesse.md` |
-| Markowitz répété (500 tirages) | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
+| Markowitz classique : 500 tirages et moyenne | `src/markowitz_monte_carlo.py` → `simulations_markowitz.csv`, `synthese_simulations_markowitz.csv`, `simulations_markowitz.png` |
 | Markowitz + clustering k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
 | Markowitz + clustering k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
-| Sections du rapport | `reports/rapport/rapport_complet.tex` (« Markowitz classique », « Clustering k=2 », « Markowitz combiné au clustering k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
+| Sections du rapport | `reports/rapport/rapport_complet.tex` (« Markowitz classique : 500 tirages et moyenne », « Clustering k=2 », « Markowitz combiné au clustering k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
 | Présentation | `reports/Presentation_BVMT_v5.pptx` (33 slides, alignées sur les sections 18 à 21 du rapport) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,

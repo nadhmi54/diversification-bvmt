@@ -2,8 +2,8 @@
 clustering k=2, combinaison et Extension A), la synthèse IS/OOS et la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère douze slides avant la conclusion (Markowitz classique, Markowitz
-répété, clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
+existantes, insère douze slides avant la conclusion (Markowitz 500 tirages, Markowitz exact,
+clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
 « Markowitz avec un nombre limité de titres » et écrit
 reports/Presentation_BVMT_v5.pptx.
 """
@@ -385,9 +385,9 @@ def main():
     # ---------------------------------------------------------------- 9. Markowitz classique (section 18)
     s_ref = nouvelle_slide(
         prs, modele_texte,
-        "Markowitz classique : le portefeuille de référence",
+        "Markowitz exact sur 74 titres : référence du clustering k=2",
         "74 titres (sans PLTU) · 57 liquides · période 2023-2026 complète",
-        "L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
+        "L'exclusion de PLTU fait remonter le Sharpe du portefeuille de variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
     )
     set_text(shape_by_name(s_ref, "Text_etape6"), "Portefeuilles")
     add_table(
@@ -411,7 +411,7 @@ def main():
         ("PLTU est isolé seul dans le cluster 3 : 98,2 % de rendements nuls, 4 % de séances échangées. On l'exclut pour comparer à armes égales.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Le portefeuille de référence", True, 12.5, NAVY),
-        ("Sharpe max. 4,93 ; variance min. 1,33. Une combinaison avec le clustering ne sera utile que si elle fait mieux.", False, 10.8, DARK),
+        ("Sharpe max. 4,93 ; Sharpe du portefeuille de variance min. 1,33. Une combinaison avec le clustering ne sera utile que si elle fait mieux.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Variance minimale", True, 12.5, NAVY),
         ("Elle garde 62 titres sur 74 : la diversification a besoin de largeur.", False, 10.8, DARK),
@@ -421,8 +421,8 @@ def main():
     # ---------------------------------------------------------------- 9 bis. Markowitz répété (section 18.1)
     s_mc = nouvelle_slide(
         prs, modele_texte,
-        "Markowitz répété : 500 sous-univers et moyenne",
-        "500 tirages · graine 42 · apprentissage 2023-2025, test 2026",
+        "Markowitz classique : 500 tirages et moyenne",
+        "75 titres (PLTU inclus) · 57 liquides · 500 tirages · test 2026",
         "La moyenne des 500 Sharpe OOS mesure la performance typique quand le choix des titres varie.",
     )
     set_text(shape_by_name(s_mc, "Text_etape6"), "Portefeuilles")
@@ -567,7 +567,7 @@ def main():
     # Extension A (protocole, résultats), secteurs, anomalies, synthèse,
     # trajectoires, robustesse, conclusion.
     ordre = (base[:20]
-             + [s_ref, s_mc, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
+             + [s_mc, s_ref, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}
