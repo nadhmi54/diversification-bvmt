@@ -17,7 +17,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
-| Markowitz classique | Référence = moyenne de 500 sous-univers tirés au hasard sur 75 titres : dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
+| Markowitz classique | Référence = moyenne de 500 sous-univers tirés au hasard sur 74 titres : dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
@@ -91,17 +91,17 @@ python gen_tables_extension.py                            # -> reports/rapport/a
 python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
 ```
 
-## Markowitz classique : 500 tirages et moyenne (75 titres)
+## Markowitz classique : 500 tirages et moyenne (74 titres)
 
-La référence Markowitz n'est pas une optimisation unique : c'est la moyenne de 500 tirages.
+La référence Markowitz n'est pas une optimisation unique : c'est la moyenne de 500 tirages sur l'univers de comparaison de 74 titres (57 liquides), sans PLTU.
 Pour tester la dépendance au choix des titres, 500 sous-univers de même
-taille que le portefeuille complet (35 et 32 titres pour le Sharpe maximal ; 65 et 54 pour la variance minimale)
+taille que le portefeuille complet (35 et 32 titres pour le Sharpe maximal ; 66 et 54 pour la variance minimale)
 sont tirés au hasard (graine 42), optimisés sur 2023-2025 puis évalués en 2026, avec rééquilibrage quotidien.
-Le Sharpe OOS moyen vaut 3,28 (75 titres, Sharpe), 3,37 (75, variance), 3,37 (57, Sharpe) et 3,71 (57, variance).
-Le portefeuille complet reste au-dessus de la moyenne mais seulement au 78e/73e centile (Sharpe) et au
-60e/57e centile (variance) : 22 % à 43 % des tirages font mieux. Le portefeuille des poids moyens obtient
-3,73 / 3,50 / 3,65 / 3,74. La dispersion est bien plus forte pour le Sharpe maximal (écart-type 0,68 et 0,64) que
-pour la variance minimale (0,31 et 0,16). Sorties : `simulations_markowitz.csv`,
+Le Sharpe OOS moyen vaut 3,29 (74 titres, Sharpe), 3,73 (74, variance), 3,36 (57, Sharpe) et 3,72 (57, variance).
+Le portefeuille complet reste au-dessus de la moyenne mais seulement au 78e/74e centile (Sharpe) et au
+59e/55e centile (variance) : 22 % à 26 % des tirages font mieux en Sharpe, 41 % à 45 % en variance. Le portefeuille des poids moyens obtient
+3,73 / 3,85 / 3,64 / 3,75. La dispersion est bien plus forte pour le Sharpe maximal (écart-type 0,65 et 0,61) que
+pour la variance minimale (0,27 et 0,15). Sorties : `simulations_markowitz.csv`,
 `synthese_simulations_markowitz.csv`, `simulations_markowitz.png`.
 
 ## S5 / Extension A : Markowitz vs clustering

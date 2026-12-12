@@ -6,8 +6,9 @@ une fois. Pour savoir si le résultat dépend des titres retenus, on tire au has
 l'apprentissage 2023-2025 (Sharpe maximal ou variance minimale) et on mesure le test 2026.
 
 La taille des sous-univers est le nombre de titres de poids non nul du portefeuille complet
-(35 et 32 pour le Sharpe maximal ; 65 et 54 pour la variance minimale). On moyenne ensuite
-les performances, et on évalue aussi le portefeuille des poids moyens.
+(35 et 32 pour le Sharpe maximal ; 66 et 54 pour la variance minimale). On moyenne ensuite
+les performances, et on évalue aussi le portefeuille des poids moyens. L'univers de référence
+compte 74 titres (sans PLTU) et 57 titres liquides, comme les sections de comparaison.
 
 Sorties (reports/comparaison_markowitz_clusters/) :
   - simulations_markowitz.csv          : une ligne par simulation
@@ -59,7 +60,7 @@ def _fr(x: float, dec: int = 2) -> str:
 def ecrire_tableau_latex(synth: pd.DataFrame, chemin: Path) -> None:
     lignes = [
         r"\begin{table}[htbp]\centering\scriptsize",
-        r"\caption{Markowitz répété : 500 sous-univers tirés au hasard à taille égale, "
+        r"\caption{Markowitz classique : 500 sous-univers tirés au hasard à taille égale sur 74 titres (57 liquides), "
         r"optimisés sur 2023-2025 et évalués en 2026.}\label{tab:simulations}",
         r"{\setlength{\tabcolsep}{1.2pt}\begin{tabular}{llrrrrrrr}\toprule",
         r"Univers & Objectif & $N$ & Sharpe IS moyen & Sharpe OOS moyen & Écart-type & "
@@ -88,12 +89,13 @@ def main() -> None:
     ANNEXES.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     R, ech, cap, t, univ75, univ57 = ms.charger()
+    univ74 = [x for x in univ75 if x != "PLTU"]
     Rtr, Rte = ms.decouper(R)
     ti = t[t.index >= ms.DEBUT_TEST]
 
     rng = np.random.default_rng(GRAINE)
     simulations, synthese, distributions = [], [], {}
-    for univ, tickers in [("75 titres", univ75), ("57 liquides", univ57)]:
+    for univ, tickers in [("74 titres", univ74), ("57 liquides", univ57)]:
         p_un = ms.performance(Rte, pd.Series(1.0 / len(tickers), index=tickers))
         p_ti = performance_indice(ti)
         for objectif, nom in [("sharpe", "Sharpe max."), ("variance", "Variance min.")]:
@@ -164,7 +166,7 @@ def main() -> None:
     # --- figure : distribution du Sharpe OOS
     fig, axes = plt.subplots(2, 2, figsize=(12.5, 7.2), sharey="row")
     for ligne, nom in enumerate(["Sharpe max.", "Variance min."]):
-        for col, univ in enumerate(["75 titres", "57 liquides"]):
+        for col, univ in enumerate(["74 titres", "57 liquides"]):
             a = axes[ligne, col]
             vals, p_complet, p_un, p_ti = distributions[(univ, nom)]
             a.hist(vals, bins=35, color="#4A7FB5", alpha=0.75, edgecolor="white")
@@ -181,7 +183,7 @@ def main() -> None:
     axes[0, 0].set_ylabel("nombre de simulations")
     axes[1, 0].set_ylabel("nombre de simulations")
     axes[0, 0].legend(fontsize=7)
-    fig.suptitle("Markowitz répété : 500 sous-univers tirés au hasard (même taille que le portefeuille complet)",
+    fig.suptitle("Markowitz classique : 500 sous-univers tirés au hasard (même taille que le portefeuille complet)",
                  fontweight="bold")
     fig.tight_layout()
     fig.savefig(OUT / "simulations_markowitz.png", dpi=160)
