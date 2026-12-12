@@ -547,7 +547,28 @@ def main():
 
     # ---------------------------------------------------------------- conclusion mise à jour
     derniere = prs.slides[-1]
-    set_text(shape_by_name(derniere, "Text_etape6"), "Conclusion")
+    # Pas de libellé de navigation en haut à droite : la diapositive de clôture
+    # ne doit garder que le titre, les trois messages et le remerciement centré.
+    nav = shape_by_name(derniere, "Text_etape6")
+    nav._element.getparent().remove(nav._element)
+    merci = shape_by_name(derniere, "Text 7")
+    merci.left, merci.top = Inches(0.8), Inches(5.85)
+    merci.width, merci.height = Inches(11.7), Inches(0.9)
+    tf_merci = merci.text_frame
+    tf_merci.word_wrap = True
+    tf_merci.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p_merci = tf_merci.paragraphs[0]
+    p_merci.alignment = PP_ALIGN.CENTER
+    r_merci = p_merci.runs[0]
+    r_merci.text = "Merci pour votre attention"
+    # Le modèle d'origine découpe la phrase en deux runs (dont un en italique) :
+    # on ne garde que le premier pour un rendu homogène.
+    for extra in list(p_merci.runs)[1:]:
+        extra._r.getparent().remove(extra._r)
+    r_merci.font.size = Pt(30)
+    r_merci.font.bold = True
+    r_merci.font.italic = False
+    r_merci.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
     txt6 = shape_by_name(derniere, "Text 6")
     # On ne touche qu'au troisième paragraphe : le style (blanc, 16 pt, aligné
     # à gauche) et le bloc orange restent ceux de la conclusion d'origine.
