@@ -2,7 +2,7 @@
 clustering k=2, combinaison et Extension A), la synthèse IS/OOS et la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère douze slides avant la conclusion (Markowitz 500 tirages, Markowitz exact,
+existantes, insère dix slides avant la conclusion (Markowitz 500 tirages et optimum exact,
 clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
 « Markowitz avec un nombre limité de titres » et écrit
 reports/Presentation_BVMT_v5.pptx.
@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE_TYPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
@@ -382,48 +382,12 @@ def main():
     nouvelles.append(s7)
 
 
-    # ---------------------------------------------------------------- 9. Markowitz classique (section 18)
-    s_ref = nouvelle_slide(
-        prs, modele_texte,
-        "Markowitz exact sur 74 titres : référence du clustering k=2",
-        "74 titres · 57 liquides · période 2023-2026 complète",
-        "L'optimum exact sur 74 titres sert de point de comparaison à la combinaison : une variante avec clustering ne sera utile que si elle fait mieux.",
-    )
-    set_text(shape_by_name(s_ref, "Text_etape6"), "Portefeuilles")
-    add_table(
-        s_ref,
-        [
-            ["Univers", "Objectif", "Rdt", "Vol.", "Sharpe", "Titres actifs"],
-            ["74 titres", "Sharpe max.", "36,95 %", "6,12 %", "4,93", "34"],
-            ["", "Variance min.", "11,61 %", "3,63 %", "1,33", "62"],
-            ["57 liquides", "Sharpe max.", "38,25 %", "6,96 %", "4,52", "29"],
-            ["", "Variance min.", "16,20 %", "4,80 %", "1,96", "51"],
-        ],
-        left=0.6, top=2.15, width=6.55, height=2.35,
-        largeurs=[1.35, 1.35, 0.95, 0.9, 0.95, 0.95],
-        col_orange=(4,),
-        font_body=10.5,
-    )
-    body = shape_by_name(s_ref, "TextBox 27")
-    body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
-    set_body(body, [
-        ("Le cadre de comparaison", True, 12.5, NAVY),
-        ("L'univers de comparaison compte 74 titres, dont 57 liquides : le même que pour les 500 tirages. On y calcule l'optimum exact sur toute la période.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Le portefeuille de référence", True, 12.5, NAVY),
-        ("Sharpe max. 4,93 ; Sharpe du portefeuille de variance min. 1,33. Une combinaison avec le clustering ne sera utile que si elle fait mieux.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Variance minimale", True, 12.5, NAVY),
-        ("Elle garde 62 titres sur 74 : la diversification a besoin de largeur.", False, 10.8, DARK),
-    ])
-    nouvelles.append(s_ref)
-
-    # ---------------------------------------------------------------- 9 bis. Markowitz classique : 500 tirages (section 18)
+    # ---------------------------------------------------------------- 9. Markowitz : référence (section 18)
     s_mc = nouvelle_slide(
         prs, modele_texte,
-        "Markowitz classique : 500 tirages et moyenne",
-        "74 titres · 57 liquides · 500 tirages · test 2026",
-        "La moyenne des 500 Sharpe OOS mesure la performance typique quand le choix des titres varie.",
+        "Markowitz : la référence",
+        "74 titres · 57 liquides · 500 tirages (test 2026) · optimum exact 2023-2026",
+        "La moyenne des 500 Sharpe OOS mesure la performance typique quand le choix des titres varie ; l'optimum exact reste le repère de la combinaison.",
     )
     set_text(shape_by_name(s_mc, "Text_etape6"), "Portefeuilles")
     add_table(
@@ -435,19 +399,45 @@ def main():
             ["57 liquides", "Sharpe max.", "32", "3,36", "3,77", "0,61"],
             ["", "Variance min.", "54", "3,72", "3,75", "0,15"],
         ],
-        left=0.6, top=2.15, width=6.55, height=2.35,
+        left=0.6, top=2.1, width=6.55, height=2.1,
         largeurs=[1.2, 1.15, 0.45, 1.3, 1.45, 0.85],
         col_orange=(3,),
         font_body=10.5,
     )
+    callout = s_mc.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.6), Inches(4.35), Inches(6.55), Inches(0.66)
+    )
+    callout.fill.solid()
+    callout.fill.fore_color.rgb = RGBColor(0xF6, 0xF2, 0xEB)
+    callout.line.color.rgb = ORANGE
+    callout.line.width = Pt(1.25)
+    callout.shadow.inherit = False
+    tf = callout.text_frame
+    tf.word_wrap = True
+    tf.margin_left = Inches(0.12)
+    tf.margin_right = Inches(0.12)
+    tf.margin_top = Inches(0.02)
+    tf.margin_bottom = Inches(0.02)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.LEFT
+    r = p.add_run()
+    r.text = "Optimum exact (2023-2026) : "
+    r.font.bold = True
+    r.font.size = Pt(10.5)
+    r.font.color.rgb = ORANGE
+    r = p.add_run()
+    r.text = "74 titres : 4,93 / 1,33 ; 57 liquides : 4,52 / 1,96."
+    r.font.size = Pt(10.5)
+    r.font.color.rgb = DARK
     body = shape_by_name(s_mc, "TextBox 27")
     body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
     set_body(body, [
-        ("Pourquoi répéter ?", True, 12.5, NAVY),
-        ("Le portefeuille exact n'est qu'un seul tirage : l'univers complet, optimisé une fois. On tire 500 sous-univers de même taille que le nombre de titres actifs.", False, 10.8, DARK),
+        ("Pourquoi 500 tirages ?", True, 12.5, NAVY),
+        ("Le portefeuille exact n'est qu'un seul découpage de l'univers. On répète l'optimisation sur 500 sous-univers de même taille que le portefeuille complet.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Lecture", True, 12.5, NAVY),
-        ("La moyenne reste sous le portefeuille complet pour le Sharpe maximal, au niveau pour la variance minimale, et au-dessus du Tunindex (2,64).", False, 10.8, DARK),
+        ("La moyenne reste sous l'optimum exact pour le Sharpe maximal (3,29 contre 4,93), mais la variance minimale est stable (3,73 contre 3,78 en OOS).", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Poids moyens", True, 12.5, NAVY),
         ("En moyennant les 500 allocations, le Sharpe remonte à 3,73 / 3,85 / 3,64 / 3,75.", False, 10.8, DARK),
@@ -490,84 +480,61 @@ def main():
     ])
     nouvelles.append(s_clust)
 
-    # ---------------------------------------------------------------- 11. combinaison k=2 : top par cluster
+    # ---------------------------------------------------------------- 11. combinaison k=2 : deux tests
     s9 = nouvelle_slide(
         prs, modele_texte,
-        "Markowitz + clustering k=2 : les 15 meilleurs titres",
-        "30 titres retenus (15 par cluster) · 2023-2026 complet · en échantillon",
-        "Le clustering coûte du Sharpe et fait chuter la variance minimale : la contrainte réduit l'univers.",
+        "Markowitz + clustering k=2 : deux tests, même conclusion",
+        "Top 15 par cluster et 500 tirages équilibrés · 2023-2026, en échantillon",
+        "Aucune des deux variantes ne bat Markowitz exact (4,93) : le clustering réduit l'univers et surpondère le petit groupe.",
     )
     set_text(shape_by_name(s9, "Text_etape6"), "Portefeuilles")
     add_table(
         s9,
         [
-            ["Objectif", "Markowitz", "Clustering top", "Écart"],
+            ["Top 15 par cluster", "Markowitz", "Top 15", "Écart"],
             ["Sharpe — 74 titres", "4,93", "4,74", "−0,18"],
             ["Sharpe — 57 liquides", "4,52", "4,40", "−0,12"],
             ["Variance min. — 74", "1,33", "0,29", "−1,05"],
             ["Variance min. — 57", "1,96", "1,42", "−0,54"],
         ],
-        left=0.6, top=2.15, width=6.55, height=2.35,
-        largeurs=[2.35, 1.45, 1.55, 1.2],
+        left=0.6, top=2.2, width=5.35, height=2.15,
+        largeurs=[2.2, 1.2, 1.05, 0.9],
         col_orange=(3,),
-        font_body=11,
+        font_body=10.5,
     )
+    add_table(
+        s9,
+        [
+            ["500 tirages de 30 titres", "Aléatoire", "Équilibré", "p"],
+            ["74 titres — Sharpe max.", "3,55", "3,48", "0,004"],
+            ["74 titres — variance min.", "1,22", "1,12", "0,005"],
+            ["57 liquides — Sharpe max.", "3,69", "3,55", "< 0,001"],
+            ["57 liquides — variance min.", "1,86", "1,59", "< 0,001"],
+        ],
+        left=6.25, top=2.2, width=6.4, height=2.15,
+        largeurs=[2.8, 1.25, 1.2, 0.9],
+        col_orange=(2,),
+        font_body=10.5,
+    )
+    note_g = s9.shapes.add_textbox(Inches(0.6), Inches(4.45), Inches(5.35), Inches(0.6))
+    set_body(note_g, [
+        ("Plus de rendement (39,5 % contre 37,0 %),", False, 10.2, DARK),
+        ("mais aussi plus de volatilité (6,9 % contre 6,1 %).", False, 10.2, DARK),
+    ])
     body = shape_by_name(s9, "TextBox 27")
-    body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
-    set_body(body, [
-        ("Ce que l'on garde", True, 12.5, NAVY),
-        ("15 titres au meilleur Sharpe individuel (ou à la plus faible volatilité) par cluster, puis Markowitz sur les 30 titres.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Plus de rendement, mais plus de risque", True, 12.5, NAVY),
-        ("39,5 % contre 37,0 % sur 74 titres, avec 6,9 % de volatilité contre 6,1 %.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Variance minimale", True, 12.5, NAVY),
-        ("Le portefeuille complet garde 62 titres (51 sur 57) ; le plafond à 30 candidats lui retire les titres qui diversifient.", False, 10.8, DARK),
+    body._element.getparent().remove(body._element)
+    note_d = s9.shapes.add_textbox(Inches(6.25), Inches(4.45), Inches(6.4), Inches(0.6))
+    set_body(note_d, [
+        ("Le tirage équilibré perd dans les quatre cas ; p = 0,004 pour le Sharpe sur 74 titres.", False, 10.2, DARK),
     ])
     nouvelles.append(s9)
-
-    # ---------------------------------------------------------------- 12. combinaison k=2 : 500 tirages
-    s10 = nouvelle_slide(
-        prs, modele_texte,
-        "Markowitz + clustering k=2 : 500 tirages, aucun gain",
-        "30 titres par tirage · 15 par cluster contre tirage libre · 2023-2026, en échantillon",
-        "Le tirage équilibré surpondère le petit cluster (41/33 et 34/23) : il fait moins bien que le hasard, à nombre de titres égal.",
-    )
-    set_text(shape_by_name(s10, "Text_etape6"), "Portefeuilles")
-    add_table(
-        s10,
-        [
-            ["Univers", "Objectif", "Aléatoire", "Clustering", "p"],
-            ["74 titres", "Sharpe max.", "3,55", "3,48", "0,004"],
-            ["74 titres", "Variance min.", "1,22", "1,12", "0,005"],
-            ["57 liquides", "Sharpe max.", "3,69", "3,55", "< 0,001"],
-            ["57 liquides", "Variance min.", "1,86", "1,59", "< 0,001"],
-        ],
-        left=0.6, top=2.15, width=6.45, height=2.2,
-        largeurs=[1.5, 1.55, 1.2, 1.25, 0.95],
-        col_orange=(3,),
-        font_body=11,
-    )
-    body = shape_by_name(s10, "TextBox 27")
-    body.left, body.top, body.width, body.height = Inches(7.3), Inches(2.02), Inches(5.4), Inches(3.05)
-    set_body(body, [
-        ("Verdict", True, 12.5, NAVY),
-        ("Le tirage par clusters est significativement moins bon, en Sharpe comme en variance minimale.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Pourquoi", True, 12.5, NAVY),
-        ("Les clusters sont de taille inégale ; imposer 50 % de chaque côté surpondère le groupe le plus petit, plus volatil et moins liquide.", False, 10.8, DARK),
-        ("", False, 4, DARK),
-        ("Poids moyens", True, 12.5, NAVY),
-        ("Sharpe proche (4,70 contre 4,71 ; 4,38 contre 4,44), mais variance minimale dégradée (1,54 contre 1,67 ; 1,89 contre 2,21).", False, 10.8, DARK),
-    ])
-    nouvelles.append(s10)
 
     # ---------------------------------------------------------------- ordre des slides
     # Ordre voulu : Markowitz classique, clustering k=2, combinaison, puis
     # Extension A (protocole, résultats), secteurs, anomalies, synthèse,
     # trajectoires, robustesse, conclusion.
     ordre = (base[:20]
-             + [s_mc, s_ref, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
+             + [s_mc, s_clust, s9, s1, s2, s3, s4, s5, s6, s7, base[20]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}
