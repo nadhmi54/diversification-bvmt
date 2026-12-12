@@ -387,7 +387,7 @@ def main():
         prs, modele_texte,
         "Markowitz classique : le portefeuille de référence",
         "74 titres (sans PLTU) · 57 liquides · période 2023-2026 complète",
-        "L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
+        "Répété sur 500 sous-univers : Sharpe OOS moyen 3,28 (75 titres) et 3,37 (57 liquides), contre 3,83 et 3,77 complet.",
     )
     set_text(shape_by_name(s_ref, "Text_etape6"), "Portefeuilles")
     add_table(

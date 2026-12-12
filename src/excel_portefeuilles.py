@@ -294,7 +294,7 @@ def feuille_lecture(wb, synthese):
             "conventions, rendement, volatilité, drawdown, Sortino).",
             "75 titres et 57 liquides : composition détaillée (rang, ticker, société, ISIN, secteur, "
             "poids, cluster, médoïde).",
-            "Markowitz répété : résumé des 1 000 sous-univers tirés au hasard (distribution du Sharpe OOS).",
+            "Markowitz répété : résumé des 500 sous-univers tirés au hasard (distribution du Sharpe OOS).",
             "In-sample 2023-2026 : anciens poids estimés sur toute la période, conservés pour audit et "
             "à ne pas utiliser pour une évaluation hors échantillon.",
         ]),
@@ -450,8 +450,8 @@ def feuille_mc(wb):
         "Portefeuille\ndes poids moyens", "Portefeuille\ncomplet", "1/N", "Tunindex",
     ]
     largeurs = [12, 13, 8, 9, 9, 9, 8, 9, 8, 8, 8, 8, 11, 10, 8, 8]
-    titre(ws, "Markowitz répété — 1 000 sous-univers tirés au hasard",
-          "Pour chaque univers et chaque objectif, 1 000 sous-univers de même taille que le portefeuille "
+    titre(ws, "Markowitz répété — 500 sous-univers tirés au hasard",
+          "Pour chaque univers et chaque objectif, 500 sous-univers de même taille que le portefeuille "
           "complet sont optimisés sur 2023-2025 puis évalués sur 2026 (rééquilibrage quotidien, graine 42).",
           largeurs)
     entete(ws, 4, colonnes)

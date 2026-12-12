@@ -2,7 +2,7 @@
 
 Le portefeuille Markowitz classique n'est qu'un seul tirage : l'univers complet, optimisé
 une fois. Pour savoir si le résultat dépend des titres retenus, on tire au hasard
-1 000 sous-univers de même taille que le portefeuille complet, on optimise chacun sur
+500 sous-univers de même taille que le portefeuille complet, on optimise chacun sur
 l'apprentissage 2023-2025 (Sharpe maximal ou variance minimale) et on mesure le test 2026.
 
 La taille des sous-univers est le nombre de titres de poids non nul du portefeuille complet
@@ -36,7 +36,7 @@ OUT = RACINE / "reports" / "comparaison_markowitz_clusters"
 ANNEXES = RACINE / "reports" / "rapport" / "annexes"
 FIG = RACINE / "reports" / "rapport" / "figures"
 
-N_SIM = 1000
+N_SIM = 500
 GRAINE = 42
 RF = ms.RF
 
@@ -59,7 +59,7 @@ def _fr(x: float, dec: int = 2) -> str:
 def ecrire_tableau_latex(synth: pd.DataFrame, chemin: Path) -> None:
     lignes = [
         r"\begin{table}[htbp]\centering\scriptsize",
-        r"\caption{Markowitz répété : 1\,000 sous-univers tirés au hasard à taille égale, "
+        r"\caption{Markowitz répété : 500 sous-univers tirés au hasard à taille égale, "
         r"optimisés sur 2023-2025 et évalués en 2026.}\label{tab:simulations}",
         r"{\setlength{\tabcolsep}{1.2pt}\begin{tabular}{llrrrrrrr}\toprule",
         r"Univers & Objectif & $N$ & Sharpe IS moyen & Sharpe OOS moyen & Écart-type & "
@@ -74,7 +74,7 @@ def ecrire_tableau_latex(synth: pd.DataFrame, chemin: Path) -> None:
         )
     lignes += [
         r"\bottomrule\end{tabular}}",
-        r"\par\smallskip{\footnotesize Chaque ligne résume 1\,000 simulations. $N$ : taille des "
+        r"\par\smallskip{\footnotesize Chaque ligne résume 500 simulations. $N$ : taille des "
         r"sous-univers tirés, égale au nombre de titres de poids non nul du portefeuille complet. "
         r"Les portefeuilles sont rééquilibrés chaque jour aux poids cibles ; IS : 2023-2025, "
         r"OOS : 2026. Sharpe avec $r_f=\ln(1{,}07)$, annualisation 252 séances.}",
@@ -181,7 +181,7 @@ def main() -> None:
     axes[0, 0].set_ylabel("nombre de simulations")
     axes[1, 0].set_ylabel("nombre de simulations")
     axes[0, 0].legend(fontsize=7)
-    fig.suptitle("Markowitz répété : 1 000 sous-univers tirés au hasard (même taille que le portefeuille complet)",
+    fig.suptitle("Markowitz répété : 500 sous-univers tirés au hasard (même taille que le portefeuille complet)",
                  fontweight="bold")
     fig.tight_layout()
     fig.savefig(OUT / "simulations_markowitz.png", dpi=160)
