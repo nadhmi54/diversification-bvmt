@@ -2,8 +2,8 @@
 clustering k=2, combinaison et Extension A), la synthèse IS/OOS et la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère onze slides avant la conclusion (Markowitz classique,
-clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
+existantes, insère douze slides avant la conclusion (Markowitz classique, Markowitz
+répété, clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
 « Markowitz avec un nombre limité de titres » et écrit
 reports/Presentation_BVMT_v5.pptx.
 """
@@ -310,7 +310,7 @@ def main():
     body.left, body.top, body.width, body.height = Inches(7.95), Inches(2.02), Inches(4.75), Inches(3.0)
     set_body(body, [
         ("Deux conventions cohérentes", True, 12.5, NAVY),
-        ("Poids statiques (ici) et rééquilibrage quotidien (slide 26) donnent exactement le même classement.", False, 10.8, DARK),
+        ("Poids statiques (ici) et rééquilibrage quotidien (slide des trajectoires) donnent exactement le même classement.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Dégradation IS → OOS", True, 12.5, NAVY),
         (f"Markowitz complet recule ({_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_OOS'])} sur 75) ; 1/N ({_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_OOS'])}) et Clusters 57 ({_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_IS'])} → {_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_OOS'])}) montent.", False, 10.8, DARK),
@@ -387,7 +387,7 @@ def main():
         prs, modele_texte,
         "Markowitz classique : le portefeuille de référence",
         "74 titres (sans PLTU) · 57 liquides · période 2023-2026 complète",
-        "Répété sur 500 sous-univers : Sharpe OOS moyen 3,28 (75 titres) et 3,37 (57 liquides), contre 3,83 et 3,77 complet.",
+        "L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
     )
     set_text(shape_by_name(s_ref, "Text_etape6"), "Portefeuilles")
     add_table(
@@ -417,6 +417,42 @@ def main():
         ("Elle garde 62 titres sur 74 : la diversification a besoin de largeur.", False, 10.8, DARK),
     ])
     nouvelles.append(s_ref)
+
+    # ---------------------------------------------------------------- 9 bis. Markowitz répété (section 18.1)
+    s_mc = nouvelle_slide(
+        prs, modele_texte,
+        "Markowitz répété : 500 sous-univers et moyenne",
+        "500 tirages · graine 42 · apprentissage 2023-2025, test 2026",
+        "La moyenne des 500 Sharpe OOS mesure la performance typique quand le choix des titres varie.",
+    )
+    set_text(shape_by_name(s_mc, "Text_etape6"), "Portefeuilles")
+    add_table(
+        s_mc,
+        [
+            ["Univers", "Objectif", "N", "Sharpe OOS moyen", "Portefeuille complet", "Écart-type"],
+            ["75 titres", "Sharpe max.", "35", "3,28", "3,83", "0,68"],
+            ["", "Variance min.", "65", "3,37", "3,45", "0,31"],
+            ["57 liquides", "Sharpe max.", "32", "3,37", "3,77", "0,64"],
+            ["", "Variance min.", "54", "3,71", "3,75", "0,16"],
+        ],
+        left=0.6, top=2.15, width=6.55, height=2.35,
+        largeurs=[1.2, 1.15, 0.45, 1.3, 1.45, 0.85],
+        col_orange=(3,),
+        font_body=10.5,
+    )
+    body = shape_by_name(s_mc, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
+    set_body(body, [
+        ("Pourquoi répéter ?", True, 12.5, NAVY),
+        ("Le portefeuille exact n'est qu'un seul tirage : l'univers complet, optimisé une fois. On tire 500 sous-univers de même taille que le nombre de titres actifs.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Lecture", True, 12.5, NAVY),
+        ("La moyenne reste sous le portefeuille complet, mais au-dessus du Tunindex (2,64).", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Poids moyens", True, 12.5, NAVY),
+        ("En moyennant les 500 allocations, le Sharpe remonte à 3,73 / 3,50 / 3,65 / 3,74.", False, 10.8, DARK),
+    ])
+    nouvelles.append(s_mc)
 
     # ---------------------------------------------------------------- 10. Clustering k=2 (section 19)
     s_clust = nouvelle_slide(
@@ -531,7 +567,7 @@ def main():
     # Extension A (protocole, résultats), secteurs, anomalies, synthèse,
     # trajectoires, robustesse, conclusion.
     ordre = (base[:20]
-             + [s_ref, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
+             + [s_ref, s_mc, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}
@@ -551,7 +587,7 @@ def main():
     ps = txt6.text_frame.paragraphs
     if len(ps) >= 3 and ps[2].runs:
         ps[1].runs[0].text = "Portefeuilles"
-        ps[2].runs[0].text = "Markowitz complet (4,93) devant le clustering k=2 (4,74) ; l'Extension A échoue hors échantillon"
+        ps[2].runs[0].text = "Markowitz complet (4,93 ; 3,28 en moyenne sur 500 sous-univers) devant le clustering k=2 (4,74) ; l'Extension A échoue hors échantillon"
 
     # Corrections de texte héritées de la v3 (slides 1-20), pour rester
     # aligné sur le vocabulaire du rapport.
