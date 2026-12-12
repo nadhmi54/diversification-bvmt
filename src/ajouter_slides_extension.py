@@ -1,9 +1,11 @@
-"""Ajoute les slides de l'Extension A, de la synthèse IS/OOS et de la robustesse.
+"""Ajoute les slides des sections 18 à 21 du rapport (Markowitz classique,
+clustering k=2, combinaison et Extension A), la synthèse IS/OOS et la robustesse.
 
 Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
-existantes, insère dix slides avant la conclusion (Markowitz répété, variante k=2,
-Extension A et Prompts 3-5), retire les deux slides « Markowitz avec un nombre
-limité de titres » et écrit reports/Presentation_BVMT_v5.pptx.
+existantes, insère onze slides avant la conclusion (Markowitz classique,
+clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
+« Markowitz avec un nombre limité de titres » et écrit
+reports/Presentation_BVMT_v5.pptx.
 """
 from __future__ import annotations
 
@@ -114,7 +116,7 @@ def nouvelle_slide(prs, modele, titre, sous_titre, note):
     set_text(shape_by_name(s, "Text 0"), titre)
     set_text(shape_by_name(s, "TextBox 25"), sous_titre)
     set_text(shape_by_name(s, "TextBox 860"), note)
-    set_text(shape_by_name(s, "Text_etape6"), "7. Extension A")
+    set_text(shape_by_name(s, "Text_etape6"), "8. Extension A")
     return s
 
 
@@ -308,7 +310,7 @@ def main():
     body.left, body.top, body.width, body.height = Inches(7.95), Inches(2.02), Inches(4.75), Inches(3.0)
     set_body(body, [
         ("Deux conventions cohérentes", True, 12.5, NAVY),
-        ("Poids statiques (ici) et rééquilibrage quotidien (slide 25) donnent exactement le même classement.", False, 10.8, DARK),
+        ("Poids statiques (ici) et rééquilibrage quotidien (slide 26) donnent exactement le même classement.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Dégradation IS → OOS", True, 12.5, NAVY),
         (f"Markowitz complet recule ({_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['Markowitz Sharpe (univers complet)', 'sharpe_OOS'])} sur 75) ; 1/N ({_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_IS'])} → {_fmt_fr(g75.loc['1/N (univers complet)', 'sharpe_OOS'])}) et Clusters 57 ({_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_IS'])} → {_fmt_fr(g57.loc['Clusters k=3 (médoïdes EW)', 'sharpe_OOS'])}) montent.", False, 10.8, DARK),
@@ -379,59 +381,87 @@ def main():
     ])
     nouvelles.append(s7)
 
-    # ---------------------------------------------------------------- 8. Markowitz répété
-    mc = pd.read_csv(RACINE / "reports" / "comparaison_markowitz_clusters"
-                     / "synthese_simulations_markowitz.csv")
-    libelles = {"Sharpe max.": "Sharpe", "Variance min.": "Variance"}
-    lignes_mc = [["Portefeuille", "N", "Sharpe IS", "Sharpe OOS", "Écart-type",
-                  "p5 – p95", "Part > 1/N"]]
-    for _, r in mc.iterrows():
-        lignes_mc.append([
-            f"{r.Univers} · {libelles[r.Objectif]}",
-            str(int(r.N_candidats)),
-            _fmt_fr(r.sharpe_IS_moyen),
-            _fmt_fr(r.sharpe_OOS_moyen),
-            _fmt_fr(r.sharpe_OOS_std),
-            f"{_fmt_fr(r.sharpe_OOS_p5)} – {_fmt_fr(r.sharpe_OOS_p95)}",
-            f"{_fmt_fr(100 * r.part_battre_1N, 0)} %",
-        ])
 
-    s8 = nouvelle_slide(
+    # ---------------------------------------------------------------- 9. Markowitz classique (section 18)
+    s_ref = nouvelle_slide(
         prs, modele_texte,
-        "Markowitz répété : 1 000 tirages, puis la moyenne",
-        "Sous-univers tirés au hasard, taille du portefeuille complet · optimisation 2023-2025 · test 2026 · graine 42",
-        "Un tirage sur cinq bat le portefeuille complet : le choix des titres compte, et 1/N reste difficile à battre. Le meilleur tirage (5,21) n'est pas un résultat.",
+        "Markowitz classique : le portefeuille de référence",
+        "74 titres (sans PLTU) · 57 liquides · période 2023-2026 complète",
+        "L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
     )
-    set_text(shape_by_name(s8, "Text_etape6"), "6. Markowitz")
+    set_text(shape_by_name(s_ref, "Text_etape6"), "7. Portefeuilles")
     add_table(
-        s8, lignes_mc,
-        left=0.6, top=2.02, width=7.3, height=2.5,
-        largeurs=[1.95, 0.45, 0.95, 1.0, 0.95, 1.2, 0.8],
+        s_ref,
+        [
+            ["Univers", "Objectif", "Rdt", "Vol.", "Sharpe", "Titres actifs"],
+            ["74 titres", "Sharpe max.", "36,95 %", "6,12 %", "4,93", "34"],
+            ["", "Variance min.", "11,61 %", "3,63 %", "1,33", "62"],
+            ["57 liquides", "Sharpe max.", "38,25 %", "6,96 %", "4,52", "29"],
+            ["", "Variance min.", "16,20 %", "4,80 %", "1,96", "51"],
+        ],
+        left=0.6, top=2.15, width=6.55, height=2.35,
+        largeurs=[1.35, 1.35, 0.95, 0.9, 0.95, 0.95],
+        col_orange=(4,),
+        font_body=10.5,
+    )
+    body = shape_by_name(s_ref, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
+    set_body(body, [
+        ("Pourquoi 74 titres ?", True, 12.5, NAVY),
+        ("PLTU est isolé seul dans le cluster 3 : 98,2 % de rendements nuls, 4 % de séances échangées. On l'exclut pour comparer à armes égales.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Le portefeuille de référence", True, 12.5, NAVY),
+        ("Sharpe max. 4,93 ; variance min. 1,33. Une combinaison avec le clustering ne sera utile que si elle fait mieux.", False, 10.8, DARK),
+        ("", False, 4, DARK),
+        ("Variance minimale", True, 12.5, NAVY),
+        ("Elle garde 62 titres sur 74 : la diversification a besoin de largeur.", False, 10.8, DARK),
+    ])
+    nouvelles.append(s_ref)
+
+    # ---------------------------------------------------------------- 10. Clustering k=2 (section 19)
+    s_clust = nouvelle_slide(
+        prs, modele_texte,
+        "Clustering k=2 : deux groupes plutôt que trois",
+        "74 titres (sans PLTU) · 57 liquides · k-means++, 50 départs, graine 42",
+        "Le clustering n'est pas un portefeuille : il définit deux sous-univers dans lesquels Markowitz sélectionnera.",
+    )
+    set_text(shape_by_name(s_clust, "Text_etape6"), "7. Portefeuilles")
+    add_table(
+        s_clust,
+        [
+            ["Univers", "Cluster", "n", "Médoïde", "Rdt méd.", "Vol. méd.", "Bêta", "Séances"],
+            ["74 titres", "1", "41", "PGH", "25,7 %", "22,3 %", "0,62", "96 %"],
+            ["", "2", "33", "SIPHA", "2,6 %", "29,7 %", "0,14", "69 %"],
+            ["57 liquides", "1", "34", "PGH", "26,6 %", "22,3 %", "0,64", "98 %"],
+            ["", "2", "23", "SIAME", "3,0 %", "29,7 %", "0,32", "87 %"],
+        ],
+        left=0.6, top=2.15, width=6.55, height=2.35,
+        largeurs=[1.2, 0.7, 0.45, 0.8, 0.9, 0.9, 0.6, 0.85],
         col_orange=(3,),
         font_body=10.5,
     )
-    body = shape_by_name(s8, "TextBox 27")
-    body.left, body.top, body.width, body.height = Inches(8.15), Inches(2.02), Inches(4.55), Inches(2.9)
+    body = shape_by_name(s_clust, "TextBox 27")
+    body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
     set_body(body, [
-        ("Portefeuille complet", True, 12.5, NAVY),
-        ("Sharpe 3,83 (75) et 3,77 (57) : 79e et 76e centile des tirages. Variance 3,45 et 3,75 : 59e et 54e centile.", False, 10.8, DARK),
+        ("Pourquoi k=2 ?", True, 12.5, NAVY),
+        ("Avec k=3, le troisième cluster ne contient qu'un titre, PLTU. Un portefeuille « un titre par cluster » serait forcé de le détenir.", False, 10.8, DARK),
         ("", False, 4, DARK),
-        ("Ce qui bat la moyenne", True, 12.5, NAVY),
-        ("Poids moyens : 3,72 / 3,52 / 3,63 / 3,75. 1/N : 3,82 (75) et 3,54 (57).", False, 10.8, DARK),
+        ("Deux groupes lisibles", True, 12.5, NAVY),
+        ("Silhouette 0,36. Groupe 1 : liquide, rentable, lié au marché. Groupe 2 : plus volatil, moins rentable, moins échangé.", False, 10.8, DARK),
         ("", False, 4, DARK),
-        ("Dispersion", True, 12.5, NAVY),
-        ("Le Sharpe maximal varie 2 à 4 fois plus que la variance minimale (écart-type 0,67 / 0,61 contre 0,33 / 0,16).", False, 10.8, DARK),
+        ("Rôle", True, 12.5, NAVY),
+        ("Le clustering sert à définir deux sous-univers ; Markowitz fera la sélection finale.", False, 10.8, DARK),
     ])
-    nouvelles.append(s8)
+    nouvelles.append(s_clust)
 
-    # ---------------------------------------------------------------- 9. variante k=2 : top par cluster
+    # ---------------------------------------------------------------- 11. combinaison k=2 : top par cluster
     s9 = nouvelle_slide(
         prs, modele_texte,
-        "Variante k=2 : les meilleurs titres de chaque cluster",
-        "Période 2023-2026 complète · en échantillon · 15 titres par cluster, puis Markowitz sur 30 titres",
-        "La contrainte de clustering coûte du Sharpe ; la variance minimale s'effondre, faute de largeur d'univers.",
+        "Markowitz + clustering k=2 : les 15 meilleurs titres",
+        "30 titres retenus (15 par cluster) · 2023-2026 complet · en échantillon",
+        "Le clustering coûte du Sharpe et fait chuter la variance minimale : la contrainte réduit l'univers.",
     )
-    set_text(shape_by_name(s9, "Text_etape6"), "6. Markowitz")
+    set_text(shape_by_name(s9, "Text_etape6"), "7. Portefeuilles")
     add_table(
         s9,
         [
@@ -460,14 +490,14 @@ def main():
     ])
     nouvelles.append(s9)
 
-    # ---------------------------------------------------------------- 10. variante k=2 : 500 tirages
+    # ---------------------------------------------------------------- 12. combinaison k=2 : 500 tirages
     s10 = nouvelle_slide(
         prs, modele_texte,
-        "Clustering k=2 : 500 tirages équilibrés, aucun gain",
+        "Markowitz + clustering k=2 : 500 tirages, aucun gain",
         "30 titres par tirage · 15 par cluster contre tirage libre · 2023-2026, en échantillon",
         "Le tirage équilibré surpondère le petit cluster (41/33 et 34/23) : il fait moins bien que le hasard, à nombre de titres égal.",
     )
-    set_text(shape_by_name(s10, "Text_etape6"), "6. Markowitz")
+    set_text(shape_by_name(s10, "Text_etape6"), "7. Portefeuilles")
     add_table(
         s10,
         [
@@ -497,11 +527,11 @@ def main():
     nouvelles.append(s10)
 
     # ---------------------------------------------------------------- ordre des slides
-    # Ordre voulu : Markowitz (dont le répété), variante k=2, puis Extension A
-    # (protocole, résultats), secteurs, anomalies, synthèse, trajectoires,
-    # robustesse, conclusion.
+    # Ordre voulu : Markowitz classique, clustering k=2, combinaison, puis
+    # Extension A (protocole, résultats), secteurs, anomalies, synthèse,
+    # trajectoires, robustesse, conclusion.
     ordre = (base[:20]
-             + [s8, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
+             + [s_ref, s_clust, s9, s10, s1, s2, s3, s4, s5, s6, s7, base[20]])
     xml_slides = prs.slides._sldIdLst
     elements = list(xml_slides)
     par_id = {el.id: el for el in elements}
@@ -514,13 +544,24 @@ def main():
 
     # ---------------------------------------------------------------- conclusion mise à jour
     derniere = prs.slides[-1]
-    set_text(shape_by_name(derniere, "Text_etape6"), "7. Extension A")
+    set_text(shape_by_name(derniere, "Text_etape6"), "8. Extension A")
     txt6 = shape_by_name(derniere, "Text 6")
     # On ne touche qu'au troisième paragraphe : le style (blanc, 16 pt, aligné
     # à gauche) et le bloc orange restent ceux de la conclusion d'origine.
     ps = txt6.text_frame.paragraphs
     if len(ps) >= 3 and ps[2].runs:
-        ps[2].runs[0].text = "1/N presque aussi bon ; la contrainte de clusters sous-performe"
+        ps[1].runs[0].text = "Portefeuilles"
+        ps[2].runs[0].text = "Markowitz complet (4,93) devant le clustering k=2 (4,74) et l'Extension A"
+
+    for i, s in enumerate(prs.slides, 1):
+        for sh in s.shapes:
+            if sh.name.startswith("Slide Number Placeholder") and sh.has_text_frame:
+                # Les slides clonées gardent le numéro statique « 17 » du modèle ;
+                # les slides d'origine utilisent un champ qui se met à jour seul.
+                if sh.text_frame.text.strip() == "17":
+                    tf = sh.text_frame
+                    tf.clear()
+                    tf.paragraphs[0].add_run().text = str(i)
 
     prs.save(SORTIE)
     print("Écrit", SORTIE, "avec", len(prs.slides), "slides")
