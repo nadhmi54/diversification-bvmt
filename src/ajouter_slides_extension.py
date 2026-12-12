@@ -458,7 +458,7 @@ def main():
     s_clust = nouvelle_slide(
         prs, modele_texte,
         "Clustering k=2 : deux groupes plutôt que trois",
-        "74 titres (sans PLTU) · 57 liquides · k-means++, 50 départs, graine 42",
+        "74 titres · 57 liquides · k-means++, 50 départs, graine 42",
         "Le clustering n'est pas un portefeuille : il définit deux sous-univers dans lesquels Markowitz sélectionnera.",
     )
     set_text(shape_by_name(s_clust, "Text_etape6"), "Portefeuilles")
@@ -480,7 +480,7 @@ def main():
     body.left, body.top, body.width, body.height = Inches(7.35), Inches(2.02), Inches(5.35), Inches(3.05)
     set_body(body, [
         ("Pourquoi k=2 ?", True, 12.5, NAVY),
-        ("Avec k=3, le troisième cluster ne contient qu'un titre, PLTU. Un portefeuille « un titre par cluster » serait forcé de le détenir.", False, 10.8, DARK),
+        ("Avec k=3, le troisième cluster ne contient qu'un seul titre, très peu échangé : un portefeuille « un titre par cluster » serait forcé de le détenir.", False, 10.8, DARK),
         ("", False, 4, DARK),
         ("Deux groupes lisibles", True, 12.5, NAVY),
         ("Silhouette 0,36. Groupe 1 : liquide, rentable, lié au marché. Groupe 2 : plus volatil, moins rentable, moins échangé.", False, 10.8, DARK),
@@ -587,7 +587,7 @@ def main():
     ps = txt6.text_frame.paragraphs
     if len(ps) >= 3 and ps[2].runs:
         ps[1].runs[0].text = "Portefeuilles"
-        ps[2].runs[0].text = "Markowitz complet (4,93 ; 3,29 en moyenne sur 500 sous-univers) devant le clustering k=2 (4,74) ; l'Extension A échoue hors échantillon"
+        ps[2].runs[0].text = "Le Markowitz exact (4,93) reste devant le clustering k=2 (4,74), mais tombe à 3,29 en moyenne sur 500 sous-univers ; l'Extension A échoue hors échantillon"
 
     # Corrections de texte héritées de la v3 (slides 1-20), pour rester
     # aligné sur le vocabulaire du rapport.
