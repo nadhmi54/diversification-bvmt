@@ -116,7 +116,7 @@ def nouvelle_slide(prs, modele, titre, sous_titre, note):
     set_text(shape_by_name(s, "Text 0"), titre)
     set_text(shape_by_name(s, "TextBox 25"), sous_titre)
     set_text(shape_by_name(s, "TextBox 860"), note)
-    set_text(shape_by_name(s, "Text_etape6"), "8. Extension A")
+    set_text(shape_by_name(s, "Text_etape6"), "Extension A")
     return s
 
 
@@ -389,7 +389,7 @@ def main():
         "74 titres (sans PLTU) · 57 liquides · période 2023-2026 complète",
         "L'exclusion de PLTU fait remonter la variance minimale de 0,77 à 1,33 : sa volatilité quasi nulle était un artefact de non-cotation.",
     )
-    set_text(shape_by_name(s_ref, "Text_etape6"), "7. Portefeuilles")
+    set_text(shape_by_name(s_ref, "Text_etape6"), "Portefeuilles")
     add_table(
         s_ref,
         [
@@ -425,7 +425,7 @@ def main():
         "74 titres (sans PLTU) · 57 liquides · k-means++, 50 départs, graine 42",
         "Le clustering n'est pas un portefeuille : il définit deux sous-univers dans lesquels Markowitz sélectionnera.",
     )
-    set_text(shape_by_name(s_clust, "Text_etape6"), "7. Portefeuilles")
+    set_text(shape_by_name(s_clust, "Text_etape6"), "Portefeuilles")
     add_table(
         s_clust,
         [
@@ -461,7 +461,7 @@ def main():
         "30 titres retenus (15 par cluster) · 2023-2026 complet · en échantillon",
         "Le clustering coûte du Sharpe et fait chuter la variance minimale : la contrainte réduit l'univers.",
     )
-    set_text(shape_by_name(s9, "Text_etape6"), "7. Portefeuilles")
+    set_text(shape_by_name(s9, "Text_etape6"), "Portefeuilles")
     add_table(
         s9,
         [
@@ -497,7 +497,7 @@ def main():
         "30 titres par tirage · 15 par cluster contre tirage libre · 2023-2026, en échantillon",
         "Le tirage équilibré surpondère le petit cluster (41/33 et 34/23) : il fait moins bien que le hasard, à nombre de titres égal.",
     )
-    set_text(shape_by_name(s10, "Text_etape6"), "7. Portefeuilles")
+    set_text(shape_by_name(s10, "Text_etape6"), "Portefeuilles")
     add_table(
         s10,
         [
@@ -544,7 +544,7 @@ def main():
 
     # ---------------------------------------------------------------- conclusion mise à jour
     derniere = prs.slides[-1]
-    set_text(shape_by_name(derniere, "Text_etape6"), "8. Extension A")
+    set_text(shape_by_name(derniere, "Text_etape6"), "Conclusion")
     txt6 = shape_by_name(derniere, "Text 6")
     # On ne touche qu'au troisième paragraphe : le style (blanc, 16 pt, aligné
     # à gauche) et le bloc orange restent ceux de la conclusion d'origine.
