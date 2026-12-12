@@ -228,7 +228,7 @@ def main():
         ("Cluster 3 : PLTU seul.", False, 10.5, DARK),
         ("", False, 4, DARK),
         ("57 liquides", True, 12.5, NAVY),
-        ("Cluster 1 : 46 % financier. Clusters 2 et 3 : consommation, industries et finance mélangés.", False, 10.5, DARK),
+        ("Cluster 1 : 46 % financier. Cluster 2 : consommation et finance (36 % chacun). Cluster 3 : consommation et industries (36 % chacun).", False, 10.5, DARK),
         ("", False, 4, DARK),
         ("Indépendance cluster × secteur", True, 12.5, NAVY),
         ("V de Cramér = 0,24 ; p = 0,40 (75) et p = 0,60 (57).", False, 10.5, DARK),
@@ -339,7 +339,7 @@ def main():
     body.left, body.top, body.width, body.height = Inches(8.6), Inches(1.98), Inches(4.1), Inches(2.85)
     set_body(body, [
         ("75 titres", True, 12.5, NAVY),
-        ("1/N (+37,3 % ann.) et Markowitz (+49,8 %) devancent le Tunindex (+39,6 %) ; Clusters EW (−3,3 %, DD −17,6 %) décroche à cause de PLTU.", False, 10.5, DARK),
+        ("Markowitz (+49,8 % ann.) devance le Tunindex (+39,6 %) ; 1/N (+37,3 %) finit juste derrière en rendement mais garde le meilleur Sharpe (4,04) ; Clusters EW (−3,3 %, DD −17,6 %) décroche à cause de PLTU.", False, 10.5, DARK),
         ("", False, 4, DARK),
         ("57 liquides", True, 12.5, NAVY),
         ("Clusters EW (+70,9 %, DD −12,3 %) profite de SOTUV, mais avec une volatilité double de 1/N (20,8 % vs 9,1 %).", False, 10.5, DARK),
@@ -364,7 +364,7 @@ def main():
         ("", False, 4, DARK),
         ("Univers liquide train-only : 57/57 titres identiques ; médoïdes et Sharpe OOS (3,09) inchangés.", False, 11.2, DARK),
         ("", False, 4, DARK),
-        ("Sensibilité à PLTU : sans PLTU, Clusters EW remonte à 0,90 (vs 3,89 Markowitz et 4,05 1/N).", False, 11.2, DARK),
+        ("Sensibilité à PLTU : sans PLTU, Clusters EW remonte à 0,90 (vs 3,89 Markowitz et 4,04 1/N).", False, 11.2, DARK),
         ("", False, 4, DARK),
         ("Variante 1/3 par cluster : réparti sur tous les membres → 3,53 (75 et 57) : la règle « 1 titre/cluster » est le point faible.", False, 11.2, DARK),
     ])
@@ -551,7 +551,24 @@ def main():
     ps = txt6.text_frame.paragraphs
     if len(ps) >= 3 and ps[2].runs:
         ps[1].runs[0].text = "Portefeuilles"
-        ps[2].runs[0].text = "Markowitz complet (4,93) devant le clustering k=2 (4,74) et l'Extension A"
+        ps[2].runs[0].text = "Markowitz complet (4,93) devant le clustering k=2 (4,74) ; l'Extension A échoue hors échantillon"
+
+    # Corrections de texte héritées de la v3 (slides 1-20), pour rester
+    # aligné sur le vocabulaire du rapport.
+    corrections = {
+        "85 sociétés, moins 10 plus cotées = 75 titres": "85 sociétés, moins 10 radiées = 75 titres",
+        "Rendement journalier :  rt = ln(clôturet / référencet)    (log-rendement ajusté des opérations sur titres)":
+            "Rendement journalier :  Rt = (Pt − Pt−1) / Pt−1    (rendement simple, équation 6 de l'article)",
+    }
+    for s in prs.slides:
+        for sh in s.shapes:
+            if not sh.has_text_frame:
+                continue
+            for p in sh.text_frame.paragraphs:
+                for r in p.runs:
+                    for old, new in corrections.items():
+                        if old in r.text:
+                            r.text = r.text.replace(old, new)
 
     for i, s in enumerate(prs.slides, 1):
         for sh in s.shapes:
