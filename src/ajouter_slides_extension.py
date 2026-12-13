@@ -29,6 +29,30 @@ ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
 DARK = RGBColor(0x1B, 0x24, 0x30)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 GREY = RGBColor(0x5A, 0x6B, 0x7F)
+# Libellé des pastilles inactives : plus clair que le gris moyen de la v3,
+# pour rester lisible sur le bleu nuit du bandeau.
+INK_INACTIVE = RGBColor(0xC9, 0xD3, 0xE0)
+
+# Plan en sept étapes, avec la plage de diapositives de chacune. Le titre (1),
+# la diapositive d'équipe (2) et la conclusion (31) n'ont pas d'étape active.
+ETAPES = [
+    "Article",
+    "Nos données",
+    "Paramètres",
+    "Markowitz",
+    "Segmentation et anomalies",
+    "Portefeuilles",
+    "Extension A",
+]
+SECTIONS = [
+    (3, 9, 0),    # ce que fait l'article
+    (10, 12, 1),  # notre objectif, nos données, ce que nous écartons
+    (13, 13, 2),  # nos paramètres
+    (14, 14, 3),  # Markowitz sur nos données
+    (15, 20, 4),  # segmentation, anomalies, robustesse
+    (21, 23, 5),  # Markowitz de référence et clustering k=2
+    (24, 30, 6),  # Extension A et contrôles
+]
 
 
 def clone_slide(prs: Presentation, src):
@@ -552,7 +576,10 @@ def main():
     # (sections 18-20) et « Extension A » (section 21). Les diapositives de
     # contenu reçoivent donc une septième pastille, et les largeurs sont
     # recalculées pour que les libellés longs ne débordent plus.
-    largeurs = [1.50, 1.58, 1.64, 1.68, 2.24, 1.68, 1.54]
+    # Chaque diapositive allume la pastille de sa section (cf. SECTIONS) : le
+    # bandeau sert ainsi de repère de progression, et plus seulement sur les
+    # diapositives 21-30.
+    largeurs = [1.46, 1.54, 1.58, 1.62, 2.50, 1.62, 1.49]
     gauches, x = [], 0.60
     for w in largeurs:
         gauches.append(round(x, 3))
@@ -631,21 +658,21 @@ def main():
                     sh.name = "Text_etape6"
                     break
 
-        textes = []
-        for n in noms_texte:
-            try:
-                textes.append(shape_by_name(slide, n).text_frame.text.strip())
-            except KeyError:
-                textes.append("")
-        if idx <= 20:
-            labels = textes[:5] + ["6. Portefeuilles", "7. Extension A"]
-            actif = None
-        elif idx <= 23:
-            labels = textes[:5] + ["Portefeuilles", "7. Extension A"]
-            actif = 5
-        else:
-            labels = textes[:5] + ["✓ Portefeuilles", "Extension A"]
-            actif = 6
+        # Étape active : chaque diapositive de contenu allume la pastille de sa
+        # section. Le titre, la diapositive d'équipe et la conclusion restent
+        # neutres (aucune étape en cours).
+        actif = None
+        for debut, fin, etape in SECTIONS:
+            if debut <= idx <= fin:
+                actif = etape
+                break
+
+        labels = []
+        for k, nom in enumerate(ETAPES):
+            if actif is not None and k < actif:
+                labels.append("✓ " + nom)  # étape déjà traitée
+            else:
+                labels.append(nom)
 
         for k in range(7):
             if k < 6:
@@ -672,10 +699,16 @@ def main():
                 txt.name = "Text_etape7"
             forme.left, forme.top = Inches(gauches[k]), Inches(0.25)
             forme.width, forme.height = Inches(largeurs[k]), Inches(0.36)
-            couleur = MSO_THEME_COLOR.ACCENT_2 if k == actif else MSO_THEME_COLOR.TEXT_2
+            # Pastille active : aplat orange et libellé blanc (le gris sur orange
+            # de la v3 devenait illisible) ; les autres restent bleu nuit avec un
+            # texte gris clair, plus lisible que le gris moyen d'origine.
+            if k == actif:
+                fond, encre, gras = ORANGE, WHITE, True
+            else:
+                fond, encre, gras = NAVY, INK_INACTIVE, False
             forme.fill.solid()
-            forme.fill.fore_color.theme_color = couleur
-            forme.line.color.theme_color = couleur
+            forme.fill.fore_color.rgb = fond
+            forme.line.color.rgb = fond
             forme.line.width = Pt(1)
 
             txt.left, txt.top = Inches(gauches[k]), Inches(0.25)
@@ -688,9 +721,9 @@ def main():
             p = tf.paragraphs[0]
             p.alignment = PP_ALIGN.CENTER
             for r in p.runs:
-                r.font.size = Pt(10.5)
-                r.font.bold = (k == actif)
-                r.font.color.theme_color = MSO_THEME_COLOR.ACCENT_6
+                r.font.size = Pt(11)
+                r.font.bold = gras
+                r.font.color.rgb = encre
 
     # ---------------------------------------------------------------- équipe
     # Le rapport écrit « Mohamed Youssef Mellouli » : on aligne la diapositive.
