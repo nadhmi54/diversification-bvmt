@@ -692,6 +692,15 @@ def main():
                 r.font.bold = (k == actif)
                 r.font.color.theme_color = MSO_THEME_COLOR.ACCENT_6
 
+    # ---------------------------------------------------------------- équipe
+    # Le rapport écrit « Mohamed Youssef Mellouli » : on aligne la diapositive.
+    nom_equipe = shape_by_name(prs.slides[1], "Text 18")
+    p_nom = nom_equipe.text_frame.paragraphs[0]
+    if p_nom.runs:
+        p_nom.runs[0].text = "Mohamed Youssef"
+        # Le prénom complet est plus long : 15 pt pour garder une marge dans la carte.
+        p_nom.runs[0].font.size = Pt(15)
+
     # ---------------------------------------------------------------- conclusion mise à jour
     derniere = prs.slides[-1]
     # Pas de libellé de navigation en haut à droite : la diapositive de clôture
