@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
@@ -544,6 +545,152 @@ def main():
         xml_slides.remove(el)
     for el in ordre_el:
         xml_slides.append(el)
+
+    # ---------------------------------------------------------------- plan en haut
+    # La v3 comptait six étapes, la dernière étant « Robustesse 5F ». Le nouveau
+    # découpage en compte sept : les cinq premières, puis « Portefeuilles »
+    # (sections 18-20) et « Extension A » (section 21). Les diapositives de
+    # contenu reçoivent donc une septième pastille, et les largeurs sont
+    # recalculées pour que les libellés longs ne débordent plus.
+    largeurs = [1.50, 1.58, 1.64, 1.68, 2.24, 1.68, 1.54]
+    gauches, x = [], 0.60
+    for w in largeurs:
+        gauches.append(round(x, 3))
+        x += w + 0.04
+    noms_texte = ["Text 1", "Text 3", "Text 5", "Text 7", "Text 9", "Text_etape6"]
+
+    for idx, slide in enumerate(prs.slides, 1):
+        if idx == 1:
+            # Diapositive de titre : sept cartes au lieu de cinq, pour refléter
+            # le nouveau plan (les étapes 6 et 7 n'étaient qu'un texte en coin).
+            noms_cartes = ["Shape 3", "Shape 5", "Shape 7", "Shape 9", "Shape 11"]
+            noms_libelles = ["Text 4", "Text 6", "Text 8", "Text 10", "Text 12"]
+            libelles = ["Article", "Nos données", "Paramètres", "Markowitz",
+                        "Segmentation et anomalies", "Portefeuilles", "Extension A"]
+            largeur_carte, pas = 1.58, 1.64
+            for k in range(7):
+                gauche = 0.96 + k * pas
+                if k < 5:
+                    carte = shape_by_name(slide, noms_cartes[k])
+                    txt = shape_by_name(slide, noms_libelles[k])
+                else:
+                    carte = slide.shapes.add_shape(
+                        MSO_SHAPE.ROUNDED_RECTANGLE,
+                        Inches(gauche), Inches(5.3), Inches(largeur_carte), Inches(0.95),
+                    )
+                    carte.adjustments[0] = 0.10526
+                    carte.shadow.inherit = False
+                    carte.fill.solid()
+                    carte.fill.fore_color.theme_color = MSO_THEME_COLOR.ACCENT_3
+                    carte.line.color.theme_color = MSO_THEME_COLOR.ACCENT_3
+                    carte.line.width = Pt(1)
+                    txt = slide.shapes.add_textbox(
+                        Inches(gauche), Inches(5.3), Inches(largeur_carte), Inches(0.95)
+                    )
+                    txt.name = f"Text carte {k + 1}"
+                carte.left, carte.top = Inches(gauche), Inches(5.3)
+                carte.width, carte.height = Inches(largeur_carte), Inches(0.95)
+                txt.left, txt.top = Inches(gauche), Inches(5.3)
+                txt.width, txt.height = Inches(largeur_carte), Inches(0.95)
+                tf = txt.text_frame
+                tf.word_wrap = True
+                tf.margin_left = tf.margin_right = Inches(0.02)
+                tf.margin_top = tf.margin_bottom = Inches(0.02)
+                tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+                tf.clear()
+                p_num = tf.paragraphs[0]
+                p_num.alignment = PP_ALIGN.CENTER
+                r = p_num.add_run()
+                r.text = str(k + 1)
+                r.font.size = Pt(18)
+                r.font.bold = True
+                r.font.color.theme_color = MSO_THEME_COLOR.BACKGROUND_1
+                p_lib = tf.add_paragraph()
+                p_lib.alignment = PP_ALIGN.CENTER
+                r = p_lib.add_run()
+                r.text = libelles[k]
+                r.font.size = Pt(12)
+                r.font.color.theme_color = MSO_THEME_COLOR.BACKGROUND_1
+            # Le plan complet est désormais dans les cartes : on retire le
+            # libellé résiduel du coin supérieur droit.
+            coin = shape_by_name(slide, "Text_etape6")
+            coin._element.getparent().remove(coin._element)
+            continue
+        if idx == len(prs.slides):
+            continue  # la conclusion n'a plus de plan
+
+        # Quelques diapositives héritées nomment le libellé de la sixième
+        # pastille « Text 11 » (ou autre) au lieu de « Text_etape6 ».
+        try:
+            shape_by_name(slide, "Text_etape6")
+        except KeyError:
+            for sh in slide.shapes:
+                if (sh.has_text_frame and sh.name not in noms_texte[:5]
+                        and 0.15 < sh.top / 914400 < 0.5
+                        and sh.text_frame.text.strip().startswith("6.")):
+                    sh.name = "Text_etape6"
+                    break
+
+        textes = []
+        for n in noms_texte:
+            try:
+                textes.append(shape_by_name(slide, n).text_frame.text.strip())
+            except KeyError:
+                textes.append("")
+        if idx <= 20:
+            labels = textes[:5] + ["6. Portefeuilles", "7. Extension A"]
+            actif = None
+        elif idx <= 23:
+            labels = textes[:5] + ["Portefeuilles", "7. Extension A"]
+            actif = 5
+        else:
+            labels = textes[:5] + ["✓ Portefeuilles", "Extension A"]
+            actif = 6
+
+        for k in range(7):
+            if k < 6:
+                forme = shape_by_name(slide, f"etape{k + 1}")
+                try:
+                    txt = shape_by_name(slide, noms_texte[k])
+                except KeyError:
+                    # Quelques diapositives héritées n'ont pas le libellé de la
+                    # sixième pastille : on le recrée au même emplacement.
+                    txt = slide.shapes.add_textbox(
+                        Inches(gauches[k]), Inches(0.25), Inches(largeurs[k]), Inches(0.36)
+                    )
+                    txt.name = noms_texte[k]
+            else:
+                forme = slide.shapes.add_shape(
+                    MSO_SHAPE.ROUNDED_RECTANGLE,
+                    Inches(gauches[k]), Inches(0.25), Inches(largeurs[k]), Inches(0.36),
+                )
+                forme.adjustments[0] = 0.5
+                forme.shadow.inherit = False
+                txt = slide.shapes.add_textbox(
+                    Inches(gauches[k]), Inches(0.25), Inches(largeurs[k]), Inches(0.36)
+                )
+                txt.name = "Text_etape7"
+            forme.left, forme.top = Inches(gauches[k]), Inches(0.25)
+            forme.width, forme.height = Inches(largeurs[k]), Inches(0.36)
+            couleur = MSO_THEME_COLOR.ACCENT_2 if k == actif else MSO_THEME_COLOR.TEXT_2
+            forme.fill.solid()
+            forme.fill.fore_color.theme_color = couleur
+            forme.line.color.theme_color = couleur
+            forme.line.width = Pt(1)
+
+            txt.left, txt.top = Inches(gauches[k]), Inches(0.25)
+            txt.width, txt.height = Inches(largeurs[k]), Inches(0.36)
+            tf = txt.text_frame
+            tf.word_wrap = True
+            tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+            tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            set_text(txt, labels[k])
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            for r in p.runs:
+                r.font.size = Pt(10.5)
+                r.font.bold = (k == actif)
+                r.font.color.theme_color = MSO_THEME_COLOR.ACCENT_6
 
     # ---------------------------------------------------------------- conclusion mise à jour
     derniere = prs.slides[-1]
