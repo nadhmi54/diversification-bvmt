@@ -6,12 +6,13 @@ c.page("Diversification non supervisée à la Bourse de Tunis",
        "Critique de Rebai et al. (2021) et réplication sur les données officielles de la BVMT, 2023-2026")
 
 i = c.info()
-col = st.columns(5)
+col = st.columns(3)
 col[0].metric("Séances", "960", help="Du 02/01/2023 au 03/11/2026")
 col[1].metric("Titres analysés", f"{len(i)}", help="Sociétés encore cotées au 03/11/2026")
 col[2].metric("Titres liquides", f"{int(i.liquide.sum())}", help="Échangés au moins 60 % des séances")
-col[3].metric("Opérations sur titres corrigées", "228")
-col[4].metric("Taux sans risque", "6,77 %", help="TMM d'octobre 2026 (7 %) en taux continu")
+col2 = st.columns(2)
+col2[0].metric("Opérations sur titres corrigées", "228")
+col2[1].metric("Taux sans risque", "6,77 %", help="TMM d'octobre 2026 (7 %) en taux continu")
 
 st.subheader("La question")
 c.note("Peut-on <b>diversifier</b> un portefeuille à la Bourse de Tunis en <b>regroupant les actions qui se ressemblent</b> "
@@ -33,7 +34,7 @@ etapes = [
      [("Segmentation", "pages/4_Segmentation.py"), ("Anomalies", "pages/5_Anomalies.py"),
       ("Fiche titre", "pages/6_Fiche_titre.py")]),
     ("Portefeuilles", "Markowitz classique (moyenne de 500 tirages sur 74 titres), clustering k=2 seul, "
-                      "puis combinaison des deux.", [("Sélection N", "pages/7_Sélection_Markowitz.py")]),
+                      "puis combinaison des deux.", [("Portefeuilles", "pages/7_Portefeuilles.py")]),
     ("Extension A", "La règle « un titre par cluster » testée hors échantillon (train 2023-2025, test 2026), "
                     "comparée à 1/N et au HRP, puis lecture sectorielle et robustesse.",
      [("Comparaison", "pages/8_Comparaison.py"), ("Secteurs", "pages/9_Secteurs_et_Robustesse.py")]),
