@@ -185,9 +185,9 @@ exclues) et sensibilité du classement au taux sans risque.
 
 ### Interface (Streamlit)
 
-L'interface présente tout le projet dans le navigateur : données, paramètres, Markowitz, segmentation, anomalies,
-fiche par titre, portefeuilles (500 tirages et clustering k=2), comparaison Extension A (rééquilibrée et statique),
-secteurs ICB et robustesse.
+L'interface présente tout le projet dans le navigateur : article de Rebai et al. (idée, données, méthode, résultats,
+limites), données, paramètres, Markowitz, segmentation, anomalies, fiche par titre, portefeuilles (500 tirages et
+clustering k=2), comparaison Extension A (rééquilibrée et statique), secteurs ICB et robustesse.
 Elle lit les sorties des notebooks (`data/processed/`, `data/s3/`) et des scripts (`reports/`) et refait les calculs
 avec les mêmes paramètres (graine 42) : par défaut, elle affiche exactement les résultats du projet.
 
@@ -222,7 +222,8 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 
 | Page | Contenu | Réglages (barre de gauche) |
 |---|---|---|
-| Accueil | Chiffres clés, liens vers les 9 pages, verdict OOS Extension A | — |
+| Accueil | Chiffres clés, liens vers les 10 pages, verdict OOS Extension A | — |
+| Article | Idée, données, 7 features, Markowitz de l'article, k-means et Isolation Forest, résultats, 5 limites | — |
 | Données | Liquidité des 75 titres ; cours brut et ajusté d'un titre avec ses opérations sur titres | choix du titre |
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |
 | Markowitz | Frontière efficiente interactive, poids du Sharpe maximal et de la variance minimale | taux sans risque, titres liquides seulement |
@@ -267,7 +268,7 @@ app/
   Accueil.py               page d'accueil (point d'entrée)
   commun.py                chargement des données et calculs partagés (Markowitz, k-means, Isolation Forest)
   verifier_coherence.py    contrôle : l'interface redonne les résultats des notebooks
-  pages/                   une page par étape (Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Portefeuilles, Comparaison, Secteurs et Robustesse)
+  pages/                   une page par étape (Article, Données, Paramètres, Markowitz, Segmentation, Anomalies, Fiche titre, Portefeuilles, Comparaison, Secteurs et Robustesse)
 .streamlit/config.toml     couleurs de l'interface
 ```
 

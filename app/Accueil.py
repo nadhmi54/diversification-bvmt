@@ -22,7 +22,7 @@ c.note("Peut-on <b>diversifier</b> un portefeuille à la Bourse de Tunis en <b>r
 st.subheader("Le plan : sept étapes")
 etapes = [
     ("Article", "L'idée de Rebai et al. (2021), ses données, sa méthode, ses résultats et ses limites. "
-                "Rapport, partie I.", []),
+                "Rapport, partie I.", [("Article", "pages/0_Article.py")]),
     ("Nos données", "Sources officielles BVMT, prix corrigés des opérations sur titres, 75 titres dont 57 liquides.",
      [("Données", "pages/1_Données.py")]),
     ("Paramètres", "7 features par titre, puis 5 features sans redondance pour le contrôle de robustesse.",
