@@ -88,4 +88,5 @@ st.markdown("""
 - Par défaut, chaque page affiche **les résultats du projet** : ce sont les mêmes chiffres que dans le rapport et la présentation.
 - Les réglages (k, taux de contamination, taux sans risque, titres liquides seulement) permettent d'**explorer**. Quand un réglage s'écarte du projet, la page le signale.
 """)
-st.caption("Les calculs reprennent exactement ceux des notebooks S3, S4 et S4b ; le script app/verifier_coherence.py le contrôle (21 contrôles).")
+st.caption("Les pages reprennent les sorties des notebooks S3, S4 et S4b et des scripts des sections 18 à 21 ; "
+           "le script app/verifier_coherence.py contrôle les 21 résultats des notebooks.")
