@@ -17,17 +17,18 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S4 | Standardisation, ACP, k-means (3 espaces), Isolation Forest, interprétation, comparaison 75 / 57 titres | `notebooks/S4_segmentation_anomalies.ipynb`, `data/processed/s4/` |
 | S4b | Même démarche avec 5 features (kurtosis et VaR retirés : corrélations 0,92 et 0,89 avec skewness et CVaR) ; comparaison avec la S4 | `notebooks/S4b_segmentation_5_features.ipynb`, `data/processed/s4_5f/` |
 | S3 + S4 | Les trois notebooks réunis en un seul, dans l'ordre d'exécution (résultats identiques) | `notebooks/S3_S4_complet.ipynb` |
+| Notebook complet | Tout le projet en un seul notebook exécutable : données collectées, features, Markowitz, segmentation et anomalies, 500 tirages, clustering $k=2$, combinaison et Extension A ; 10 figures, 26 tableaux et 32 contrôles chiffrés contre le rapport, sorties enregistrées dans le fichier | `notebooks/analyse_complete_bvmt.ipynb` |
 | Markowitz classique | Référence = moyenne de 500 sous-univers tirés au hasard sur 74 titres : dispersion et centiles ; apprentissage 2023-2025, test 2026 | `src/markowitz_monte_carlo.py`, `reports/comparaison_markowitz_clusters/` |
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
-| Interface | Application Streamlit complète (9 pages : données → Extension A, secteurs ICB et robustesse) | `app/` |
+| Interface | Application Streamlit complète (10 pages : Article, données → Extension A, secteurs ICB et robustesse) | `app/` |
 | Livrables finaux | Rapport LaTeX/PDF (39 p., annexe IA), présentation 31 diapos, guide par tâche et pitch oral | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
 ```
 src/                     collecte, bulletins PDF, construction du dataset (S2) ; sélection Markowitz, Extension A, synthèse IS/OOS, robustesse et génération PPTX
-notebooks/               S3, S4, S4b et le notebook réuni S3_S4_complet, exécutables de bout en bout (chemins relatifs, graine fixe)
+notebooks/               S3, S4, S4b, le notebook réuni S3_S4_complet et le notebook complet analyse_complete_bvmt, exécutables de bout en bout (chemins relatifs, graine fixe)
 data/raw/                données brutes — NON versionnées (voir ci-dessous), sauf manifeste_bulletins.csv
 data/interim/            extractions intermédiaires des bulletins 2026
 data/processed/          jeu de données de la S2 ; sorties de la S4 dans data/processed/s4/, de la S4b dans data/processed/s4_5f/
@@ -57,6 +58,9 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/S4b_segmentation_5
 
 # ou tout d'un coup (S3 + S4 + S4b)
 jupyter nbconvert --to notebook --execute --inplace notebooks/S3_S4_complet.ipynb
+
+# Notebook complet : données -> Extension A (≈ 10 min, 500 tirages inclus)
+jupyter nbconvert --to notebook --execute --inplace notebooks/analyse_complete_bvmt.ipynb
 
 # Markowitz avec sélection de titres (≈ 30 s) — depuis la racine du projet
 python src/markowitz_selection.py                         # -> reports/comparaison_markowitz_clusters/
