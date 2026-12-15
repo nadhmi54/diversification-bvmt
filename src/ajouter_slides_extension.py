@@ -13,11 +13,13 @@ import copy
 from pathlib import Path
 
 import pandas as pd
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.dml import MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -389,7 +391,7 @@ def main():
         ("", False, 4, DARK),
         ("Univers liquide train-only : 57/57 titres identiques ; médoïdes et Sharpe OOS (3,09) inchangés.", False, 11.2, DARK),
         ("", False, 4, DARK),
-        ("Sensibilité à PLTU : sans PLTU, Clusters EW remonte à 0,90 (vs 3,89 Markowitz et 4,04 1/N).", False, 11.2, DARK),
+        ("Sensibilité à PLTU : sans PLTU, Clusters EW remonte à 0,90 (vs 3,89 Markowitz et 4,05 1/N).", False, 11.2, DARK),
         ("", False, 4, DARK),
         ("Variante 1/3 par cluster : réparti sur tous les membres → 3,53 (75 et 57) : la règle « 1 titre/cluster » est le point faible.", False, 11.2, DARK),
     ])
@@ -792,6 +794,65 @@ def main():
                     tf = sh.text_frame
                     tf.clear()
                     tf.paragraphs[0].add_run().text = str(i)
+
+    # ---------------------------------------------------------------- figures héritées
+    # Les slides 19 et 20 de la v3 avaient une image qui ne correspondait plus
+    # à leur texte : la 19 (« choix de k avec 5 features ») montrait les scores
+    # Isolation Forest et la 20 (« comparaison 7 features vs 5 features »)
+    # montrait le choix de k à 5 features. On remet les figures du rapport,
+    # ajustées dans la même zone sans déformer les proportions.
+    figures_rapport = RACINE / "reports" / "rapport" / "figures"
+    images_attendues = {
+        "Contrôle de robustesse : résultats (75 titres)": "s4b_choix_k.png",
+        "Contrôle de robustesse : résultats (comparaison)": "s4b_clusters_7F_vs_5F.png",
+    }
+    for s in prs.slides:
+        textes = {sh.text_frame.text.strip() for sh in s.shapes if sh.has_text_frame}
+        for titre, nom_image in images_attendues.items():
+            if titre not in textes:
+                continue
+            ancienne = next(
+                (sh for sh in s.shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE), None
+            )
+            if ancienne is None:
+                continue
+            gauche, haut = ancienne.left, ancienne.top
+            largeur, hauteur = ancienne.width, ancienne.height
+            blip = ancienne._element.find(".//" + qn("a:blip"))
+            r_id = blip.get(qn("r:embed")) if blip is not None else None
+            ancienne._element.getparent().remove(ancienne._element)
+            if r_id:
+                s.part.drop_rel(r_id)  # retire l'ancienne image du paquet
+            chemin_image = figures_rapport / nom_image
+            with Image.open(chemin_image) as im:
+                px_l, px_h = im.size
+            echelle = min(largeur / px_l, hauteur / px_h)
+            new_l, new_h = int(px_l * echelle), int(px_h * echelle)
+            s.shapes.add_picture(
+                str(chemin_image),
+                gauche + (largeur - new_l) // 2,
+                haut + (hauteur - new_h) // 2,
+                new_l,
+                new_h,
+            )
+
+    # ---------------------------------------------------------------- notes héritées
+    # La note de la diapositive de titre datait du plan en six étapes.
+    tf_note1 = prs.slides[0].notes_slide.notes_text_frame
+    tf_note1.text = tf_note1.text.replace("six étapes", "sept étapes")
+    # La note de conclusion promettait encore l'Extension A comme prochaine
+    # étape : elle est désormais réalisée et ses chiffres sont dans le rapport.
+    prs.slides[-1].notes_slide.notes_text_frame.text = (
+        "L'article a une bonne idée mais une preuve incomplète. Sur nos données, "
+        "les groupes reflètent la liquidité et la sensibilité au marché, et la plupart "
+        "des anomalies sont de l'illiquidité. Hors échantillon, le Markowitz complet "
+        "reste devant (3,83 sur 75 titres, 3,77 sur 57 liquides), le 1/N fait presque "
+        "aussi bien (3,82 / 3,54), et le portefeuille à un titre par cluster échoue "
+        "(Sharpe −0,66 sur 75 titres, 3,28 sur 57 liquides), plombé par le singleton "
+        "PLTU et par des médoïdes qui ne sont pas les meilleurs titres. Piste pour "
+        "la suite : imposer une taille minimale de cluster ou contraindre le "
+        "clustering par secteur."
+    )
 
     prs.save(SORTIE)
     print("Écrit", SORTIE, "avec", len(prs.slides), "slides")
