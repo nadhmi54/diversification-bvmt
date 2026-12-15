@@ -93,6 +93,9 @@ python gen_tables_extension.py                            # -> reports/rapport/a
 
 # présentation PowerPoint complète (31 slides) - depuis la racine du projet
 python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
+
+# guide de soutenance PDF (12 pages, aligné rapport 39 p. / présentation 31 diapos)
+python src/generer_guide_soutenance.py                    # -> reports/Guide_Complet_Soutenance_BVMT.pdf
 ```
 
 ## Markowitz classique : 500 tirages et moyenne (74 titres)

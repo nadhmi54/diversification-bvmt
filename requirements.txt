@@ -10,3 +10,4 @@ streamlit
 plotly
 openpyxl
 python-pptx
+reportlab>=4.0
