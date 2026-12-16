@@ -239,7 +239,7 @@ On utilise `python -m streamlit` plutôt que `streamlit` : avec le Python du Mic
 
 | Page | Contenu | Réglages (barre de gauche) |
 |---|---|---|
-| Accueil | Chiffres clés, liens vers les 10 pages, verdict OOS Extension A | — |
+| Accueil | Chiffres clés, liens vers les 10 pages, verdict OOS Extension A et téléchargement des quatre livrables (rapport, présentation, guide, texte oral) | — |
 | Article | Idée, données, 7 features, Markowitz de l'article, k-means et Isolation Forest, résultats, 5 limites | — |
 | Données | Liquidité des 75 titres ; cours brut et ajusté d'un titre avec ses opérations sur titres | choix du titre |
 | Paramètres | Tableau des 7 features, corrélations, passage à 5 features | Pearson / Spearman, feature affichée |

@@ -90,3 +90,38 @@ st.markdown("""
 """)
 st.caption("Les pages reprennent les sorties des notebooks S3, S4 et S4b et des scripts des sections 18 à 21 ; "
            "le script app/verifier_coherence.py contrôle les 21 résultats des notebooks.")
+
+st.subheader("Livrables")
+st.caption("Les documents finaux de la soutenance, dans leur version déposée.")
+LIVRABLES = [
+    ("Rapport complet", "PDF · 39 pages, annexe IA incluse", "reports/rapport/rapport.pdf", "application/pdf"),
+    ("Présentation", "PPTX · 31 diapositives", "reports/Presentation_BVMT.pptx",
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation"),
+    ("Guide de soutenance", "PDF · 11 pages, 10 sections et Q&A jury", "reports/Guide_Complet_Soutenance_BVMT.pdf",
+     "application/pdf"),
+    ("Texte oral", "PDF · 31 diapositives, 19 min 40 s", "reports/Pitch_Presentation_BVMT.pdf", "application/pdf"),
+]
+
+
+@st.cache_data(show_spinner=False)
+def _lire_livrable(chemin: str) -> bytes | None:
+    fichier = c.RACINE / chemin
+    return fichier.read_bytes() if fichier.is_file() else None
+
+
+cols = st.columns(2)
+for idx_l, (titre_l, detail_l, chemin_l, mime_l) in enumerate(LIVRABLES):
+    contenu = _lire_livrable(chemin_l)
+    with cols[idx_l % len(cols)]:
+        st.markdown(f"**{titre_l}**")
+        st.caption(detail_l)
+        if contenu is None:
+            st.caption("Fichier absent du dépôt.")
+        else:
+            st.download_button(
+                f"Télécharger · {chemin_l.rsplit('/', 1)[-1]}",
+                contenu,
+                file_name=chemin_l.rsplit('/', 1)[-1],
+                mime=mime_l,
+                key=f"livrable_{idx_l}",
+            )
