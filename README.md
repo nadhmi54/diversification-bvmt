@@ -22,7 +22,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (10 pages : Article, données → Extension A, secteurs ICB et robustesse) | `app/` |
-| Livrables finaux | Rapport LaTeX/PDF (39 p., annexe IA), présentation 31 diapos, guide LaTeX/PDF par tâche (11 p.) et texte oral 31 diapos | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT_v5.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
+| Livrables finaux | Rapport LaTeX/PDF (39 p., annexe IA), présentation 31 diapos, guide LaTeX/PDF par tâche (11 p.) et texte oral 31 diapos | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
 
 ## Structure
 
@@ -37,7 +37,7 @@ reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Mark
 reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
 reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 39 p. ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
-reports/                 note qualité (S2), rapport S3, Presentation_BVMT_v5.pptx, Pitch_Presentation_BVMT_v5.pdf/.tex, Guide_Complet_Soutenance_BVMT.pdf/.tex
+reports/                 note qualité (S2), rapport S3, Presentation_BVMT.pptx, Pitch_Presentation_BVMT_v5.pdf/.tex, Guide_Complet_Soutenance_BVMT.pdf/.tex
 reports/archives/        anciennes sources conservées pour l'historique (pitch non-v5, base v3 du générateur de slides)
 ```
 
@@ -93,7 +93,7 @@ python gen_tables_selection.py                            # -> reports/rapport/a
 python gen_tables_extension.py                            # -> reports/rapport/annexes/tab_ext_a_*.tex
 
 # présentation PowerPoint complète (31 slides) - depuis la racine du projet
-python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT_v5.pptx
+python src/ajouter_slides_extension.py                    # -> reports/Presentation_BVMT.pptx
 
 # guide de soutenance : source LaTeX puis PDF (11 pages, aligné rapport 39 p. / présentation 31 diapos)
 python src/generer_guide_latex.py                         # -> reports/Guide_Complet_Soutenance_BVMT.tex
@@ -142,7 +142,7 @@ dans l'espace standardisé). Le portefeuille met 1/3 sur les 3 médoïdes.
 | Markowitz + clustering k=2 : top 15 par cluster | `src/markowitz_clustering_k2_top.py` → `reports/Markowitz_Clustering_k2_Top_2023_2026.xlsx` |
 | Markowitz + clustering k=2 : 500 tirages équilibrés | `src/simulations_clustering_k2.py` → `reports/Clustering_k2_vs_Markowitz_2023_2026.xlsx` |
 | Sections du rapport | `reports/rapport/rapport_complet.tex` (« Markowitz classique : 500 tirages et moyenne », « Clustering k=2 », « Markowitz combiné au clustering k=2 », puis « Extension A » avec « Synthèse IS/OOS ») |
-| Présentation | `reports/Presentation_BVMT_v5.pptx` (31 slides, alignées sur les sections 18 à 21 du rapport) |
+| Présentation | `reports/Presentation_BVMT.pptx` (31 slides, alignées sur les sections 18 à 21 du rapport) |
 
 Fichiers de la comparaison : `clusters_train_75.csv`, `clusters_train_57.csv`,
 `portefeuille_cluster_75.csv`, `portefeuille_cluster_57.csv`, `metriques_cluster_IS_OOS.csv`

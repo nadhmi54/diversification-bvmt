@@ -333,7 +333,7 @@ story.append(P("Diversification par apprentissage non supervisé<br/>sur la BVMT
 story.append(Spacer(1, 6))
 story.append(P(
     "Synthèse croisée du rapport final (rapport.pdf), de la présentation "
-    "(Presentation_BVMT_v5.pptx, 31 diapos) et des résultats expérimentaux",
+    "(Presentation_BVMT.pptx, 31 diapos) et des résultats expérimentaux",
     "cover_desc",
 ))
 story.append(Spacer(1, 5))

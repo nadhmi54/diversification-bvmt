@@ -6,7 +6,7 @@ clone le style des slides
 existantes, insère dix slides avant la conclusion (Markowitz 500 tirages et optimum exact,
 clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
 « Markowitz avec un nombre limité de titres » et écrit
-reports/Presentation_BVMT_v5.pptx.
+reports/Presentation_BVMT.pptx.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from pptx.util import Inches, Pt
 
 RACINE = Path(__file__).resolve().parent.parent
 ENTREE = RACINE / "reports" / "archives" / "Presentation_BVMT_v3.pptx"
-SORTIE = RACINE / "reports" / "Presentation_BVMT_v5.pptx"
+SORTIE = RACINE / "reports" / "Presentation_BVMT.pptx"
 
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
