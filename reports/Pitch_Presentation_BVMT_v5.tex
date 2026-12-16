@@ -1,0 +1,135 @@
+% =====================================================================
+%  Texte de présentation orale (31 diapos) — BVMT 2023-2026
+%  Aligné sur reports/Presentation_BVMT_v5.pptx, le rapport 39 p.
+%  et le Guide_Complet_Soutenance_BVMT.pdf
+%  Compilation : pdflatex -interaction=nonstopmode Pitch_Presentation_BVMT_v5.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.0cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{orange}{HTML}{E07A1F}
+\definecolor{fond}{HTML}{EEF2F7}
+\definecolor{gris}{HTML}{4A5568}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\fboxsep}{5pt}
+\newcommand{\minus}{\ensuremath{-}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Texte de présentation (31 diapos · Presentation\_BVMT\_v5.pptx)}
+\fancyhead[R]{\small\color{navy}ESPRIT · 5INFINI · $\approx$19 min 40 s}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\diapo}[5]{%
+  \par\vspace{5pt}%
+  \noindent\colorbox{fond}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\color{navy}#1. #2}\hfill{\small\color{gris}#3 · #4}}}%
+  \par\vspace{2pt}
+  \noindent\textit{#5}\par
+}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{navy} Texte de présentation, diapositive par diapositive\par}
+\vspace{4pt}
+{\color{orange}\rule{0.9\linewidth}{1.2pt}\par}
+\vspace{5pt}
+{\small Support : \texttt{Presentation\_BVMT\_v5.pptx} (31 diapositives) · Durée cible : 19 min 40 s (soutenance 20 min)\par}
+\end{center}
+
+\vspace{2pt}
+\noindent\fcolorbox{navy}{fond}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Répartition suggérée des prises de parole} (selon les rôles du rapport) : \textbf{Ghassen} (Introduction, Article \& Synthèse : diapos 1--10, 31) · \textbf{Nadhmi} (Données : diapo 11) · \textbf{Youssef} (Données \& référence Markowitz : diapos 12, 21) · \textbf{Safwen} (Features, Markowitz \& combinaison $k=2$ : diapos 13--14, 23) · \textbf{Chahine} (Segmentation, Anomalies, 5F \& clustering $k=2$ : diapos 15--20, 22) · \textbf{Haroun} (Extension A, statique, trajectoires \& robustesse : diapos 24--30).}}
+
+\section*{Partie 1 — Introduction \& Article de référence (5 min 00 s)}
+\addcontentsline{toc}{section}{Partie 1 — Introduction \& Article de référence}
+
+\diapo{1}{Titre et feuille de route}{20 s}{Ghassen}{« Bonjour à tous. Notre projet pose une question directe : l'apprentissage non supervisé permet-il de mieux diversifier un portefeuille à la Bourse de Tunis que les méthodes classiques ? Nous suivons sept étapes, rappelées en haut de chaque diapositive : l'article de référence, nos données, nos paramètres, Markowitz, la segmentation et les anomalies, les portefeuilles, puis l'Extension A. »}
+
+\diapo{2}{Membres de l'équipe}{15 s}{Ghassen}{« Nous sommes six, avec des rôles identifiés : Nadhmi et Youssef aux données, Safwen aux features et à Markowitz, Chahine à la segmentation et aux anomalies, Haroun à l'Extension A, et moi-même à l'analyse critique et à la synthèse. »}
+
+\diapo{3}{Objectif de l'article}{35 s}{Ghassen}{« L'article de Rebai, Boukhris, Ncib et Ben Lasmar, publié en 2021, étudie la BVMT avant et pendant le Covid-19. Son intuition est simple : voir la diversification comme un problème de segmentation. Si l'on regroupe les actions qui se ressemblent, il suffit d'en choisir une par groupe. L'article pose deux questions : le machine learning peut-il former ces groupes et détecter les actions anormales ? »}
+
+\diapo{4}{Les données de l'article}{30 s}{Ghassen}{« Les auteurs travaillent sur environ 85 sociétés de 12 secteurs, récupérées sur investing.com à partir de mars 2019. Ils découpent en deux périodes : 310 séances avant le Covid, puis mars à décembre 2020 pendant la crise. Ils ne conservent que le cours de clôture, car les quatre prix du jour sont corrélés à 0,99. »}
+
+\diapo{5}{Les paramètres (features) et leur calcul}{35 s}{Ghassen}{« Chaque action est résumée par sept indicateurs calculés sur des rendements simples : le rendement moyen, la volatilité, le skewness pour l'asymétrie, le kurtosis pour les queues épaisses, la VaR et la CVaR à 95 \% pour les pires journées, et enfin le bêta de sensibilité au marché. Chaque titre devient un point dans un espace à sept dimensions. »}
+
+\diapo{6}{Markowitz dans l'article}{30 s}{Ghassen}{« Pour servir de référence, les auteurs tracent une frontière efficiente en tirant 100 000 portefeuilles aléatoires. Ils obtiennent un Sharpe de 4,01 avant le Covid (rendement 39,9 \%) et de 4,86 pendant (rendement 90,1 \%), avec des volatilités de 10,0 \% et 18,5 \%. Ce sont des chiffres très élevés pour un marché réel : retenez-les, nous y reviendrons dans les limites. »}
+
+\diapo{7}{Segmentation et anomalies : la méthode de l'article}{35 s}{Ghassen}{« Leur pipeline tient en trois blocs : d'abord les features dans deux espaces, rendement-volatilité seul ou après ACP conservant 51 à 55 \% de la variance ; ensuite k-means avec $k=7$ groupes ; enfin Isolation Forest à 5 \% de contamination pour isoler les titres atypiques. »}
+
+\diapo{8}{Ce que l'article a trouvé}{35 s}{Ghassen}{« Dans le plan rendement-volatilité, les actions dessinent un triangle et presque toutes les banques tombent dans un même groupe, sauf UBCI. Isolation Forest signale des titres comme MIP, STEQ, ELBEN, SITX ou AST avant le Covid, puis SIMP, STEQ, ALKM, SITX et TINV pendant. En croisant avec la presse sur ilboursa, les auteurs constatent que STEQ et AMS ont été radiées et UADH suspendue, ce qui valide selon eux la méthode. »}
+
+\diapo{9}{Les limites de l'article}{45 s}{Ghassen}{« Nous relevons cinq limites majeures. Premièrement, aucun portefeuille n'est construit à partir des clusters ni testé hors échantillon : l'hypothèse de départ n'est jamais prouvée. Deuxièmement, k-means travaille sur des features individuelles et ignore la matrice de covariance. Troisièmement, les Sharpe de 4 à 5 supposent implicitement un taux sans risque nul, et l'argument de complexité $O(n^3)$ ne tient pas pour 85 titres. Quatrièmement, $k=7$ est fragile car la silhouette est plus haute à $k=2$. Cinquièmement, l'étude n'est pas reproductible. C'est une bonne idée, mais avec une preuve incomplète. »}
+
+\diapo{10}{Notre objectif}{20 s}{Ghassen}{« Nous gardons la même question, avec les sociétés cotées aujourd'hui et des données récentes 2023--2026. Nous corrigeons le protocole : données officielles datées, calculs exacts, choix vérifiés par plusieurs critères, et surtout des clusters jusqu'aux portefeuilles, comparés au 1/N et à Markowitz. »}
+
+\section*{Partie 2 — Données, Features \& Markowitz exact (2 min 55 s)}
+\addcontentsline{toc}{section}{Partie 2 — Données, Features \& Markowitz exact}
+
+\diapo{11}{Nos données}{55 s}{Nadhmi}{« Nos données proviennent uniquement des sources officielles de la Bourse de Tunis : archives annuelles 2023--2025 et 209 bulletins officiels quotidiens pour 2026, soit 960 séances du 02/01/2023 au 03/11/2026 et 959 rendements journaliers sans valeur manquante. Des 85 sociétés initiales, 10 ont été radiées : il reste 75 titres cotés au 03/11/2026, dont 57 liquides échangés au moins 60 \% des séances et 18 peu liquides. Point crucial : nous avons détecté et neutralisé 228 opérations sur titres grâce au cours de référence officiel. Par exemple, sur BIAT en novembre 2024, l'attribution gratuite faisait croire à une chute de 10 \% ; corrigée, c'est une hausse de 2,4 \%. »}
+
+\diapo{12}{Ce que nous ne reprenons pas de l'article}{25 s}{Youssef}{« Nous allons à l'essentiel : pas de VWAP ni de modèles multifacteurs, le cours de clôture et le cours de référence suffisent ; une seule période récente 2023--2026 au lieu des deux périodes Covid ; une optimisation quadratique exacte au lieu de 100 000 tirages aléatoires, gardés seulement comme contrôle ; et aucun scraping de la presse ni d'autres algorithmes hors de notre cœur de travail. »}
+
+\diapo{13}{Nos paramètres}{40 s}{Safwen}{« Nous calculons les sept features sur des rendements logarithmiques issus du cours de référence officiel, annualisés sur 252 séances, avec le bêta calculé contre le Tunindex. Exemple : la SFBT affiche 8,8 \% de rendement annualisé, 16,8 \% de volatilité et un bêta de 0,82. Au final, un tableau de 75 titres sur 7 features. Deux paires sont presque des doublons : skewness et kurtosis (0,92 en Pearson), VaR et CVaR (0,89 en Pearson, 0,95 en Spearman) ; nous en tenons compte à la diapositive 18. »}
+
+\diapo{14}{Markowitz sur nos données}{55 s}{Safwen}{« Avec un taux sans risque explicite égal au TMM d'octobre 2026, 7 \%, soit 6,77 \% en continu, l'optimisation exacte donne un Sharpe maximal de 4,93 sur 75 titres (rendement 36,9 \%, volatilité 6,1 \%), contre 3,22 au mieux sur 20 000 portefeuilles aléatoires. La variance minimale est en forme fermée et le Sharpe maximal passe par le changement de variable de Cornuéjols--Tütüncü sous contrainte $w\ge 0$. Mais deux mises en garde s'imposent : d'abord la variance minimale met 37 \% sur PLTU, échangée 4 \% des jours, dont la volatilité de 2,9 \% est une illusion (elle passe à 4,8 \% sur les 57 liquides) ; ensuite ce Sharpe de 4,93 est gonflé par un marché très haussier, une mesure dans l'échantillon et l'autocorrélation journalière (en hebdomadaire, il retombe à 3,70). »}
+
+\section*{Partie 3 — Segmentation, Anomalies \& Robustesse 5F (4 min 00 s)}
+\addcontentsline{toc}{section}{Partie 3 — Segmentation, Anomalies \& Robustesse 5F}
+
+\diapo{15}{Segmentation et anomalies : notre méthode}{45 s}{Chahine}{« Avant de segmenter, nous standardisons les features et travaillons dans trois espaces : rendement-volatilité, les sept features, et les trois premières composantes de l'ACP qui captent 89 \% de la variance. Le choix de $k$ entre 3 et 8 est tranché par le vote de quatre critères : coude, silhouette, Calinski-Harabasz, Davies-Bouldin. Pour Isolation Forest, 500 arbres et quatre taux de contamination (3, 5, 8, 10 \%) croisés avec trois espaces, soit 12 tests : un titre n'est une anomalie stable que s'il est signalé au moins 8 fois sur 12. Puis nous refaisons tout sur les 57 liquides. »}
+
+\diapo{16}{Nos résultats : les clusters}{50 s}{Chahine}{« Dans le plan rendement-volatilité, aucun groupe naturel ne ressort : le vote part à la borne $k=8$, avec des silhouettes de 0,38 à 0,44. Avec les sept features, les critères convergent vers $k=3$ : un grand groupe de 48 titres liquides et liés au marché (rendement 25 \%, volatilité 23 \%, bêta 0,58, capitaux médians 13 956 TND, toutes les banques sauf BTE), un deuxième de 26 titres volatils (rendement \minus2 \%, volatilité 34 \%, bêta 0,13, capitaux environ 120 fois plus faibles) et PLTU seule. L'ACP retient aussi $k=3$. Toutes les silhouettes restent sous 0,5. Conclusion : les groupes séparent la liquidité et le bêta, pas les secteurs ; sur 57 liquides, l'accord avec les 75 tombe à un ARI de 0,34. »}
+
+\diapo{17}{Nos résultats : les anomalies}{45 s}{Chahine}{« Sur 75 titres, trois anomalies sont stables : PLTU 12 fois sur 12, SIMPA 11 fois et SOTET 10 fois, suivies de BHASS 7, AB 6, ALKIM 6 et SMD 5. Or PLTU, SIMPA et BHASS sont des artefacts d'illiquidité : échangés 4 à 12 \% des séances et plus de 90 \% de rendements nuls. Seuls SOTET (rendement 59,4 \%) et AB (47,5 \%) sont de vrais extrêmes liquides, à confirmer avec des sources externes. Sur les 57 liquides, les anomalies stables sont AB (9/12), SOTET (8/12) et WIFAK (8/12), qui a encore 61 \% de rendements nuls. La plupart des anomalies détectées reflètent donc des prix figés, ce que l'article ne contrôlait pas. »}
+
+\diapo{18}{Contrôle de robustesse : cinq features sans redondance}{30 s}{Chahine}{« Pour éliminer les doublons dans les distances, nous retirons le kurtosis et la VaR. Skewness et kurtosis sont corrélés à 0,92 en Pearson (0,58 en Spearman), et le kurtosis est dominé par PLTU à 164 : nous gardons le skewness, qui conserve le signe de l'asymétrie. VaR et CVaR sont corrélées à 0,89 en Pearson (0,95 en Spearman) : nous gardons la CVaR, mesure de risque cohérente. Il reste cinq features : rendement, volatilité, skewness, CVaR 95 \% et bêta. La corrélation volatilité/CVaR (\minus0,85) est gardée volontairement : l'une mesure les variations ordinaires, l'autre les pertes extrêmes. »}
+
+\diapo{19}{Contrôle de robustesse : résultats (75 titres)}{35 s}{Chahine}{« Avec cinq features sur 75 titres, $k=3$ est confirmé, avec une silhouette de 0,365 contre 0,406 avec sept features : la redondance créait une partie de la séparation. Les groupes restent 46 titres liquides (rendement 26 \%, volatilité 23 \%, bêta 0,59), 28 titres volatils (rendement \minus0,7 \%, volatilité 33 \%, bêta 0,13) et PLTU seul. L'ARI avec la partition à sept features vaut 0,80 : seulement quatre titres changent de groupe (AST, ICF et WIFAK vers le groupe 2 ; TINV vers le groupe 1). Les anomalies à 5 \% sont exactement les mêmes : AB, BHASS, PLTU et SIMPA. »}
+
+\diapo{20}{Contrôle de robustesse : résultats (comparaison)}{35 s}{Chahine}{« Sur les 57 titres liquides, $k=3$ reste retenu (24, 18 et 15 titres), mais la silhouette tombe à 0,29, signe d'une structure très faible ; $k=2$ ferait mieux avec 0,36. Côté anomalies stables, AB (skewness $+3,0\sigma$) et SOTET (rendement $+2,2\sigma$) sont confirmées, et CELL (rendement $-2,2\sigma$) remplace WIFAK. Retirer la redondance ne change donc aucune conclusion qualitative : mêmes groupes à quatre titres près et mêmes anomalies. L'espace à cinq features sert de socle propre pour l'Extension A. »}
+
+\section*{Partie 4 — Markowitz classique, $k=2$, Extension A \& Synthèse OOS (7 min 05 s)}
+\addcontentsline{toc}{section}{Partie 4 — Markowitz classique, k=2, Extension A \& Synthèse OOS}
+
+\diapo{21}{Markowitz : la référence}{50 s}{Youssef}{« Un portefeuille exact n'est qu'un seul découpage de l'univers. Pour mesurer la performance typique de Markowitz quand le choix des titres varie, nous tirons 500 sous-univers de même taille que le portefeuille complet, avec la graine 42. Sur 74 titres, le Sharpe maximal moyen hors échantillon vaut 3,29 et la variance minimale 3,73 ; sur 57 liquides, 3,36 et 3,72. Les portefeuilles complets font 3,83, 3,78, 3,77 et 3,75 : la moyenne reste sous l'optimum pour le Sharpe, mais la variance minimale est stable. En moyennant les 500 allocations, le Sharpe remonte à 3,73, 3,85, 3,64 et 3,75. L'optimum exact 2023--2026 reste le repère de la combinaison : 4,93 et 1,33 sur 74 titres, 4,52 et 1,96 sur 57 liquides. »}
+
+\diapo{22}{Clustering $k=2$ : deux groupes plutôt que trois}{40 s}{Chahine}{« Avec $k=3$, le troisième cluster ne contient qu'un seul titre, PLTU, très peu échangé : un portefeuille un titre par cluster serait forcé de le détenir. Nous refaisons donc le k-means avec $k=2$ sur l'univers de comparaison de 74 titres et sur les 57 liquides. Les groupes font 41 et 33 titres, puis 34 et 23 ; la silhouette vaut 0,36 dans les deux cas. Le premier groupe est liquide, rentable et lié au marché ; le second est plus volatil, moins rentable et moins échangé. Les médoïdes sont PGH et SIPHA sur 74 titres, PGH et SIAME sur 57 liquides. Le clustering n'est pas un portefeuille : il définit deux sous-univers dans lesquels Markowitz fera la sélection finale. »}
+
+\diapo{23}{Markowitz + clustering $k=2$ : deux tests, même conclusion}{45 s}{Safwen}{« Premier test : garder les 15 meilleurs titres de chaque cluster, puis optimiser Markowitz sur ces 30 titres. Le Sharpe vaut 4,74 contre 4,93 sur 74 titres, et 4,40 contre 4,52 sur 57 liquides. La variance minimale chute de 1,33 à 0,29 et de 1,96 à 1,42. Second test : 500 tirages de 30 titres, libres ou équilibrés à 15 titres par cluster. Les tirages équilibrés font moins bien : 3,48 contre 3,55 sur 74 titres, p = 0,004 ; 3,55 contre 3,69 sur 57 liquides, p inférieur à 0,001 ; en variance minimale, 1,12 contre 1,22 et 1,59 contre 1,86. Aucune variante ne bat Markowitz exact. Ces résultats sont en échantillon, ce qui joue en faveur du clustering : il perd néanmoins. »}
+
+\diapo{24}{Extension A : un titre par cluster, vraiment ?}{40 s}{Haroun}{« L'Extension A est le test hors échantillon strict de la règle un titre par cluster. Tout est calculé sur le train 2023--2025 : les 5 features, la standardisation, le k-means avec $k=3$, puis un médoïde par cluster, c'est-à-dire le titre le plus proche du centre, pas le meilleur titre. Sur 75 titres, les clusters font 44, 30 et 1, avec UMED, SIPHA et PLTU ; PLTU a 98 \% de rendements nuls et n'est échangé que 4 \% des séances. Sur 57 liquides, 24, 22 et 11, avec ICF, SOTUV et MNP : aucun singleton. Trois portefeuilles utilisent les mêmes médoïdes : équipondération, Markowitz et variance minimale. Les références sont Markowitz complet, 1/N, HRP et le Top-3 liquidité. »}
+
+\diapo{25}{Extension A : le portefeuille de clusters sous-performe}{45 s}{Haroun}{« Les poids sont figés sur 2023--2025 et évalués sur 2026. Sur 75 titres, le portefeuille de clusters est très mauvais : Sharpe hors échantillon de \minus0,66 en équipondération, \minus0,52 avec Markowitz sur les médoïdes, et \minus3,45 en variance minimale. Il est loin derrière Markowitz complet à 3,83, 1/N à 3,82 et même le Tunindex à 2,64. La cause est le singleton PLTU, forcé dans le portefeuille : la variance minimale lui donne 90,1 \% du poids, car sa volatilité quasi nulle est un artefact de non-cotation. Sur 57 liquides, l'équipondération des médoïdes monte à 3,28, mais reste derrière Markowitz complet à 3,77, HRP à 3,56 et 1/N à 3,54. Markowitz sur les trois mêmes médoïdes se concentre à 100 \% sur SOTUV et tombe à 1,82 : à titres identiques, l'optimisation dégrade le Sharpe de 1,46 point. »}
+
+\diapo{26}{Les clusters ne sont pas des secteurs}{40 s}{Haroun}{« Croisés avec la classification ICB officielle de la BVMT, les clusters mélangent les secteurs. Sur 75 titres, le cluster 1 est à 50 \% financier, 22,7 \% consommation et 20,5 \% industries ; le cluster 2 à 36,7 \% consommation, 33,3 \% industries et 20 \% financier ; le cluster 3 est PLTU. Sur 57 liquides, le cluster 1 est à 45,8 \% financier, le cluster 2 à 36,4 \% consommation et 36,4 \% financier, le cluster 3 à 36,4 \% consommation et 36,4 \% industries. Les tests d'indépendance ne rejettent pas l'absence de lien : V de Cramér de 0,24, p = 0,40 sur 75 titres et p = 0,60 sur 57 liquides. Les clusters séparent donc la liquidité et le bêta, pas les secteurs. Pour une diversification sectorielle, il faudrait contraindre le clustering par secteur. »}
+
+\diapo{27}{SOTET et AB : deux anomalies liquides}{40 s}{Haroun}{« Les deux anomalies liquides sont vérifiées par les comptes 2025 et la performance 2026. SOTETEL publie un chiffre d'affaires de 76,3 millions de dinars, en hausse de 7,8 \%, et un résultat net de 4,66 millions, en hausse de 13,4 \%. Mais le cours passe de 5,09 à 23,29 dinars, soit +358 \%, et le PER de 5,1 à 23,2 : l'amélioration est réelle, mais largement amplifiée par la revalorisation et le momentum. Amen Bank publie un résultat net consolidé de 264,8 millions, en hausse de 8,7 \%, avec un BPA de 7,584 dinars ; le cours monte de 93,5 \% et le PER passe de 6,3 à 12,1, avec un P/B de 1,75. Les deux titres figuraient dans Markowitz complet estimé sans information 2026 : AB à 9,4 \% et SOTET à 1,6 \% sur 75 titres. Une seule trajectoire ne fait pas une règle. »}
+
+\diapo{28}{Synthèse IS/OOS : poids statiques}{40 s}{Haroun}{« En poids statiques, sans rééquilibrage, le classement est identique à celui du rééquilibrage quotidien. Markowitz complet recule de 5,21 en apprentissage à 3,89 hors échantillon sur 75 titres. 1/N monte de 2,55 à 4,04, et les clusters sur 57 liquides de 0,15 à 3,09. Le verdict est clair : le clustering ne bat ni Markowitz complet ni 1/N. Sur 75 titres, 1/N à 4,04 devance Markowitz complet à 3,89 ; mais 2026 est une année très haussière, avec un Tunindex à +39,6 \%, et les écarts restent faibles au regard des intervalles de confiance. »}
+
+\diapo{29}{Trajectoires hors échantillon}{40 s}{Haroun}{« Un dinar investi le 2 janvier 2026 donne, sur 75 titres, +49,8 \% annualisé pour Markowitz, contre +39,6 \% pour le Tunindex. 1/N finit à +37,3 \%, juste derrière en rendement, mais garde le meilleur Sharpe à 4,04. Les clusters équipondérés décrochent à \minus3,3 \%, avec un drawdown de \minus17,6 \%, à cause de PLTU. Sur 57 liquides, les clusters EW font +70,9 \%, avec un drawdown de \minus12,3 \%, grâce à SOTUV, mais avec une volatilité double de 1/N : 20,8 \% contre 9,1 \%. Les drawdowns maximaux de 1/N, \minus10,7 et \minus11,2 \%, et de HRP, \minus7,4 et \minus10,9 \%, restent les plus stables. Sur 57 liquides, l'équipondération des trois médoïdes à 3,09 bat Markowitz à 1,82 : 100 \% SOTUV coûte 24,5 \% de drawdown. »}
+
+\diapo{30}{Contrôles anti-look-ahead et robustesse}{45 s}{Haroun}{« Sept contrôles sont documentés. Le contrôle anti-look-ahead est validé : en remplaçant 2026 par du bruit, les clusters, les médoïdes, le choix de N et les poids restent inchangés. L'univers liquide recalculé avec la seule liquidité du train donne 57 titres sur 57 identiques, avec les mêmes médoïdes et le même Sharpe de 3,09. La sensibilité à PLTU montre que sans le singleton, les clusters EW remontent à 0,90, mais restent loin de Markowitz à 3,89 et de 1/N à 4,05. La variante qui répartit un tiers par cluster sur tous les membres donne 3,53 : la règle un seul titre par cluster est bien le point faible. Trois alertes subsistent : le bootstrap du Sharpe a une largeur médiane de 4,36, le biais du survivant surestime probablement les rendements, et le classement change avec le taux sans risque. Aucune alerte ne remet en cause la conclusion : trois médoïdes ne remplacent ni Markowitz ni 1/N. »}
+
+\diapo{31}{Conclusion}{40 s}{Ghassen}{« L'article a une bonne idée, mais une preuve incomplète. Sur nos données, les groupes reflètent la liquidité et la sensibilité au marché, et la plupart des anomalies sont de l'illiquidité. Le Markowitz exact à 4,93 reste devant le clustering $k=2$ à 4,74, mais il tombe à 3,29 en moyenne sur 500 sous-univers. L'Extension A échoue hors échantillon : \minus0,66 sur 75 titres et 3,28 sur 57 liquides, plombée par le singleton PLTU et par des médoïdes qui ne sont pas les meilleurs titres. Pour la suite : imposer une taille minimale de cluster ou contraindre le clustering par secteur. Merci pour votre attention. »}
+
+\end{document}

@@ -7,6 +7,15 @@ data/raw/bulletins/pdf/
 # Documents de cours internes et article sous droit d'auteur (non publiés)
 Business Understanding/
 
+# LaTeX / BibTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
 # Python / Jupyter / système
 __pycache__/
 *.pyc
