@@ -22,7 +22,7 @@ uniquement à partir de **sources officielles** de la Bourse (archives annuelles
 | S5 / Extension A | Portefeuille « un titre par cluster » recalculé sur le train, HRP, Sortino, turnover, lecture sectorielle, anomalies liquides | `src/extension_a.py`, `reports/extension_a/` |
 | Comparaison Markowitz vs clustering | Médoïdes k=3 recalculés sur le train, comparaison équitable avec Markowitz ; sorties détaillées | `src/portefeuille_k3.py`, `reports/comparaison_markowitz_clusters/` |
 | Interface | Application Streamlit complète (10 pages : Article, données → Extension A, secteurs ICB et robustesse) | `app/` |
-| Livrables finaux | Rapport LaTeX/PDF (39 p., annexe IA), présentation 31 diapos, guide LaTeX/PDF par tâche (11 p.) et texte oral 31 diapos | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT_v5.pdf` |
+| Livrables finaux | Rapport LaTeX/PDF (39 p., annexe IA), présentation 31 diapos, guide LaTeX/PDF par tâche (11 p.) et texte oral 31 diapos | `reports/rapport/rapport.pdf`, `reports/Presentation_BVMT.pptx`, `reports/Guide_Complet_Soutenance_BVMT.pdf`, `reports/Pitch_Presentation_BVMT.pdf` |
 
 ## Structure
 
@@ -37,7 +37,7 @@ reports/comparaison_markowitz_clusters/   sélection du nombre de titres de Mark
 reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, métriques IS/OOS et figures
 reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 39 p. ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
-reports/                 note qualité (S2), rapport S3, Presentation_BVMT.pptx, Pitch_Presentation_BVMT_v5.pdf/.tex, Guide_Complet_Soutenance_BVMT.pdf/.tex
+reports/                 note qualité (S2), rapport S3, Presentation_BVMT.pptx, Pitch_Presentation_BVMT.pdf/.tex, Guide_Complet_Soutenance_BVMT.pdf/.tex
 reports/archives/        anciennes sources conservées pour l'historique (pitch non-v5, base v3 du générateur de slides)
 ```
 
@@ -101,8 +101,8 @@ pdflatex -output-directory=reports reports/Guide_Complet_Soutenance_BVMT.tex
 pdflatex -output-directory=reports reports/Guide_Complet_Soutenance_BVMT.tex
 
 # texte oral : source LaTeX puis PDF (31 diapos, ~19 min 40 s)
-pdflatex -output-directory=reports reports/Pitch_Presentation_BVMT_v5.tex
-pdflatex -output-directory=reports reports/Pitch_Presentation_BVMT_v5.tex
+pdflatex -output-directory=reports reports/Pitch_Presentation_BVMT.tex
+pdflatex -output-directory=reports reports/Pitch_Presentation_BVMT.tex
 
 # variante historique du guide (reportlab, 12 pages)
 python src/generer_guide_soutenance.py                    # -> reports/Guide_Complet_Soutenance_BVMT.pdf
