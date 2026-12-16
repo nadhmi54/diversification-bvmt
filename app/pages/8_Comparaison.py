@@ -94,7 +94,7 @@ courbes = [
 ]
 mode_courbe = st.radio(
     "Convention des courbes OOS 2026",
-    ["Rééquilibrage quotidien (Extension A)", "Poids statiques buy-and-hold (Synthèse Prompt 3/4)"],
+    ["Rééquilibrage quotidien (Extension A)", "Poids statiques buy-and-hold (Synthèse IS/OOS, §21.3)"],
     horizontal=True,
 )
 statique = mode_courbe.startswith("Poids statiques")
@@ -160,7 +160,7 @@ if metriques.exists():
     st.caption("Fichier détaillé : `reports/comparaison_markowitz_clusters/metriques_cluster_IS_OOS.csv` "
                f"({len(mm)} lignes).")
 
-# ------------------------------------------------------------------ synthèse prompt 3/4
+# ------------------------------------------------------------------ synthèse IS/OOS statique (§21.3)
 synth = SEL / "synthese_IS_OOS.csv"
 if synth.exists():
     s = pd.read_csv(synth)
@@ -185,5 +185,5 @@ if synth.exists():
 
 note = SEL / "note_robustesse.md"
 if note.exists():
-    with st.expander("Note de robustesse (prompt 5)"):
+    with st.expander("Note de robustesse (contrôles anti-look-ahead)"):
         st.markdown(note.read_text(encoding="utf-8"))

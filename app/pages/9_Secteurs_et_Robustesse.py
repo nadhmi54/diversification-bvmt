@@ -1,6 +1,6 @@
 """Page Streamlit : lecture sectorielle (ICB), anomalies liquides et contrôles de robustesse.
 
-Affiche les résultats de src/extension_a.py (secteurs_clusters.csv), de la section 19.5
+Affiche les résultats de src/extension_a.py (secteurs_clusters.csv), de la section 21.5
 du rapport (SOTET et AB) et de src/controles_robustesse.py (controles_robustesse.csv).
 """
 import numpy as np
@@ -12,7 +12,7 @@ from scipy.stats import chi2_contingency
 import commun as c
 
 c.page("Secteurs, anomalies liquides et robustesse",
-       "Extension A & Prompt 5 · validation sectorielle, justification externe et contrôles anti-look-ahead")
+       "Extension A · validation sectorielle, justification externe et contrôles anti-look-ahead")
 
 EXT = c.RACINE / "reports" / "extension_a"
 SEL = c.RACINE / "reports" / "comparaison_markowitz_clusters"
@@ -93,7 +93,7 @@ c.note("SOTET et AB entrent toutes deux dans le portefeuille Markowitz complet e
        "Une seule trajectoire réalisée ne constitue toutefois pas une règle généralisable.")
 
 # ------------------------------------------------------------------ 3. Contrôles de robustesse
-st.subheader("3. Contrôles anti-look-ahead et robustesse (Prompt 5)")
+st.subheader("3. Contrôles anti-look-ahead et robustesse")
 ctrl_path = SEL / "controles_robustesse.csv"
 if ctrl_path.exists():
     cr = pd.read_csv(ctrl_path)
