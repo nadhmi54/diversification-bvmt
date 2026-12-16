@@ -1,7 +1,8 @@
 """Ajoute les slides des sections 18 à 21 du rapport (Markowitz classique,
 clustering k=2, combinaison et Extension A), la synthèse IS/OOS et la robustesse.
 
-Le script part de reports/Presentation_BVMT_v3.pptx, clone le style des slides
+Le script part de la version v3 archivée (reports/archives/Presentation_BVMT_v3.pptx),
+clone le style des slides
 existantes, insère dix slides avant la conclusion (Markowitz 500 tirages et optimum exact,
 clustering k=2, combinaison, Extension A et Prompts 3-5), retire les deux slides
 « Markowitz avec un nombre limité de titres » et écrit
@@ -23,7 +24,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 RACINE = Path(__file__).resolve().parent.parent
-ENTREE = RACINE / "reports" / "Presentation_BVMT_v3.pptx"
+ENTREE = RACINE / "reports" / "archives" / "Presentation_BVMT_v3.pptx"
 SORTIE = RACINE / "reports" / "Presentation_BVMT_v5.pptx"
 
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)

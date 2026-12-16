@@ -38,7 +38,7 @@ reports/extension_a/     Extension A : clusters, médoïdes, HRP, secteurs, mét
 reports/rapport/         rapport LaTeX (rapport_complet.tex, fichier unique pour Overleaf ; rapport.pdf 39 p. ; figures/, annexes/)
 app/                     interface Streamlit (Accueil.py, 9 pages/, commun.py, verifier_coherence.py)
 reports/                 note qualité (S2), rapport S3, Presentation_BVMT_v5.pptx, Pitch_Presentation_BVMT_v5.pdf/.tex, Guide_Complet_Soutenance_BVMT.pdf/.tex
-reports/archives/        ancienne version du pitch (non-v5), conservée pour historique
+reports/archives/        anciennes sources conservées pour l'historique (pitch non-v5, base v3 du générateur de slides)
 ```
 
 ## Reproduire
